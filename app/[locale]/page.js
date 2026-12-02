@@ -16,7 +16,8 @@ import { LiveClock } from '@/components/home-v2/LiveClock';
 import { LayerStackLoader } from '@/components/home-v2/LayerStackLoader';
 import { ScrollWords } from '@/components/home-v2/ScrollWords';
 import { ProblemExplorer } from '@/components/home-v2/ProblemExplorer';
-import { WorkIndex } from '@/components/home-v2/WorkIndex';
+import { StackCards } from '@/components/home-v2/StackCards';
+import { deviceShots } from '@/lib/showcase';
 import { TiltCard } from '@/components/home-v2/TiltCard';
 import { ProcessRail } from '@/components/home-v2/ProcessRail';
 import { PricingFinder } from '@/components/home-v2/PricingFinder';
@@ -32,18 +33,23 @@ export default async function HomePage({ params }) {
 
   const bySlug = new Map(content.CASE_STUDIES.map((c) => [c.slug, c]));
   const featured = FEATURED_CASE_STUDIES.map((c) => bySlug.get(c.slug) || c);
-  const featuredSlugs = new Set(featured.map((c) => c.slug));
-  const more = content.CASE_STUDIES.filter((c) => !featuredSlugs.has(c.slug) && c.images?.length).slice(0, 3);
-  // Only what the reel renders crosses to the client.
-  const reel = [...featured, ...more].map((c) => ({
-    slug: c.slug,
-    tag: c.tag,
-    title: c.title,
-    before: c.before || null,
-    after: c.after || null,
-    metric: c.metric,
-    image: c.images?.[0] ? { src: c.images[0].src, w: c.images[0].w, h: c.images[0].h } : null,
-  }));
+  // The deck: featured projects, each with the screenshots its laptop and
+  // phone mockups show. Only what renders crosses to the client.
+  const deck = featured.slice(0, 6).map((c) => {
+    const { laptop, phone, phoneIsReal } = deviceShots(c);
+    const pick = (img) => (img ? { src: img.src, w: img.w, h: img.h } : null);
+    return {
+      slug: c.slug,
+      tag: c.tag,
+      title: c.title,
+      before: c.before || null,
+      after: c.after || null,
+      metric: c.metric,
+      laptop: pick(laptop),
+      phone: pick(phone),
+      phoneIsReal,
+    };
+  });
 
   return (
     <HomeShell>
@@ -96,7 +102,7 @@ export default async function HomePage({ params }) {
           <Reveal>
             <Heading index="02" label={t.home.shippedLabel} title={t.home.shippedTitle} />
           </Reveal>
-          <WorkIndex locale={locale} studies={reel} t={t.home} />
+          <StackCards locale={locale} studies={deck} t={t.home} />
           <div className="v2-work-foot">
             <p className="v2-work-foot-tags">{content.SERVICES.slice(0, 6).map((s) => s.title).join(' · ')}</p>
             <Link href={`/${locale}/work`} className="v2-btn v2-btn--primary">

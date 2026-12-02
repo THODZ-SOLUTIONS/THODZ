@@ -123,6 +123,11 @@
 
   --v2-gradient-signal: linear-gradient(100deg, var(--p-cobalt-300) 0%, var(--p-violet-500) 45%, var(--p-ion-400) 100%);
 
+  /* Per-card glows for the work deck, cycled. */
+  --v2-tint-0: rgba(46, 91, 255, 0.32);
+  --v2-tint-1: rgba(123, 92, 255, 0.28);
+  --v2-tint-2: rgba(63, 230, 204, 0.18);
+
   --v2-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.8);
   --v2-shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 40px 80px -30px rgba(10, 20, 60, 0.9);
 
@@ -162,6 +167,10 @@
   --v2-grid-line: rgba(10, 15, 28, 0.05);
 
   --v2-gradient-signal: linear-gradient(100deg, var(--p-cobalt-600) 0%, var(--p-violet-500) 50%, var(--p-ion-600) 100%);
+
+  --v2-tint-0: rgba(46, 91, 255, 0.16);
+  --v2-tint-1: rgba(123, 92, 255, 0.14);
+  --v2-tint-2: rgba(15, 156, 136, 0.12);
 
   --v2-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 20px 50px -28px rgba(20, 30, 70, 0.28);
   --v2-shadow-lift: 0 1px 0 rgba(255, 255, 255, 1) inset, 0 34px 70px -30px rgba(20, 30, 90, 0.35);

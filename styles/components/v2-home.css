@@ -740,218 +740,241 @@ html[lang='ar'] .v2-intro-text {
   box-shadow: 0 0 22px -8px var(--v2-accent);
 }
 
-/* --- 02 Work index ------------------------------------------------------------------------
-   A list beside a sticky preview. Normal scrolling throughout: the preview
-   is position: sticky inside its own column, nothing is pinned. */
-.v2-work {
+/* --- 02 Work deck -----------------------------------------------------------------------------
+   Sticky cards that stack as the page scrolls. Plain CSS stacking, so the
+   scroll is never taken; GSAP only scales/dims a card as the next covers it. */
+.v2-deck {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(28px, 4vw, 64px);
+  gap: 48px;
 }
-.v2-work-preview {
+.v2-deck-card {
   position: sticky;
-  top: 96px;
+  top: calc(92px + var(--i) * 16px);
 }
-.v2-work-frame {
+.v2-deck-inner {
   position: relative;
-  aspect-ratio: 4 / 3;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  min-height: min(600px, calc(100vh - 150px));
+  padding: clamp(28px, 4vw, 52px);
   overflow: hidden;
   border: 1px solid var(--v2-line-strong);
   border-radius: var(--p-radius-xl);
-  background: var(--v2-surface-raised);
+  background:
+    radial-gradient(90% 90% at 100% 100%, var(--tint), transparent 60%),
+    linear-gradient(180deg, var(--v2-surface-raised), var(--v2-surface));
   box-shadow: var(--v2-shadow-lift);
+  transform-origin: center top;
 }
-.v2-work-shot {
+[dir='rtl'] .v2-deck-inner {
+  background:
+    radial-gradient(90% 90% at 0% 100%, var(--tint), transparent 60%),
+    linear-gradient(180deg, var(--v2-surface-raised), var(--v2-surface));
+}
+.v2-deck-shade {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
+  z-index: 3;
+  background: var(--v2-surface-sunken);
   opacity: 0;
-  scale: 1.06;
-  filter: blur(6px);
-  transition: opacity 0.6s var(--p-ease-out), scale 0.9s var(--p-ease-out), filter 0.6s var(--p-ease-out);
+  pointer-events: none;
 }
-.v2-work-shot[data-on='true'] {
-  opacity: 1;
-  scale: 1;
-  filter: none;
-}
-.v2-work-shot--empty {
-  display: grid;
-  place-items: center;
-  font-family: var(--p-font-mono);
-  color: var(--v2-text-faint);
-}
-/* A readout over the screenshot: which project, and its headline number. */
-.v2-work-hud {
-  position: absolute;
-  inset-inline: 14px;
-  bottom: 14px;
+
+.v2-deck-copy {
+  position: relative;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  border: 1px solid var(--v2-line-strong);
-  border-radius: 14px;
-  /* Nearly opaque: it sits on screenshots of any brightness. */
-  background: color-mix(in srgb, var(--v2-surface-raised) 90%, transparent);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--v2-shadow-card);
+  flex-direction: column;
+  gap: 20px;
 }
-.v2-work-count {
+.v2-deck-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.v2-deck-index {
   font-family: var(--p-font-mono);
   font-size: 13px;
   font-weight: 600;
   color: var(--v2-text);
   font-variant-numeric: tabular-nums;
 }
-.v2-work-count span {
-  color: var(--v2-text-faint);
+.v2-deck-index span {
   font-weight: 400;
+  color: var(--v2-text-faint);
 }
-.v2-work-metric {
-  overflow: hidden;
-  font-family: var(--p-font-mono);
-  font-size: 12.5px;
-  color: var(--v2-live);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.v2-deck-tag {
+  padding: 4px 10px;
+  border: 1px solid var(--v2-chip-border);
+  border-radius: var(--p-radius-pill);
+  background: var(--v2-chip-bg);
+  font-family: var(--v2-font-mono);
+  font-size: 11.5px;
+  letter-spacing: var(--v2-tracking-label);
+  text-transform: uppercase;
+  color: var(--v2-chip-fg);
 }
-
-.v2-work-list {
+.v2-deck-title {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--v2-line);
+  font-family: var(--v2-font-display);
+  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: var(--v2-tracking-display);
+  text-wrap: balance;
 }
-.v2-work-row {
-  position: relative;
-  border-bottom: 1px solid var(--v2-line);
+html[lang='ar'] .v2-deck-title {
+  line-height: 1.3;
 }
-/* The active row is marked by a bar on the reading-start edge. */
-.v2-work-row::before {
-  content: '';
-  position: absolute;
-  top: 18px;
-  bottom: 18px;
-  inset-inline-start: 0;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--v2-gradient-signal);
-  transform: scaleY(0);
-  transition: transform 0.45s var(--p-ease-out);
-}
-.v2-work-row[data-on='true']::before {
-  transform: scaleY(1);
-}
-.v2-work-link {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 18px;
-  padding: 26px 8px 26px 20px;
-  padding-inline: 20px 8px;
+.v2-deck-title a {
   color: var(--v2-text);
   text-decoration: none;
 }
-.v2-work-link:focus-visible {
-  outline: 2px solid var(--v2-live);
-  outline-offset: -2px;
-  border-radius: 12px;
+.v2-deck-title a:hover {
+  color: var(--v2-accent-text);
 }
-.v2-work-inline {
-  display: none;
-}
-.v2-work-index {
-  padding-top: 4px;
-  font-family: var(--p-font-mono);
-  font-size: 12.5px;
-  color: var(--v2-text-faint);
-  transition: color 0.3s;
-}
-.v2-work-main {
+.v2-deck-ba {
   display: grid;
-  gap: 8px;
-  min-width: 0;
+  gap: 10px;
+  margin: 0;
 }
-.v2-work-tag {
-  font-family: var(--v2-font-mono);
-  font-size: var(--p-fs-micro);
-  letter-spacing: var(--v2-tracking-label);
-  text-transform: uppercase;
-  color: var(--v2-text-faint);
-  transition: color 0.3s;
-}
-.v2-work-title {
-  font-family: var(--v2-font-display);
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--v2-text-muted);
-  transition: color 0.3s;
-}
-html[lang='ar'] .v2-work-title {
-  letter-spacing: 0;
-}
-.v2-work-ba {
+.v2-deck-ba > div {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 4px;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
 }
-.v2-work-ba-col {
-  display: grid;
-  gap: 4px;
-  align-content: start;
-}
-.v2-work-ba-label {
+.v2-deck-ba dt {
   font-family: var(--v2-font-mono);
   font-size: 11px;
   letter-spacing: var(--v2-tracking-label);
   text-transform: uppercase;
   color: var(--v2-text-faint);
 }
-.v2-work-ba-col--after .v2-work-ba-label {
+.v2-deck-ba > div:last-child dt {
   color: var(--v2-live);
 }
-.v2-work-ba-text {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--v2-text-faint);
-  transition: color 0.3s;
-}
-.v2-work-row[data-on='true'] .v2-work-ba-text {
+.v2-deck-ba dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--v2-text-muted);
 }
-.v2-work-go {
-  margin-top: 4px;
-  color: var(--v2-text-faint);
-  opacity: 0.5;
-  transition: color 0.3s, opacity 0.3s, translate 0.35s var(--p-ease-out);
-}
-.v2-work-row[data-on='true'] .v2-work-index,
-.v2-work-row[data-on='true'] .v2-work-tag {
-  color: var(--v2-accent-text);
-}
-.v2-work-row[data-on='true'] .v2-work-title {
+.v2-deck-ba > div:last-child dd {
   color: var(--v2-text);
 }
-.v2-work-row[data-on='true'] .v2-work-go {
-  color: var(--v2-live);
-  opacity: 1;
-  translate: 3px -3px;
+.v2-deck-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 6px;
 }
-[dir='rtl'] .v2-work-row[data-on='true'] .v2-work-go {
-  translate: -3px -3px;
+.v2-deck-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--p-font-mono);
+  font-size: 12.5px;
+  color: var(--v2-text-muted);
+}
+
+/* --- Devices: a laptop with a phone in front of it, drawn in CSS ------------ */
+.v2-deck-scene {
+  position: relative;
+  z-index: 1;
+  padding-block: 4% 10%;
+  padding-inline-end: 9%;
+}
+.v2-laptop {
+  position: relative;
+  filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.45));
+}
+.v2-laptop-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: clamp(6px, 0.9vw, 11px) solid #0b0e15;
+  border-bottom-width: clamp(10px, 1.4vw, 16px);
+  border-radius: 16px 16px 6px 6px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+/* Camera. */
+.v2-laptop-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: 46px;
+  height: 7px;
+  translate: -50% 0;
+  border-radius: 0 0 6px 6px;
+  background: #0b0e15;
+}
+.v2-laptop-screen img,
+.v2-phone-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.v2-laptop-base {
+  position: relative;
+  height: clamp(10px, 1.3vw, 16px);
+  margin-inline: -7%;
+  border-radius: 2px 2px 14px 14px;
+  background: linear-gradient(180deg, #d9dde5 0%, #a7aebb 55%, #7d8492 100%);
+}
+/* The opening notch in the base. */
+.v2-laptop-base::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16%;
+  height: 40%;
+  translate: -50% 0;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #8d94a1, #b3b9c4);
+}
+.v2-phone {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  z-index: 2;
+  width: 27%;
+  aspect-ratio: 9 / 19.5;
+  padding: clamp(4px, 0.55vw, 7px);
+  border-radius: clamp(20px, 2.6vw, 34px);
+  background: #0b0e15;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 40px 60px -20px rgba(0, 0, 0, 0.7);
+}
+.v2-phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(16px, 2.1vw, 28px);
+  background: #000;
+}
+/* Dynamic island. */
+.v2-phone-screen::before {
+  content: '';
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  z-index: 2;
+  width: 32%;
+  height: 3.2%;
+  min-height: 8px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #000;
 }
 
 .v2-work-foot {
@@ -960,7 +983,7 @@ html[lang='ar'] .v2-work-title {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  margin-top: var(--p-space-7);
+  margin-top: var(--p-space-8);
 }
 .v2-work-foot-tags {
   margin: 0;
@@ -1510,47 +1533,13 @@ html[lang='ar'] .v2-start-title {
   .v2-quotes {
     grid-template-columns: minmax(0, 1fr);
   }
-  .v2-work {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .v2-work-preview {
-    display: none;
-  }
-  .v2-work-link {
-    grid-template-columns: auto minmax(0, 1fr);
-    padding-inline: 16px 4px;
-  }
-  .v2-work-inline {
-    display: block;
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: 1px solid var(--v2-line);
-    border-radius: var(--p-radius-m);
-    background: var(--v2-surface-raised);
-  }
-  .v2-work-inline img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-  }
-  .v2-work-go {
-    display: none;
-  }
-  /* With a screenshot per row, nine projects is a long scroll on a phone.
-     Five, then the "View all projects" button directly below. */
-  .v2-work-row:nth-child(n + 6) {
-    display: none;
-  }
   .v2-scroll-cue {
     display: none;
   }
 }
 @media (max-width: 680px) {
   .v2-quiz,
-  .v2-problem-meta,
-  .v2-work-ba {
+  .v2-problem-meta {
     grid-template-columns: minmax(0, 1fr);
   }
   .v2-btn--lg {
@@ -1570,6 +1559,37 @@ html[lang='ar'] .v2-start-title {
   }
   .v2-faq-item p {
     padding-inline-start: 0;
+  }
+}
+
+/* The deck below 760px: cards are taller than the screen, so they follow
+   one another instead of sticking, devices first. */
+@media (max-width: 760px) {
+  .v2-deck {
+    gap: 22px;
+  }
+  .v2-deck-card {
+    position: static;
+  }
+  .v2-deck-inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 22px;
+  }
+  .v2-deck-scene {
+    order: -1;
+  }
+  .v2-deck-ba > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  /* Four on a phone, then "View all projects" directly below. */
+  .v2-deck-card:nth-child(n + 5) {
+    display: none;
+  }
+  /* Fewer cards show here than the "/ 06" total counts. */
+  .v2-deck-index span {
+    display: none;
   }
 }
 
