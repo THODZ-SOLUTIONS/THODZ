@@ -16,7 +16,7 @@ import { LiveClock } from '@/components/home-v2/LiveClock';
 import { LayerStackLoader } from '@/components/home-v2/LayerStackLoader';
 import { ScrollWords } from '@/components/home-v2/ScrollWords';
 import { ProblemExplorer } from '@/components/home-v2/ProblemExplorer';
-import { WorkReel } from '@/components/home-v2/WorkReel';
+import { WorkIndex } from '@/components/home-v2/WorkIndex';
 import { TiltCard } from '@/components/home-v2/TiltCard';
 import { ProcessRail } from '@/components/home-v2/ProcessRail';
 import { PricingFinder } from '@/components/home-v2/PricingFinder';
@@ -91,21 +91,21 @@ export default async function HomePage({ params }) {
       <Marquee services={content.SERVICES} />
       <Intro locale={locale} t={t.home} content={content} />
       <Problems locale={locale} t={t.home} content={content} />
-      <WorkReel
-        locale={locale}
-        studies={reel}
-        t={t.home}
-        heading={<Heading index="02" label={t.home.shippedLabel} title={t.home.shippedTitle} />}
-        foot={
-          <div className="v2-case-end">
-            <p className="v2-case-end-tags">{content.SERVICES.slice(0, 6).map((s) => s.title).join(' · ')}</p>
+      <section id="work" className="v2-section v2-section--sunken">
+        <div className="v2-container">
+          <Reveal>
+            <Heading index="02" label={t.home.shippedLabel} title={t.home.shippedTitle} />
+          </Reveal>
+          <WorkIndex locale={locale} studies={reel} t={t.home} />
+          <div className="v2-work-foot">
+            <p className="v2-work-foot-tags">{content.SERVICES.slice(0, 6).map((s) => s.title).join(' · ')}</p>
             <Link href={`/${locale}/work`} className="v2-btn v2-btn--primary">
               {t.home.viewAllProjects}
               <Icon name="ArrowRight" size={17} className="icon-flip-rtl" aria-hidden="true" />
             </Link>
           </div>
-        }
-      />
+        </div>
+      </section>
       <OpenSource t={t.home} content={content} />
       <Proof t={t.home} content={content} />
       <Process t={t.home} content={content} />
