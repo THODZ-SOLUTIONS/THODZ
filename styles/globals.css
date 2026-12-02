@@ -7,6 +7,7 @@
 @import './tokens/effects.css';
 @import './tokens/motifs.css';
 @import './tokens/base.css';
+@import './tokens/v2.css';
 @import './components/button.css';
 @import './components/controls.css';
 @import './components/layout.css';
@@ -19,6 +20,7 @@
 @import './components/prose.css';
 @import './components/home.css';
 @import './components/motion.css';
+@import './components/v2-home.css';
 
 html {
   scroll-behavior: smooth;
