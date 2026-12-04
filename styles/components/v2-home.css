@@ -293,6 +293,70 @@ html[lang='ar'] .v2 .page-head h1 {
   color: var(--v2-text-muted);
 }
 
+
+/* --- Language menu ------------------------------------------------------------
+   A panel, not a button: with --radius-btn now a pill, the menu (which read
+   that token) turned into an oval. */
+.v2 .locale-switcher-menu {
+  min-width: 212px;
+  padding: 6px;
+  gap: 2px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: var(--p-radius-m);
+  background: color-mix(in srgb, var(--v2-surface-raised) 94%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--v2-shadow-lift);
+}
+.v2 .locale-switcher-option {
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--v2-text-muted);
+}
+.v2 .locale-switcher-option:hover,
+.v2 .locale-switcher-option:focus-visible {
+  color: var(--v2-text);
+  background: var(--v2-chip-bg);
+  outline: none;
+}
+/* The language on screen. */
+.v2 .locale-switcher-option--active {
+  color: var(--v2-text);
+  background: var(--v2-chip-bg);
+  box-shadow: inset 0 0 0 1px var(--v2-chip-border);
+}
+.v2 .locale-switcher-option svg {
+  color: var(--v2-accent-text);
+}
+.v2 .locale-switcher-option--auto {
+  margin-bottom: 4px;
+  border-bottom: 0;
+}
+.v2 .locale-switcher-option--auto::after {
+  content: '';
+  position: absolute;
+  inset-inline: 6px;
+  bottom: -4px;
+  height: 1px;
+  background: var(--v2-line);
+}
+.v2 .locale-switcher-option--auto {
+  position: relative;
+}
+/* Automatic is a mode, not the language on screen: the tick marks it,
+   and the box stays on the one language actually shown. */
+.v2 .locale-switcher-option--auto.locale-switcher-option--active {
+  background: none;
+  box-shadow: none;
+  color: var(--v2-accent-text);
+}
+.v2 .locale-switcher-option--auto.locale-switcher-option--active:hover {
+  background: var(--v2-chip-bg);
+}
+.v2 .locale-switcher-hint {
+  color: var(--v2-text-faint);
+}
+
 /* --- Live dot and clock ---------------------------------------------------------- */
 .v2-live-dot {
   width: 8px;
