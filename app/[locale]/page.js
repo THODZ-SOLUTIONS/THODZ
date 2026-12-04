@@ -6,7 +6,6 @@ import { Reveal } from '@/components/core/Reveal';
 import { ORG_ID, WEBSITE_ID } from '@/lib/seo';
 import { SERVICE_LOCALES } from '@/lib/services';
 import { CONTACT, PRODUCTS, SITE_URL, visible } from '@/lib/config';
-import { FEATURED_CASE_STUDIES } from '@/lib/content';
 import { getDictionary, getContent } from '@/lib/i18n';
 import { Testimonial } from '@/components/marketing/Testimonial';
 import { ContactForm } from '@/components/forms/ContactForm';
@@ -17,7 +16,8 @@ import { LayerStackLoader } from '@/components/home-v2/LayerStackLoader';
 import { ScrollWords } from '@/components/home-v2/ScrollWords';
 import { ProblemExplorer } from '@/components/home-v2/ProblemExplorer';
 import { StackCards } from '@/components/home-v2/StackCards';
-import { deviceShots } from '@/lib/showcase';
+import { ProjectBrowser } from '@/components/home-v2/ProjectBrowser';
+import { DECK_ORDER, EXTRA_PROJECTS, coverShots, deviceShots } from '@/lib/showcase';
 import { TiltCard } from '@/components/home-v2/TiltCard';
 import { ProcessRail } from '@/components/home-v2/ProcessRail';
 import { PricingFinder } from '@/components/home-v2/PricingFinder';
@@ -32,24 +32,40 @@ export default async function HomePage({ params }) {
   const content = getContent(locale);
 
   const bySlug = new Map(content.CASE_STUDIES.map((c) => [c.slug, c]));
-  const featured = FEATURED_CASE_STUDIES.map((c) => bySlug.get(c.slug) || c);
-  // The deck: featured projects, each with the screenshots its laptop and
-  // phone mockups show. Only what renders crosses to the client.
-  const deck = featured.slice(0, 6).map((c) => {
-    const { laptop, phone, phoneIsReal } = deviceShots(c);
-    const pick = (img) => (img ? { src: img.src, w: img.w, h: img.h } : null);
-    return {
+  // The deck: projects with showcase captures, each in a laptop and phone
+  // (or two phones). Only what renders crosses to the client.
+  const deck = DECK_ORDER.map((slug) => bySlug.get(slug))
+    .filter(Boolean)
+    .map((c) => ({
       slug: c.slug,
       tag: c.tag,
       title: c.title,
       before: c.before || null,
       after: c.after || null,
+      summary: c.summary || null,
       metric: c.metric,
-      laptop: pick(laptop),
-      phone: pick(phone),
-      phoneIsReal,
-    };
-  });
+      ...deviceShots(c.slug),
+    }));
+
+  // The browser: every case study plus the extra projects, captures first.
+  const browse = [
+    ...content.CASE_STUDIES.map((c) => ({
+      slug: c.slug,
+      title: c.title,
+      tag: c.tag,
+      category: c.category,
+      summary: c.summary,
+      stack: c.stack || [],
+      href: `/${locale}/work/${c.slug}`,
+      cover: coverShots(c.slug),
+    })),
+    ...EXTRA_PROJECTS.map((x) => ({
+      ...x,
+      ...t.home.extraProjects[x.slug],
+      cover: coverShots(x.slug),
+    })),
+  ].sort((a, b) => (b.cover.kind !== 'none') - (a.cover.kind !== 'none'));
+  const browseCats = t.form.typeOptions.filter((o) => browse.some((p) => p.category === o.value));
 
   return (
     <HomeShell>
@@ -103,6 +119,17 @@ export default async function HomePage({ params }) {
             <Heading index="02" label={t.home.shippedLabel} title={t.home.shippedTitle} />
           </Reveal>
           <StackCards locale={locale} studies={deck} t={t.home} />
+
+          <div id="all-projects" className="v2-browse-head">
+            <div className="v2-eyebrow">
+              <span className="v2-eyebrow-index">02.1</span>
+              <span>{t.home.browseLabel}</span>
+            </div>
+            <h3 className="v2-browse-heading">{t.home.browseTitle}</h3>
+            <p className="v2-browse-sub">{t.home.browseSub}</p>
+          </div>
+          <ProjectBrowser items={browse} categories={browseCats} t={t.home} />
+
           <div className="v2-work-foot">
             <p className="v2-work-foot-tags">{content.SERVICES.slice(0, 6).map((s) => s.title).join(' · ')}</p>
             <Link href={`/${locale}/work`} className="v2-btn v2-btn--primary">

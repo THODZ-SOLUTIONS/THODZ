@@ -77,7 +77,7 @@ export function StackCards({ locale, studies, t }) {
                 <Link href={`/${locale}/work/${s.slug}`}>{s.title}</Link>
               </h3>
 
-              {s.before && s.after && (
+              {s.before && s.after ? (
                 <dl className="v2-deck-ba">
                   <div>
                     <dt>{t.before}</dt>
@@ -88,6 +88,8 @@ export function StackCards({ locale, studies, t }) {
                     <dd>{s.after}</dd>
                   </div>
                 </dl>
+              ) : (
+                s.summary && <p className="v2-deck-summary">{s.summary}</p>
               )}
 
               <div className="v2-deck-foot">
@@ -102,7 +104,7 @@ export function StackCards({ locale, studies, t }) {
               </div>
             </div>
 
-            <div className="v2-deck-scene" aria-hidden="true">
+            <div className={`v2-deck-scene${s.laptop ? '' : ' v2-deck-scene--phones'}`} aria-hidden="true">
               {s.laptop && (
                 <div className="v2-laptop">
                   <div className="v2-laptop-screen">
@@ -118,20 +120,20 @@ export function StackCards({ locale, studies, t }) {
                   <div className="v2-laptop-base" />
                 </div>
               )}
-              {s.phone && (
-                <div className="v2-phone" data-real={s.phoneIsReal}>
+              {s.phones.map((p, k) => (
+                <div key={p.src} className="v2-phone" data-n={k}>
                   <div className="v2-phone-screen">
                     <Image
-                      src={s.phone.src}
+                      src={p.src}
                       alt=""
-                      width={s.phone.w}
-                      height={s.phone.h}
-                      sizes="(max-width: 760px) 30vw, 200px"
-                      loading="lazy"
+                      width={p.w}
+                      height={p.h}
+                      sizes={s.laptop ? '(max-width: 760px) 30vw, 200px' : '(max-width: 760px) 40vw, 260px'}
+                      loading={i === 0 && !s.laptop ? 'eager' : 'lazy'}
                     />
                   </div>
                 </div>
-              )}
+              ))}
             </div>
             <span className="v2-deck-shade" aria-hidden="true" />
           </div>
