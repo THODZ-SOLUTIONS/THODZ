@@ -1,5 +1,6 @@
 import { JsonLd } from '@/components/core/JsonLd';
-import { ShippedGrid } from '@/components/home/ShippedCarousel';
+import { ProjectBrowser } from '@/components/home-v2/ProjectBrowser';
+import { buildBrowseItems } from '@/lib/showcase';
 import { PageHead } from '@/components/marketing/PageHead';
 import { SITE_URL } from '@/lib/config';
 import { buildMetadata, breadcrumbSchema } from '@/lib/seo';
@@ -22,9 +23,10 @@ export default async function WorkPage({ params }) {
   const t = getDictionary(locale).work;
   const { CASE_STUDIES } = getContent(locale);
 
-  // Projects we can show come first; within each group the curated order in
-  // lib/content.js holds.
-  const studies = [...CASE_STUDIES].sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0));
+  const dict = getDictionary(locale);
+  // Every project, filterable and searchable, the ones with captures first.
+  const items = buildBrowseItems(CASE_STUDIES, locale, dict.home.extraProjects);
+  const categories = dict.form.typeOptions.filter((o) => items.some((p) => p.category === o.value));
 
   return (
     <div>
@@ -40,9 +42,9 @@ export default async function WorkPage({ params }) {
               nothing in between. The grid has no visible heading by design,
               so the h2 is there for screen readers and for the outline. */}
           <h2 className="sr-only">{t.gridHeading}</h2>
-          {/* Same card as the homepage grid, so a project looks identical
+          {/* Same browser as the homepage, so a project looks identical
               wherever you meet it. */}
-          <ShippedGrid locale={locale} studies={studies} />
+          <ProjectBrowser items={items} categories={categories} t={dict.home} />
         </div>
       </section>
     </div>

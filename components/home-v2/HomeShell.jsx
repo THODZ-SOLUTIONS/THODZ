@@ -9,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * The v2 home's runtime: smooth scrolling, the cursor spotlight, and the
+ * The v2 site's runtime, mounted once in the layout: smooth scrolling, the cursor spotlight, and the
  * reduced-motion contract every animated child inherits.
  *
  * - Lenis drives the window scroll and feeds GSAP's ticker, so ScrollTrigger
@@ -19,10 +19,9 @@ gsap.registerPlugin(ScrollTrigger);
  * - prefers-reduced-motion: no Lenis, no spotlight, and MotionConfig makes
  *   every Motion component skip transform animations.
  *
- * Everything is torn down on unmount, so leaving the home page hands the
- * other pages back their native scrolling.
+ * Everything is torn down on unmount.
  */
-export function HomeShell({ children }) {
+export function SiteShell({ children }) {
   const rootRef = useRef(null);
 
   useEffect(() => {

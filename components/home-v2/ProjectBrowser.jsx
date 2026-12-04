@@ -117,7 +117,9 @@ function BrowseCard({ p, t }) {
             <Image
               key={s.src}
               src={s.src}
-              alt=""
+              // The first shot names the project for image search; the
+              // cover is aria-hidden, so screen readers hear the title once.
+              alt={i === 0 ? `${p.title}: ${s.label}` : ''}
               width={s.w}
               height={s.h}
               sizes="(max-width: 680px) 92vw, (max-width: 1100px) 46vw, 380px"
@@ -132,7 +134,7 @@ function BrowseCard({ p, t }) {
               const s = p.cover.shots[(frame + k) % n];
               return (
                 <div key={k} className="v2-browse-phone">
-                  <Image src={s.src} alt="" width={s.w} height={s.h} sizes="140px" loading="lazy" />
+                  <Image src={s.src} alt={k === 0 ? `${p.title}: ${s.label}` : ''} width={s.w} height={s.h} sizes="140px" loading="lazy" />
                 </div>
               );
             })}

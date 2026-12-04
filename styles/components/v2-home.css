@@ -26,14 +26,36 @@
   --text-tertiary: var(--v2-text-faint);
   --text-accent: var(--v2-accent-text);
   --fg-0: var(--v2-text);
+
+  /* The rest of the site's components read v1 tokens too; with the v2
+     system applied site-wide, these make every page share one look. */
+  --bg-0: var(--v2-surface);
+  --bg-1: var(--v2-surface-raised);
+  --bg-2: var(--v2-surface-card);
+  --fg-1: var(--v2-text);
+  --fg-2: var(--v2-text-muted);
+  --fg-3: var(--v2-text-faint);
+  --font-display: var(--v2-font-display);
+  --font-body: var(--v2-font-body);
+  --font-mono: var(--v2-font-mono);
+  --accent-primary: var(--v2-accent);
+  --accent-primary-hover: var(--v2-accent-hover);
+  --border-focus: var(--v2-live);
+  --grid-line: var(--v2-grid-line);
+  --radius-card: var(--p-radius-l);
+  --radius-btn: var(--p-radius-pill);
+  --tracking-display: var(--v2-tracking-display);
 }
 
-/* Lenis owns the scroll while the v2 home is mounted; native smooth
-   scrolling would fight it. */
+/* Lenis owns the scroll while it is mounted; native smooth scrolling would
+   fight it. With html { scroll-behavior: smooth } left on, a native
+   scrollIntoView() (focus moves, in-page find, scripts) animated and Lenis
+   cancelled it on its next frame, so the page never moved. */
 html.lenis,
 html.lenis body {
   height: auto;
 }
+html.lenis,
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
@@ -213,6 +235,62 @@ html.lenis body {
 .v2-faq-item summary:focus-visible {
   outline: 2px solid var(--v2-live);
   outline-offset: 3px;
+}
+
+
+/* --- Inner pages ------------------------------------------------------------
+   The page header every inner route opens with, in the v2 language: the hero's
+   aura and grid behind a display title, and the eyebrow as a mono label. */
+.v2 .page-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 104px) 0 clamp(40px, 5vw, 64px);
+  background:
+    radial-gradient(55% 110% at 88% -20%, var(--v2-aura-1), transparent 62%),
+    radial-gradient(40% 90% at 0% 120%, var(--v2-aura-3), transparent 62%),
+    var(--v2-surface);
+  border-bottom: 1px solid var(--v2-line);
+}
+.v2 .page-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(var(--v2-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--v2-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 90% at 70% 0%, #000 30%, transparent 78%);
+}
+.v2 .page-head h1 {
+  font-family: var(--v2-font-display);
+  font-size: var(--p-fs-display);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: var(--v2-tracking-display);
+  color: var(--v2-text);
+  text-wrap: balance;
+}
+html[lang='ar'] .v2 .page-head h1 {
+  line-height: 1.3;
+}
+.v2 .page-head-eyebrow,
+.v2 .page-head .eyebrow {
+  font-family: var(--v2-font-mono);
+  font-size: var(--p-fs-micro);
+  letter-spacing: var(--v2-tracking-label);
+  text-transform: uppercase;
+  color: var(--v2-accent-text);
+}
+.v2 .page-head-eyebrow::before {
+  inline-size: 26px;
+  block-size: 2px;
+  background: var(--v2-gradient-signal);
+}
+.v2 .page-head .home-lede,
+.v2 .page-head .case-hero-summary {
+  font-size: var(--p-fs-lead);
+  color: var(--v2-text-muted);
 }
 
 /* --- Live dot and clock ---------------------------------------------------------- */
@@ -1343,6 +1421,48 @@ html[lang='ar'] .v2-deck-title {
   .v2-browse-card:focus-within {
     transform: none;
   }
+}
+
+
+/* --- Case study visuals from the showcase captures -------------------------- */
+.case-devices-wrap {
+  padding-top: clamp(32px, 5vw, 56px);
+}
+.case-devices {
+  max-width: 920px;
+  margin-inline: auto;
+}
+.case-devices.v2-deck-scene--phones {
+  max-width: 560px;
+}
+.case-gallery-desktop {
+  gap: 24px;
+}
+.case-gallery-phones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 28px 20px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.case-gallery-phones figure {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.case-gallery-phones .v2-phone {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: 190px;
+}
+.case-gallery-phones figcaption {
+  font-family: var(--v2-font-mono);
+  font-size: 12px;
+  color: var(--v2-text-faint);
+  text-align: center;
 }
 
 /* --- Open source ----------------------------------------------------------------------------- */

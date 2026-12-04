@@ -2,6 +2,7 @@ import '@/styles/globals.css';
 import { preload } from 'react-dom';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
+import { SiteShell } from '@/components/home-v2/HomeShell';
 import { JsonLd } from '@/components/core/JsonLd';
 import { SITE_URL, CONTACT, SOCIALS, ADDRESS } from '@/lib/config';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
@@ -130,22 +131,26 @@ export default async function RootLayout({ children, params }) {
           dangerouslySetInnerHTML={{ __html: `<script>${THEME_INIT_SCRIPT}</script>` }}
         />
         <JsonLd data={organizationSchema(locale)} />
-        <Navbar
-          locale={locale}
-          t={t.nav}
-          showServices={showServices}
-          pageLocales={pageLocales()}
-          showBlog={showBlog}
-        />
-        <main>{children}</main>
-        <Footer
-          locale={locale}
-          t={t}
-          showServices={showServices}
-          landingLinks={landingLinks}
-          serviceLinks={serviceLinks}
-          showBlog={showBlog}
-        />
+        {/* The v2 design system ("Signal") applies site-wide: tokens, smooth
+            scrolling and the cursor spotlight live in the shell. */}
+        <SiteShell>
+          <Navbar
+            locale={locale}
+            t={t.nav}
+            showServices={showServices}
+            pageLocales={pageLocales()}
+            showBlog={showBlog}
+          />
+          <main>{children}</main>
+          <Footer
+            locale={locale}
+            t={t}
+            showServices={showServices}
+            landingLinks={landingLinks}
+            serviceLinks={serviceLinks}
+            showBlog={showBlog}
+          />
+        </SiteShell>
       </body>
     </html>
   );

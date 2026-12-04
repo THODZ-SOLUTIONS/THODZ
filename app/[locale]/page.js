@@ -9,7 +9,6 @@ import { CONTACT, PRODUCTS, SITE_URL, visible } from '@/lib/config';
 import { getDictionary, getContent } from '@/lib/i18n';
 import { Testimonial } from '@/components/marketing/Testimonial';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { HomeShell } from '@/components/home-v2/HomeShell';
 import { Magnetic } from '@/components/home-v2/Magnetic';
 import { LiveClock } from '@/components/home-v2/LiveClock';
 import { LayerStackLoader } from '@/components/home-v2/LayerStackLoader';
@@ -17,7 +16,7 @@ import { ScrollWords } from '@/components/home-v2/ScrollWords';
 import { ProblemExplorer } from '@/components/home-v2/ProblemExplorer';
 import { StackCards } from '@/components/home-v2/StackCards';
 import { ProjectBrowser } from '@/components/home-v2/ProjectBrowser';
-import { DECK_ORDER, EXTRA_PROJECTS, coverShots, deviceShots } from '@/lib/showcase';
+import { DECK_ORDER, buildBrowseItems, deviceShots } from '@/lib/showcase';
 import { TiltCard } from '@/components/home-v2/TiltCard';
 import { ProcessRail } from '@/components/home-v2/ProcessRail';
 import { PricingFinder } from '@/components/home-v2/PricingFinder';
@@ -48,27 +47,11 @@ export default async function HomePage({ params }) {
     }));
 
   // The browser: every case study plus the extra projects, captures first.
-  const browse = [
-    ...content.CASE_STUDIES.map((c) => ({
-      slug: c.slug,
-      title: c.title,
-      tag: c.tag,
-      category: c.category,
-      summary: c.summary,
-      stack: c.stack || [],
-      href: `/${locale}/work/${c.slug}`,
-      cover: coverShots(c.slug),
-    })),
-    ...EXTRA_PROJECTS.map((x) => ({
-      ...x,
-      ...t.home.extraProjects[x.slug],
-      cover: coverShots(x.slug),
-    })),
-  ].sort((a, b) => (b.cover.kind !== 'none') - (a.cover.kind !== 'none'));
+  const browse = buildBrowseItems(content.CASE_STUDIES, locale, t.home.extraProjects);
   const browseCats = t.form.typeOptions.filter((o) => browse.some((p) => p.category === o.value));
 
   return (
-    <HomeShell>
+    <>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -145,7 +128,7 @@ export default async function HomePage({ params }) {
       <Pricing locale={locale} t={t.home} tCard={t.engagementCard} content={content} />
       <FaqSection t={t.home} content={content} />
       <Start locale={locale} t={t.home} tForm={t.form} />
-    </HomeShell>
+    </>
   );
 }
 
