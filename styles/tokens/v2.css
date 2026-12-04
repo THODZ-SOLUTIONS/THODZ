@@ -1,0 +1,220 @@
+/* ==========================================================================
+   THODZ v2 design system: "Signal"
+   ==========================================================================
+
+   The idea: a studio that owns every layer of the stack should look like an
+   instrument panel, not a brochure. Deep ink surfaces, one confident cobalt,
+   an ion-cyan "live" signal, and amber reserved for the human moments
+   (people, replies, the clock in Algiers). Glass and glow only where light
+   would actually come from: behind the hero stack and under the cursor.
+
+   Three layers, as in docs: primitive -> semantic -> component.
+   Components read the component and semantic layers only, never a primitive.
+
+   Scoped to .v2 so the rest of the site keeps its current system until the
+   redesign is approved. Theme follows the site's own data-theme switch: dark
+   is the designed-for default, light is a full, considered alternative. */
+
+/* --- 1. Primitives -------------------------------------------------------- */
+:root {
+  /* Ink: a blue-black ramp, so dark surfaces read as deep rather than grey. */
+  --p-ink-1000: #03050a;
+  --p-ink-950: #060912;
+  --p-ink-900: #0a0f1c;
+  --p-ink-850: #0e1424;
+  --p-ink-800: #131a2d;
+  --p-ink-700: #1c2540;
+  --p-ink-600: #2a3554;
+  --p-ink-500: #47536f;
+  --p-ink-400: #7a86a1;
+  --p-ink-300: #a9b2c6;
+  --p-ink-200: #d3d9e6;
+  --p-ink-100: #eaeef5;
+  --p-ink-50: #f5f7fb;
+  --p-white: #ffffff;
+
+  /* Cobalt: the brand accent, carried over from v1 so the two systems are
+     recognisably the same company. */
+  --p-cobalt-200: #c3d0ff;
+  --p-cobalt-300: #8fa8ff;
+  --p-cobalt-400: #5c7fff;
+  --p-cobalt-500: #2e5bff;
+  --p-cobalt-600: #2448d1;
+  --p-cobalt-700: #1a359c;
+
+  /* Ion: the "live" signal. Status dots, running counters, focus rings. */
+  --p-ion-300: #8ff5e4;
+  --p-ion-400: #3fe6cc;
+  --p-ion-600: #0f9c88;
+  --p-ion-700: #0b7466;
+
+  /* Amber: the human accent. Used sparingly, never for fills. */
+  --p-amber-400: #ffc061;
+  --p-amber-500: #ffb545;
+  --p-amber-700: #8a5510;
+
+  /* Violet: only inside gradients, between cobalt and ion. */
+  --p-violet-500: #7b5cff;
+
+  /* Type primitives. */
+  --p-font-display: 'Bricolage Grotesque', 'Poppins', system-ui, sans-serif;
+  --p-font-body: 'Poppins', system-ui, sans-serif;
+  --p-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Fluid sizes, tuned so the longest translations (German, Dutch) still fit
+     the hero at 360px wide. */
+  --p-fs-mega: clamp(2.6rem, 1.4rem + 5.6vw, 6.6rem);
+  --p-fs-display: clamp(2.1rem, 1.3rem + 3.4vw, 4.4rem);
+  --p-fs-title: clamp(1.45rem, 1.15rem + 1.2vw, 2.1rem);
+  --p-fs-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.3rem);
+  --p-fs-body: 1rem;
+  --p-fs-small: 0.875rem;
+  --p-fs-micro: 0.75rem;
+
+  /* Spacing: a 4px base, named by step. */
+  --p-space-1: 4px;
+  --p-space-2: 8px;
+  --p-space-3: 12px;
+  --p-space-4: 16px;
+  --p-space-5: 24px;
+  --p-space-6: 32px;
+  --p-space-7: 48px;
+  --p-space-8: 64px;
+  --p-space-9: 96px;
+  --p-space-10: 144px;
+
+  --p-radius-s: 10px;
+  --p-radius-m: 16px;
+  --p-radius-l: 24px;
+  --p-radius-xl: 36px;
+  --p-radius-pill: 999px;
+
+  --p-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --p-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* --- 2. Semantic: dark (the default) ------------------------------------- */
+.v2 {
+  --v2-surface: var(--p-ink-950);
+  --v2-surface-raised: var(--p-ink-900);
+  --v2-surface-card: rgba(19, 26, 45, 0.62);
+  --v2-surface-sunken: var(--p-ink-1000);
+  --v2-glass: rgba(14, 20, 36, 0.55);
+  --v2-line: rgba(169, 178, 198, 0.12);
+  --v2-line-strong: rgba(169, 178, 198, 0.24);
+
+  --v2-text: var(--p-ink-50);
+  --v2-text-muted: var(--p-ink-300);
+  --v2-text-faint: var(--p-ink-400);
+  --v2-text-on-accent: var(--p-white);
+
+  --v2-accent: var(--p-cobalt-500);
+  --v2-accent-hover: var(--p-cobalt-400);
+  --v2-accent-text: var(--p-cobalt-300);
+  --v2-live: var(--p-ion-400);
+  --v2-human: var(--p-amber-500);
+
+  /* Light sources: the hero aura and the cursor spotlight. */
+  --v2-aura-1: rgba(46, 91, 255, 0.36);
+  --v2-aura-2: rgba(123, 92, 255, 0.22);
+  --v2-aura-3: rgba(63, 230, 204, 0.16);
+  --v2-spot: rgba(92, 127, 255, 0.14);
+  --v2-grid-line: rgba(169, 178, 198, 0.055);
+
+  --v2-gradient-signal: linear-gradient(100deg, var(--p-cobalt-300) 0%, var(--p-violet-500) 45%, var(--p-ion-400) 100%);
+
+  /* Per-card glows for the work deck, cycled. */
+  --v2-tint-0: rgba(46, 91, 255, 0.32);
+  --v2-tint-1: rgba(123, 92, 255, 0.28);
+  --v2-tint-2: rgba(63, 230, 204, 0.18);
+
+  --v2-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  --v2-shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 40px 80px -30px rgba(10, 20, 60, 0.9);
+
+  --v2-font-display: var(--p-font-display);
+  --v2-font-body: var(--p-font-body);
+  --v2-font-mono: var(--p-font-mono);
+  --v2-tracking-display: -0.035em;
+  --v2-tracking-label: 0.14em;
+
+  color-scheme: dark;
+}
+
+/* --- 2b. Semantic: light --------------------------------------------------- */
+[data-theme='light'] .v2 {
+  --v2-surface: var(--p-ink-50);
+  --v2-surface-raised: var(--p-white);
+  --v2-surface-card: rgba(255, 255, 255, 0.72);
+  --v2-surface-sunken: var(--p-ink-100);
+  --v2-glass: rgba(255, 255, 255, 0.66);
+  --v2-line: rgba(10, 15, 28, 0.09);
+  --v2-line-strong: rgba(10, 15, 28, 0.17);
+
+  --v2-text: var(--p-ink-900);
+  --v2-text-muted: var(--p-ink-500);
+  --v2-text-faint: #5d6880;
+
+  --v2-accent: var(--p-cobalt-500);
+  --v2-accent-hover: var(--p-cobalt-600);
+  --v2-accent-text: var(--p-cobalt-600);
+  --v2-live: var(--p-ion-700);
+  --v2-human: var(--p-amber-700);
+
+  --v2-aura-1: rgba(46, 91, 255, 0.2);
+  --v2-aura-2: rgba(123, 92, 255, 0.12);
+  --v2-aura-3: rgba(15, 156, 136, 0.1);
+  --v2-spot: rgba(46, 91, 255, 0.08);
+  --v2-grid-line: rgba(10, 15, 28, 0.05);
+
+  --v2-gradient-signal: linear-gradient(100deg, var(--p-cobalt-600) 0%, var(--p-violet-500) 50%, var(--p-ion-600) 100%);
+
+  --v2-tint-0: rgba(46, 91, 255, 0.16);
+  --v2-tint-1: rgba(123, 92, 255, 0.14);
+  --v2-tint-2: rgba(15, 156, 136, 0.12);
+
+  --v2-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 20px 50px -28px rgba(20, 30, 70, 0.28);
+  --v2-shadow-lift: 0 1px 0 rgba(255, 255, 255, 1) inset, 0 34px 70px -30px rgba(20, 30, 90, 0.35);
+
+  color-scheme: light;
+}
+
+/* --- Script-specific type ---------------------------------------------------
+   Bricolage has no Arabic or CJK glyphs. Arabic takes Alexandria in every
+   role and drops letter-spacing (it breaks the joins); Japanese uses the
+   reader's system gothic for CJK, Bricolage for Latin runs. */
+html[lang='ar'] .v2 {
+  --v2-font-display: 'Alexandria', system-ui, sans-serif;
+  --v2-font-body: 'Alexandria', system-ui, sans-serif;
+  --v2-font-mono: 'Alexandria', system-ui, sans-serif;
+  --v2-tracking-display: 0em;
+  --v2-tracking-label: 0em;
+}
+html[lang='ja'] .v2 {
+  --v2-font-display: 'Bricolage Grotesque', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --v2-font-body: 'Poppins', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --v2-tracking-display: -0.01em;
+}
+
+/* --- 3. Component tokens ---------------------------------------------------- */
+.v2 {
+  --v2-card-bg: var(--v2-surface-card);
+  --v2-card-border: var(--v2-line);
+  --v2-card-border-hover: var(--v2-line-strong);
+  --v2-card-radius: var(--p-radius-l);
+  --v2-card-pad: clamp(var(--p-space-5), 3vw, var(--p-space-6));
+
+  --v2-btn-height: 54px;
+  --v2-btn-radius: var(--p-radius-pill);
+  --v2-btn-primary-bg: var(--v2-accent);
+  --v2-btn-primary-bg-hover: var(--v2-accent-hover);
+  --v2-btn-primary-fg: var(--v2-text-on-accent);
+  --v2-btn-ghost-border: var(--v2-line-strong);
+
+  --v2-chip-bg: rgba(92, 127, 255, 0.1);
+  --v2-chip-border: rgba(92, 127, 255, 0.28);
+  --v2-chip-fg: var(--v2-accent-text);
+
+  --v2-section-pad: clamp(var(--p-space-8), 10vw, var(--p-space-10));
+  --v2-container: 1240px;
+  --v2-gutter: clamp(var(--p-space-4), 4vw, var(--p-space-7));
+}

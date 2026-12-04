@@ -1,43 +1,62 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { Icon } from '@/components/core/Icon';
 import { JsonLd } from '@/components/core/JsonLd';
-import { ORG_ID, WEBSITE_ID } from '@/lib/seo';
 import { Reveal } from '@/components/core/Reveal';
-import { HeroArt } from '@/components/home/HeroArt';
-import { ServiceMarquee } from '@/components/home/ServiceMarquee';
+import { ORG_ID, WEBSITE_ID } from '@/lib/seo';
 import { SERVICE_LOCALES } from '@/lib/services';
-import { ProblemPicker } from '@/components/home/ProblemPicker';
-import { ShippedCarousel, ShippedGrid } from '@/components/home/ShippedCarousel';
-import { PricingPicker } from '@/components/home/PricingPicker';
-import { Faq } from '@/components/marketing/Faq';
+import { CONTACT, PRODUCTS, SITE_URL, visible } from '@/lib/config';
+import { getDictionary, getContent } from '@/lib/i18n';
 import { Testimonial } from '@/components/marketing/Testimonial';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { CONTACT, PRODUCTS, SITE_URL, visible } from '@/lib/config';
-import { FEATURED_CASE_STUDIES } from '@/lib/content';
-import { getDictionary, getContent } from '@/lib/i18n';
+import { Magnetic } from '@/components/home-v2/Magnetic';
+import { LiveClock } from '@/components/home-v2/LiveClock';
+import { LayerStackLoader } from '@/components/home-v2/LayerStackLoader';
+import { ScrollWords } from '@/components/home-v2/ScrollWords';
+import { ProblemExplorer } from '@/components/home-v2/ProblemExplorer';
+import { StackCards } from '@/components/home-v2/StackCards';
+import { ProjectBrowser } from '@/components/home-v2/ProjectBrowser';
+import { DECK_ORDER, buildBrowseItems, deviceShots } from '@/lib/showcase';
+import { TiltCard } from '@/components/home-v2/TiltCard';
+import { ProcessRail } from '@/components/home-v2/ProcessRail';
+import { PricingFinder } from '@/components/home-v2/PricingFinder';
 
+// v2 home ("Signal"). Server-rendered throughout: every heading, paragraph,
+// link and the structured data are in the HTML. The motion, 3D and scroll
+// effects are client islands layered on top, and each one degrades to the
+// plain content without JavaScript or under prefers-reduced-motion.
 export default async function HomePage({ params }) {
   const { locale } = await params;
   const t = getDictionary(locale);
   const content = getContent(locale);
 
-  // FEATURED_CASE_STUDIES is ordered and pre-filtered in lib/content.js, but
-  // it holds the English entries; re-resolve against the localized list so
-  // the carousel shows translated titles and before/after copy.
   const bySlug = new Map(content.CASE_STUDIES.map((c) => [c.slug, c]));
-  const featured = FEATURED_CASE_STUDIES.map((c) => bySlug.get(c.slug) || c);
+  // The deck: projects with showcase captures, each in a laptop and phone
+  // (or two phones). Only what renders crosses to the client.
+  const deck = DECK_ORDER.map((slug) => bySlug.get(slug))
+    .filter(Boolean)
+    .map((c) => ({
+      slug: c.slug,
+      tag: c.tag,
+      title: c.title,
+      before: c.before || null,
+      after: c.after || null,
+      summary: c.summary || null,
+      metric: c.metric,
+      ...deviceShots(c.slug),
+    }));
+
+  // The browser: every case study plus the extra projects, captures first.
+  const browse = buildBrowseItems(content.CASE_STUDIES, locale, t.home.extraProjects);
+  const browseCats = t.form.typeOptions.filter((o) => browse.some((p) => p.category === o.value));
 
   return (
-    <div>
-      {/* The site itself, so the three locale trees are understood as one
-          property rather than three unrelated sites. */}
+    <>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           '@id': WEBSITE_ID,
-          // `name` is what Google shows as the site name above every result,
-          // so it is the short brand; the legal name is the alternate.
           name: 'THODZ',
           alternateName: 'THODZ SOLUTIONS',
           url: `${SITE_URL}/${locale}`,
@@ -45,8 +64,6 @@ export default async function HomePage({ params }) {
           publisher: { '@id': ORG_ID },
         }}
       />
-      {/* Products the studio publishes, tied to the organisation. A search for
-          "thodz" already finds THODZ Drop; this says who makes it. */}
       {PRODUCTS.map((p) => (
         <JsonLd
           key={p.url}
@@ -63,8 +80,6 @@ export default async function HomePage({ params }) {
           }}
         />
       ))}
-      {/* The FAQ is answered in full on this page, so the markup belongs
-          here too, not only on /pricing. */}
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -78,45 +93,166 @@ export default async function HomePage({ params }) {
       />
 
       <Hero locale={locale} t={t.home} />
-      <ServiceMarquee services={content.SERVICES} />
-      <HomeIntro locale={locale} t={t.home} content={content} />
+      <Marquee services={content.SERVICES} />
+      <Intro locale={locale} t={t.home} content={content} />
       <Problems locale={locale} t={t.home} content={content} />
-      <Shipped locale={locale} t={t.home} content={content} featured={featured} />
+      <section id="work" className="v2-section v2-section--sunken">
+        <div className="v2-container">
+          <Reveal>
+            <Heading index="02" label={t.home.shippedLabel} title={t.home.shippedTitle} />
+          </Reveal>
+          <StackCards locale={locale} studies={deck} t={t.home} />
+
+          <div id="all-projects" className="v2-browse-head">
+            <div className="v2-eyebrow">
+              <span className="v2-eyebrow-index">02.1</span>
+              <span>{t.home.browseLabel}</span>
+            </div>
+            <h3 className="v2-browse-heading">{t.home.browseTitle}</h3>
+            <p className="v2-browse-sub">{t.home.browseSub}</p>
+          </div>
+          <ProjectBrowser items={browse} categories={browseCats} t={t.home} />
+
+          <div className="v2-work-foot">
+            <p className="v2-work-foot-tags">{content.SERVICES.slice(0, 6).map((s) => s.title).join(' · ')}</p>
+            <Link href={`/${locale}/work`} className="v2-btn v2-btn--primary">
+              {t.home.viewAllProjects}
+              <Icon name="ArrowRight" size={17} className="icon-flip-rtl" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
       <OpenSource t={t.home} content={content} />
       <Proof t={t.home} content={content} />
-      <Timeline t={t.home} content={content} />
+      <Process t={t.home} content={content} />
       <Pricing locale={locale} t={t.home} tCard={t.engagementCard} content={content} />
-      <FaqSection locale={locale} t={t.home} content={content} />
+      <FaqSection t={t.home} content={content} />
       <Start locale={locale} t={t.home} tForm={t.form} />
+    </>
+  );
+}
+
+/** Section heading: an index and label, a display title, an optional lede. */
+function Heading({ index, label, title, sub }) {
+  return (
+    <div className="v2-heading">
+      <div className="v2-eyebrow">
+        {index && <span className="v2-eyebrow-index">{index}</span>}
+        <span>{label}</span>
+      </div>
+      <h2 className="v2-h2">{title}</h2>
+      {sub && <p className="v2-lede">{sub}</p>}
     </div>
   );
 }
 
-/**
- * A short prose introduction under the hero, and the only place on the home
- * page that links to each service page.
- *
- * Both halves are here for the same reason. The hero is a slogan and a
- * marquee of service names that are not links, so before this the home page
- * described what THODZ does without ever saying it in a sentence a search
- * engine could read, and without a single internal link to the pages that
- * answer those queries.
- *
- * The service links render only in the locales that publish service pages;
- * elsewhere the paragraph stands alone rather than pointing at 404s.
- */
-function HomeIntro({ locale, t, content }) {
-  const hasServices = SERVICE_LOCALES.includes(locale);
+function Hero({ locale, t }) {
+  // Split into words for the staggered rise. Languages written without
+  // spaces (Japanese) come through as one piece and rise as a line.
+  const words = t.heroTitle.split(' ');
 
   return (
-    <section className="home-intro">
-      <div className="container">
-        <p className="home-intro-text">{t.intro}</p>
+    <section className="v2-hero">
+      <div className="v2-hero-bg" aria-hidden="true">
+        <span className="v2-aura v2-aura--1" />
+        <span className="v2-aura v2-aura--2" />
+        <span className="v2-aura v2-aura--3" />
+        <span className="v2-hero-grid" />
+      </div>
+
+      <div className="v2-container v2-hero-inner">
+        <div className="v2-hero-copy">
+          <LiveClock />
+          {/* The eyebrow stays inside the h1: it carries the phrase people
+              search for, while the slogan is what a reader takes away. */}
+          <h1 className="v2-hero-title">
+            <span className="v2-hero-eyebrow">{t.heroEyebrow}</span>
+            <span className="v2-hero-words">
+              {/* The space sits between the masks, not inside one: a trailing
+                  space inside an inline-block collapses. */}
+              {words.map((w, i) => (
+                <Fragment key={i}>
+                  {i > 0 && ' '}
+                  <span className="v2-hero-word" style={{ '--i': i }}>
+                    <span>{w}</span>
+                  </span>
+                </Fragment>
+              ))}
+            </span>
+          </h1>
+          <p className="v2-hero-sub">{t.heroSub}</p>
+
+          <div className="v2-hero-actions">
+            <Magnetic>
+              <Link href={CONTACT.bookingUrl || `/${locale}/contact`} className="v2-btn v2-btn--primary v2-btn--lg">
+                {t.heroCtaPrimary}
+                <Icon name="ArrowRight" size={18} className="icon-flip-rtl" aria-hidden="true" />
+              </Link>
+            </Magnetic>
+            <Link href={`/${locale}/work`} className="v2-btn v2-btn--ghost v2-btn--lg">
+              {t.heroCtaSecondary}
+            </Link>
+          </div>
+
+          <ul className="v2-hero-assurances">
+            {[t.heroAssuranceReply, t.heroAssurancePrice].map((a) => (
+              <li key={a}>
+                <Icon name="Check" size={15} aria-hidden="true" />
+                <span>{a}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="v2-hero-visual">
+          <LayerStackLoader />
+        </div>
+      </div>
+
+      <a href="#intro" className="v2-scroll-cue" aria-hidden="true" tabIndex={-1}>
+        <span />
+      </a>
+    </section>
+  );
+}
+
+// Two rows of service names drifting in opposite directions. Pure CSS; the
+// second copy of each row exists only to make the loop seamless.
+function Marquee({ services }) {
+  const row = (reverse) => (
+    <div className={`v2-marquee-row${reverse ? ' v2-marquee-row--reverse' : ''}`}>
+      {[0, 1].map((copy) => (
+        <div className="v2-marquee-track" key={copy} aria-hidden={copy === 1 || undefined}>
+          {services.map((s) => (
+            <span className="v2-marquee-item" key={s.title}>
+              <Icon name={s.icon} size={22} aria-hidden="true" />
+              {s.title}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <div className="v2-marquee">
+      {row(false)}
+      <div aria-hidden="true">{row(true)}</div>
+    </div>
+  );
+}
+
+function Intro({ locale, t, content }) {
+  const hasServices = SERVICE_LOCALES.includes(locale);
+  return (
+    <section id="intro" className="v2-section v2-intro">
+      <div className="v2-container">
+        <ScrollWords text={t.intro} locale={locale} className="v2-intro-text" />
         {hasServices && (
-          <nav className="home-intro-links" aria-label={t.introServicesLabel}>
+          <nav className="v2-intro-links" aria-label={t.introServicesLabel}>
             {content.SERVICE_PAGES.map((s) => (
-              <Link key={s.slug} href={`/${locale}/services/${s.slug}`}>
+              <Link key={s.slug} href={`/${locale}/services/${s.slug}`} className="v2-pill">
                 {s.title}
+                <Icon name="ArrowUpRight" size={14} aria-hidden="true" />
               </Link>
             ))}
           </nav>
@@ -126,81 +262,15 @@ function HomeIntro({ locale, t, content }) {
   );
 }
 
-/** Section wrapper: index label, title, optional lede. */
-function SectionHead({ index, label, title, sub }) {
-  return (
-    <div className="home-head">
-      <div>
-        <div className="section-index">
-          <b>{index}</b> · {label}
-        </div>
-        <h2 className="home-h2">{title}</h2>
-      </div>
-      {sub && <p className="home-lede">{sub}</p>}
-    </div>
-  );
-}
-
-function Hero({ locale, t }) {
-  return (
-    <section className="hero-v2">
-      <div className="container">
-        <div className="hero-v2-grid">
-          <div>
-            {/* The eyebrow lives inside the h1 rather than beside it. It
-                carries the phrase people actually search for, and the h1 is
-                the strongest on-page signal of what a page is about — while
-                the slogan, which is what a reader should take away, stays the
-                visible headline. Styling is unchanged: .hero-v2-eyebrow keeps
-                its own size, weight and colour inside the heading. */}
-            <h1 className="hero-v2-title">
-              <span className="hero-v2-eyebrow">{t.heroEyebrow}</span>
-              {t.heroTitle}
-            </h1>
-            <p className="hero-v2-sub">{t.heroSub}</p>
-            <div className="hero-v2-actions">
-              {/* No calendar is configured (CONTACT.bookingUrl is null), so
-                  the primary CTA goes to the contact form rather than a
-                  dead booking link. */}
-              <Link
-                href={CONTACT.bookingUrl || `/${locale}/contact`}
-                className="btn btn--primary btn--lg"
-              >
-                {t.heroCtaPrimary}
-                <Icon name="ArrowRight" size={17} aria-hidden="true" />
-              </Link>
-              <Link href={`/${locale}/work`} className="btn btn--secondary btn--lg">
-                {t.heroCtaSecondary}
-              </Link>
-            </div>
-            <div className="hero-v2-assurances">
-              {[t.heroAssuranceReply, t.heroAssurancePrice].map((a) => (
-                <div className="hero-v2-assurance" key={a}>
-                  <Icon name="Check" size={16} aria-hidden="true" />
-                  <span>{a}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="hero-v2-art">
-            <HeroArt />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Problems({ locale, t, content }) {
   return (
-    <section id="problems" className="section">
-      <div className="container">
+    <section id="problems" className="v2-section">
+      <div className="v2-container">
         <Reveal>
-          <SectionHead index="01" label={t.problemLabel} title={t.problemTitle} sub={t.problemSub} />
+          <Heading index="01" label={t.problemLabel} title={t.problemTitle} sub={t.problemSub} />
         </Reveal>
-        <Reveal delay={100}>
-          <ProblemPicker
+        <Reveal delay={120}>
+          <ProblemExplorer
             locale={locale}
             problems={content.PROBLEMS}
             disciplineLabels={content.DISCIPLINE_LABELS}
@@ -213,98 +283,34 @@ function Problems({ locale, t, content }) {
   );
 }
 
-function Shipped({ locale, t, content, featured }) {
-  // The carousel leads with the projects that have screenshots; the grid
-  // below shows the next four of everything else.
-  const featuredSlugs = new Set(featured.map((c) => c.slug));
-  // Lead the grid with projects that have a screenshot; the sort is stable, so
-  // within each group the curated order in lib/content.js is preserved.
-  const rest = content.CASE_STUDIES.filter((c) => !featuredSlugs.has(c.slug))
-    .sort((a, b) => (b.images?.length ? 1 : 0) - (a.images?.length ? 1 : 0))
-    .slice(0, 4);
-
-  return (
-    <section id="work" className="section section--sunken">
-      <div className="container">
-        <Reveal>
-          <ShippedCarousel
-            locale={locale}
-            studies={featured}
-            t={t}
-            heading={
-              <div>
-                <div className="section-index">
-                  <b>02</b> · {t.shippedLabel}
-                </div>
-                <h2 className="home-h2">{t.shippedTitle}</h2>
-              </div>
-            }
-          />
-        </Reveal>
-        {rest.length > 0 && (
-          <Reveal delay={150}>
-            <ShippedGrid locale={locale} studies={rest} />
-          </Reveal>
-        )}
-        <div className="shipped-foot">
-          <Link href={`/${locale}/work`} className="btn btn--primary btn--md">
-            {t.viewAllProjects}
-            <Icon name="ArrowRight" size={16} aria-hidden="true" />
-          </Link>
-          <span className="shipped-foot-tags">
-            {content.SERVICES.slice(0, 6).map((s) => s.title).join(' · ')}
-          </span>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// Packages the team maintains on pub.dev. Every claim here is checkable by
-// following the link, which is the point of the section.
 function OpenSource({ t, content }) {
   const pkgs = content.OPEN_SOURCE;
   if (!pkgs?.length) return null;
-
   return (
-    <section id="open-source" className="section">
-      <div className="container">
+    <section id="open-source" className="v2-section">
+      <div className="v2-container">
         <Reveal>
-          <div className="home-head">
-            <div>
-              <div className="section-index">{t.openSourceLabel}</div>
-              <h2 className="home-h2">{t.openSourceTitle}</h2>
-            </div>
-            <p className="home-lede">{t.openSourceSub}</p>
-          </div>
+          <Heading label={t.openSourceLabel} title={t.openSourceTitle} sub={t.openSourceSub} />
         </Reveal>
-        <Reveal delay={100}>
-          <div className="oss-grid">
+        <Reveal delay={120}>
+          <div className="v2-oss">
             {pkgs.map((p) => (
-              <a
-                key={p.name}
-                className="oss-card"
-                href={p.pubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <h3 className="oss-tagline">{p.tagline}</h3>
-                <p className="oss-desc">{p.description}</p>
-                <div className="oss-foot">
-                  <span className="oss-name">{p.name}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="oss-link">
-                    {t.openSourceCta}
-                    <Icon name="ArrowUpRight" size={15} aria-hidden="true" />
-                  </span>
-                </div>
-              </a>
+              <TiltCard key={p.name} href={p.pubUrl} target="_blank" rel="noopener noreferrer" className="v2-oss-card">
+                <span className="v2-oss-glow" aria-hidden="true" />
+                <span className="v2-oss-name">{p.name}</span>
+                <h3 className="v2-oss-title">{p.tagline}</h3>
+                <p className="v2-oss-desc">{p.description}</p>
+                <span className="v2-link">
+                  {t.openSourceCta}
+                  <Icon name="ArrowUpRight" size={15} aria-hidden="true" />
+                </span>
+              </TiltCard>
             ))}
           </div>
         </Reveal>
         {t.openSourceClosing && (
-          <Reveal delay={150}>
-            <p className="oss-closing">{t.openSourceClosing}</p>
+          <Reveal delay={180}>
+            <p className="v2-oss-closing">{t.openSourceClosing}</p>
           </Reveal>
         )}
       </div>
@@ -312,19 +318,15 @@ function OpenSource({ t, content }) {
   );
 }
 
-// Real, approved quotes only. Both lists are placeholder-gated in
-// lib/config.js, so in production this section renders nothing at all
-// rather than an empty shell with a quotation mark in it.
+// Real, approved quotes only; renders nothing until one exists.
 function Proof({ t, content }) {
   const quotes = visible(content.TESTIMONIALS);
   if (!quotes.length) return null;
   return (
-    <section className="section">
-      <div className="container">
-        <div className="home-eyebrow" style={{ marginBottom: 'var(--space-6)' }}>
-          {t.proofEyebrow}
-        </div>
-        <div className="grid-2">
+    <section className="v2-section">
+      <div className="v2-container">
+        <div className="v2-eyebrow">{t.proofEyebrow}</div>
+        <div className="v2-quotes">
           {quotes.map((q) => (
             <Testimonial key={q.name + q.quote.slice(0, 12)} {...q} />
           ))}
@@ -334,29 +336,16 @@ function Proof({ t, content }) {
   );
 }
 
-function Timeline({ t, content }) {
+function Process({ t, content }) {
   return (
-    <section id="process" className="section">
-      <div className="container">
-        <Reveal>
-          <SectionHead
-            index="03"
-            label={t.timelineLabel}
-            title={t.timelineTitle}
-            sub={t.timelineSub}
-          />
-        </Reveal>
-        <Reveal delay={100}>
-          <div className="timeline-grid">
-            {content.TIMELINE.map((step) => (
-              <article className="timeline-card" key={step.title}>
-                <div className="timeline-when">{step.when}</div>
-                <h3 className="timeline-title">{step.title}</h3>
-                <p className="timeline-text">{step.text}</p>
-              </article>
-            ))}
-          </div>
-        </Reveal>
+    <section id="process" className="v2-section">
+      <div className="v2-container v2-process">
+        <div className="v2-process-head">
+          <Reveal>
+            <Heading index="03" label={t.timelineLabel} title={t.timelineTitle} sub={t.timelineSub} />
+          </Reveal>
+        </div>
+        <ProcessRail steps={content.TIMELINE} />
       </div>
     </section>
   );
@@ -364,27 +353,18 @@ function Timeline({ t, content }) {
 
 function Pricing({ locale, t, tCard, content }) {
   return (
-    <section id="pricing" className="section section--sunken">
-      <div className="container">
+    <section id="pricing" className="v2-section v2-section--sunken">
+      <div className="v2-container">
         <Reveal>
-          <SectionHead
-            index="04"
-            label={t.pricingLabel}
-            title={t.pricingTitle}
-            sub={t.pricingSub}
-          />
+          <Heading index="04" label={t.pricingLabel} title={t.pricingTitle} sub={t.pricingSub} />
         </Reveal>
-        <Reveal delay={100}>
-          <PricingPicker
-            locale={locale}
-            engagements={content.ENGAGEMENTS}
-            t={t}
-            tCard={tCard}
-          />
+        <Reveal delay={120}>
+          <PricingFinder locale={locale} engagements={content.ENGAGEMENTS} t={t} tCard={tCard} />
         </Reveal>
-        <div style={{ marginTop: 'var(--space-8)', textAlign: 'center' }}>
-          <Link href={`/${locale}/pricing`} className="btn btn--secondary btn--md">
+        <div className="v2-center">
+          <Link href={`/${locale}/pricing`} className="v2-link">
             {t.pricingCta}
+            <Icon name="ArrowRight" size={15} className="icon-flip-rtl" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -392,25 +372,33 @@ function Pricing({ locale, t, tCard, content }) {
   );
 }
 
-function FaqSection({ locale, t, content }) {
+// Native <details>: works without JS, keyboard operable, and expandable by
+// the browser's find-in-page.
+function FaqSection({ t, content }) {
   return (
-    <section id="faq" className="section">
-      <div className="container">
-        <div className="faq-layout">
-          <div className="faq-aside">
-            <div className="section-index">
-              <b>05</b> · {t.faqLabel}
-            </div>
-            <h2 className="home-h2">{t.faqTitle}</h2>
-            <p className="home-lede" style={{ marginTop: 'var(--space-5)' }}>
-              {t.faqSub}{' '}
-              <a href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener noreferrer">
-                WhatsApp
-              </a>
-              .
-            </p>
-          </div>
-          <Faq items={content.FAQ} />
+    <section id="faq" className="v2-section">
+      <div className="v2-container v2-faq-layout">
+        <Reveal>
+          <Heading index="05" label={t.faqLabel} title={t.faqTitle} />
+          <p className="v2-lede">
+            {t.faqSub}{' '}
+            <a href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener noreferrer" className="v2-inline-link">
+              WhatsApp
+            </a>
+            .
+          </p>
+        </Reveal>
+        <div className="v2-faq">
+          {content.FAQ.map((item, i) => (
+            <details key={item.q} className="v2-faq-item">
+              <summary>
+                <span className="v2-faq-index">{String(i + 1).padStart(2, '0')}</span>
+                <span className="v2-faq-q">{item.q}</span>
+                <span className="v2-faq-icon" aria-hidden="true" />
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
@@ -419,63 +407,49 @@ function FaqSection({ locale, t, content }) {
 
 function Start({ locale, t, tForm }) {
   const channels = [
-    CONTACT.bookingUrl && {
-      icon: 'CalendarDays',
-      title: CONTACT.bookingLabel,
-      sub: t.channelBookSub,
-      href: CONTACT.bookingUrl,
-    },
-    {
-      icon: 'MessageCircle',
-      title: 'WhatsApp',
-      sub: CONTACT.phoneDisplay,
-      href: `https://wa.me/${CONTACT.whatsapp}`,
-    },
-    {
-      icon: 'Mail',
-      title: t.channelEmail,
-      sub: CONTACT.email,
-      href: `mailto:${CONTACT.email}`,
-    },
+    CONTACT.bookingUrl && { icon: 'CalendarDays', title: CONTACT.bookingLabel, sub: t.channelBookSub, href: CONTACT.bookingUrl },
+    { icon: 'MessageCircle', title: 'WhatsApp', sub: CONTACT.phoneDisplay, href: `https://wa.me/${CONTACT.whatsapp}` },
+    { icon: 'Mail', title: t.channelEmail, sub: CONTACT.email, href: `mailto:${CONTACT.email}` },
   ].filter(Boolean);
 
   return (
-    <section id="contact" className="section section--sunken">
-      <div className="container">
+    <section id="contact" className="v2-section v2-start">
+      <div className="v2-start-bg" aria-hidden="true">
+        <span className="v2-aura v2-aura--1" />
+        <span className="v2-aura v2-aura--3" />
+      </div>
+      <div className="v2-container">
         <Reveal>
-          <div className="section-index">
-            <b>06</b> · {t.startLabel}
+          <div className="v2-eyebrow">
+            <span className="v2-eyebrow-index">06</span>
+            <span>{t.startLabel}</span>
           </div>
-          <h2 className="home-h2" style={{ maxWidth: '22ch' }}>
-            {t.startTitle}
-          </h2>
+          <h2 className="v2-start-title">{t.startTitle}</h2>
         </Reveal>
 
-        <div className="start-layout">
-          <div className="start-panel">
+        <div className="v2-start-grid">
+          <div className="v2-start-panel">
             <ContactForm locale={locale} t={tForm} />
           </div>
-
-          <aside>
-            <div className="start-aside-label">{t.preferToTalk}</div>
+          <aside className="v2-start-aside">
+            <div className="v2-label">{t.preferToTalk}</div>
             {channels.map((c) => (
-              <a
-                key={c.title}
-                href={c.href}
-                className="start-channel"
-                rel="noopener noreferrer"
-              >
-                <span className="start-channel-icon">
-                  <Icon name={c.icon} size={18} aria-hidden="true" />
+              <a key={c.title} href={c.href} className="v2-channel" rel="noopener noreferrer">
+                <span className="v2-channel-icon">
+                  <Icon name={c.icon} size={19} aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="start-channel-title">{c.title}</span>
-                  <br />
-                  <span className="start-channel-sub">{c.sub}</span>
+                  <span className="v2-channel-title">{c.title}</span>
+                  <span className="v2-channel-sub" dir="ltr">
+                    {c.sub}
+                  </span>
                 </span>
+                <Icon name="ArrowUpRight" size={16} className="v2-channel-arrow" aria-hidden="true" />
               </a>
             ))}
-            <p className="start-note">{t.startNote}</p>
+            <p className="v2-start-note">
+              <LiveClock /> {t.startNote}
+            </p>
           </aside>
         </div>
       </div>

@@ -4,6 +4,8 @@ import { Icon } from '@/components/core/Icon';
 import { JsonLd } from '@/components/core/JsonLd';
 import { Screenshot } from '@/components/marketing/Screenshot';
 import { Testimonial } from '@/components/marketing/Testimonial';
+import { CaseDevices, CaseGallery } from '@/components/home-v2/CaseShowcase';
+import { galleryShots } from '@/lib/showcase';
 import { CASE_STUDIES } from '@/lib/content';
 import { SITE_URL } from '@/lib/config';
 import { buildMetadata, breadcrumbSchema, ORG_ID } from '@/lib/seo';
@@ -17,7 +19,9 @@ export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
   const study = getContent(locale).CASE_STUDIES.find((c) => c.slug === slug);
   if (!study) return {};
-  const image = study.images?.[0]?.src;
+  // Share image: the project's showcase capture where there is one.
+  const shots = galleryShots(slug);
+  const image = shots.desktop[0]?.src || shots.mobile[0]?.src || study.images?.[0]?.src;
 
   // `title` and `summary` are page copy: the h1 and the lede a reader sees.
   // They are written to read well, not to fit a search result, and once
@@ -50,6 +54,8 @@ export default async function CaseStudyPage({ params }) {
   if (!study) notFound();
 
   const [lead, ...rest] = study.images || [];
+  const shots = galleryShots(study.slug);
+  const hasShowcase = shots.desktop.length + shots.mobile.length > 0;
   const index = studies.indexOf(study);
   const next = studies[(index + 1) % studies.length];
 
@@ -64,7 +70,7 @@ export default async function CaseStudyPage({ params }) {
           url: `${SITE_URL}/${locale}/work/${study.slug}`,
           about: study.category,
           inLanguage: locale,
-          image: study.images?.map((i) => `${SITE_URL}${i.src}`),
+          image: (hasShowcase ? [...shots.desktop, ...shots.mobile] : study.images)?.map((i) => `${SITE_URL}${i.src}`),
           creator: { '@id': ORG_ID },
         }}
       />
@@ -104,7 +110,11 @@ export default async function CaseStudyPage({ params }) {
       </div>
 
       {/* The work itself, before anyone has to read about it. */}
-      {lead && (
+      {hasShowcase ? (
+        <div className="container container--lg case-devices-wrap">
+          <CaseDevices title={study.title} shots={shots} />
+        </div>
+      ) : lead && (
         <div className="container container--lg" style={{ paddingTop: 48 }}>
           <Screenshot image={lead} priority height={420} sizes="(max-width: 960px) 100vw, 900px" />
         </div>
@@ -147,7 +157,9 @@ export default async function CaseStudyPage({ params }) {
             </div>
           )}
 
-          {rest.length > 0 && (
+          {hasShowcase && <CaseGallery title={study.title} shots={shots} heading={t.insideBuild} />}
+
+          {!hasShowcase && rest.length > 0 && (
             <div className="case-section">
               <h2 style={{ marginBottom: 20 }}>{t.insideBuild}</h2>
               <div className={rest.length === 1 ? '' : 'grid-2'} style={{ gap: 24 }}>
