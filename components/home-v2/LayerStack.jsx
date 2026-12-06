@@ -10,7 +10,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
  * down to infrastructure, held inside a slowly turning security ring.
  *
  *  - the stack follows the pointer a little, like a held object;
- *  - hovering a slab lifts it and lights its edges;
+ *  - hovering a slab lifts it, lights its edges, and shows its name on the
+ *    top face, since the lower slabs' own labels are covered by the stack;
  *  - scrolling out of the hero pulls the layers apart, an exploded diagram.
  *
  * Labels are code-style identifiers, not prose, so they need no translation;
@@ -75,18 +76,21 @@ const W = 3.1;
 const H = 0.2;
 const D = 2.1;
 
-function Slab({ index, total, palette, hovered, setHovered, spread, fontsReady }) {
+function Slab({ index, total, palette, hovered, setHovered, spread, textures }) {
   const ref = useRef();
   const edgeMat = useRef();
+  const labelMat = useRef();
   const geom = useMemo(() => new RoundedBoxGeometry(W, H, D, 4, 0.09), []);
   const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(W, H, D)), []);
-  const tex = useMemo(
-    () => labelTexture(LAYERS[index], index, palette.label),
-    // Redraw once webfonts are in, so the canvas uses Plex Mono.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [index, palette.label, fontsReady]
-  );
+  // The top slab names whichever layer is hovered.
+  const shown = index === 0 && hovered !== null ? hovered : index;
+  const tex = index === 0 ? textures[shown] : null;
   const isHot = hovered === index;
+
+  // A short fade when the top label changes, so the swap reads as a reveal.
+  useEffect(() => {
+    if (labelMat.current) labelMat.current.opacity = 0.15;
+  }, [shown]);
   const base = (total - 1 - index) * 0.42 - ((total - 1) * 0.42) / 2;
   const lift = useRef(0);
 
@@ -96,6 +100,7 @@ function Slab({ index, total, palette, hovered, setHovered, spread, fontsReady }
     const exploded = base * (1 + spread.current * 1.35);
     ref.current.position.y = exploded + Math.sin(t * 0.9 + index * 0.7) * 0.025 + lift.current;
     edgeMat.current.opacity = THREE.MathUtils.damp(edgeMat.current.opacity, isHot ? 1 : 0.55, 8, delta);
+    if (labelMat.current) labelMat.current.opacity = THREE.MathUtils.damp(labelMat.current.opacity, 1, 10, delta);
   });
 
   return (
@@ -124,10 +129,14 @@ function Slab({ index, total, palette, hovered, setHovered, spread, fontsReady }
           opacity={0.55}
         />
       </lineSegments>
-      <mesh position={[-0.15, H / 2 + 0.002, 0.2]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[2.4, 0.6]} />
-        <meshBasicMaterial map={tex} transparent depthWrite={false} />
-      </mesh>
+      {/* Only the top face carries a label: the lower slabs' labels were
+          covered by the stack and only showed through it as a ghost. */}
+      {index === 0 && (
+        <mesh position={[-0.15, H / 2 + 0.002, 0.2]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[2.4, 0.6]} />
+          <meshBasicMaterial ref={labelMat} map={tex} transparent depthWrite={false} />
+        </mesh>
+      )}
     </group>
   );
 }
@@ -153,6 +162,12 @@ function Stack({ theme, spread, pointer, fontsReady }) {
   const group = useRef();
   const [hovered, setHovered] = useState(null);
   const palette = PALETTE[theme];
+  const textures = useMemo(
+    () => LAYERS.map((l, i) => labelTexture(l, i, palette.label)),
+    // Redraw once webfonts are in, so the canvas uses Plex Mono.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [palette.label, fontsReady]
+  );
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
@@ -173,7 +188,7 @@ function Stack({ theme, spread, pointer, fontsReady }) {
           hovered={hovered}
           setHovered={setHovered}
           spread={spread}
-          fontsReady={fontsReady}
+          textures={textures}
         />
       ))}
       <Ring palette={palette} spread={spread} />
