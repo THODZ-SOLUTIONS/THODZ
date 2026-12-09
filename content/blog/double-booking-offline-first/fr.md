@@ -4,7 +4,8 @@ description: 'Une voiture rendue à 10:00 peut repartir à 10:00. Y arriver a de
 metaTitle: 'Supprimer la double réservation hors-ligne'
 metaDescription: 'Une voiture rendue à 10:00 peut repartir à 10:00. Y arriver a demandé de vérifier le chevauchement deux fois, à la bonne granularité.'
 date: 2026-11-17
-author: 'THODZ SOLUTIONS'
+author: 'Hatem Telli'
+authorUrl: 'https://portfolio-khaki-eta-eqr8dhxgsg.vercel.app/fr'
 ---
 
 Une agence de location tourne sur un comptoir. Quelqu’un entre, demande un Duster pour quatre jours, et la personne derrière le bureau doit savoir en deux secondes si la voiture est libre. Si elle se trompe, la même voiture a été promise à deux personnes le même après-midi — ce qu’on découvre quand la seconde arrive.
