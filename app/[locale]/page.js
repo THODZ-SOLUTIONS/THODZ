@@ -18,6 +18,7 @@ import { StackCards } from '@/components/home-v2/StackCards';
 import { ProjectBrowser } from '@/components/home-v2/ProjectBrowser';
 import { DECK_ORDER, buildBrowseItems, deviceShots } from '@/lib/showcase';
 import { TiltCard } from '@/components/home-v2/TiltCard';
+import { Carousel } from '@/components/home-v2/Carousel';
 import { ProcessRail } from '@/components/home-v2/ProcessRail';
 import { PricingFinder } from '@/components/home-v2/PricingFinder';
 
@@ -122,7 +123,7 @@ export default async function HomePage({ params }) {
           </div>
         </div>
       </section>
-      <OpenSource t={t.home} content={content} />
+      <OpenSource t={t.home} content={content} locale={locale} />
       <Proof t={t.home} content={content} />
       <Process t={t.home} content={content} />
       <Pricing locale={locale} t={t.home} tCard={t.engagementCard} content={content} />
@@ -283,9 +284,10 @@ function Problems({ locale, t, content }) {
   );
 }
 
-function OpenSource({ t, content }) {
+function OpenSource({ t, content, locale }) {
   const pkgs = content.OPEN_SOURCE;
   if (!pkgs?.length) return null;
+  const date = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
   return (
     <section id="open-source" className="v2-section">
       <div className="v2-container">
@@ -293,20 +295,28 @@ function OpenSource({ t, content }) {
           <Heading label={t.openSourceLabel} title={t.openSourceTitle} sub={t.openSourceSub} />
         </Reveal>
         <Reveal delay={120}>
-          <div className="v2-oss">
+          <Carousel
+            className="v2-oss"
+            label={t.openSourceCarousel}
+            prevLabel={t.openSourcePrev}
+            nextLabel={t.openSourceNext}
+          >
             {pkgs.map((p) => (
-              <TiltCard key={p.name} href={p.pubUrl} target="_blank" rel="noopener noreferrer" className="v2-oss-card">
+              <TiltCard key={p.name} href={p.pubUrl} target="_blank" rel="noopener noreferrer" className="v2-oss-card" max={4}>
                 <span className="v2-oss-glow" aria-hidden="true" />
                 <span className="v2-oss-name">{p.name}</span>
                 <h3 className="v2-oss-title">{p.tagline}</h3>
                 <p className="v2-oss-desc">{p.description}</p>
+                <span className="v2-oss-meta">
+                  {p.language} · v{p.version} · <time dateTime={p.published}>{date.format(new Date(p.published))}</time>
+                </span>
                 <span className="v2-link">
                   {t.openSourceCta}
                   <Icon name="ArrowUpRight" size={15} aria-hidden="true" />
                 </span>
               </TiltCard>
             ))}
-          </div>
+          </Carousel>
         </Reveal>
         {t.openSourceClosing && (
           <Reveal delay={180}>
