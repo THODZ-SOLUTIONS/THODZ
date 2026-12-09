@@ -7,6 +7,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Icon } from '@/components/core/Icon';
+import { Phone } from './Phone';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -121,18 +122,14 @@ export function StackCards({ locale, studies, t }) {
                 </div>
               )}
               {s.phones.map((p, k) => (
-                <div key={p.src} className="v2-phone" data-n={k}>
-                  <div className="v2-phone-screen">
-                    <Image
-                      src={p.src}
-                      alt=""
-                      width={p.w}
-                      height={p.h}
-                      sizes={s.laptop ? '(max-width: 760px) 30vw, 200px' : '(max-width: 760px) 40vw, 260px'}
-                      loading={i === 0 && !s.laptop ? 'eager' : 'lazy'}
-                    />
-                  </div>
-                </div>
+                <Phone
+                  key={p.src}
+                  data-n={k}
+                  img={p}
+                  alt=""
+                  sizes={s.laptop ? '(max-width: 760px) 30vw, 200px' : '(max-width: 760px) 40vw, 260px'}
+                  loading={i === 0 && !s.laptop ? 'eager' : 'lazy'}
+                />
               ))}
             </div>
             <span className="v2-deck-shade" aria-hidden="true" />

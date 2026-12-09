@@ -1058,8 +1058,7 @@ html[lang='ar'] .v2-deck-title {
   border-radius: 0 0 6px 6px;
   background: #0b0e15;
 }
-.v2-laptop-screen img,
-.v2-phone-screen img {
+.v2-laptop-screen img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1091,32 +1090,74 @@ html[lang='ar'] .v2-deck-title {
   inset-inline-end: 0;
   z-index: 2;
   width: 27%;
-  aspect-ratio: 9 / 19.5;
   padding: clamp(4px, 0.55vw, 7px);
   border-radius: clamp(20px, 2.6vw, 34px);
   background: #0b0e15;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 40px 60px -20px rgba(0, 0, 0, 0.7);
 }
+/* The screen is laid out like a real screenshot: status bar, the whole
+   390x844 capture (never cropped or covered), then the home indicator.
+   Sizes are in cqw so the bar scales with the phone. */
 .v2-phone-screen {
   position: relative;
-  height: 100%;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: clamp(16px, 2.1vw, 28px);
   background: #000;
+  container-type: inline-size;
 }
-/* Dynamic island. */
-.v2-phone-screen::before {
-  content: '';
+.v2-phone-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.v2-phone-status {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 390 / 50;
+  padding: 2cqw 7cqw 0 9.5cqw;
+  direction: ltr;
+  font: 600 4.1cqw/1 -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.v2-phone-time {
+  position: relative;
+  z-index: 1;
+}
+/* Dynamic island, inside the status bar like on the device. */
+.v2-phone-island {
   position: absolute;
-  top: 6%;
+  top: 50%;
   left: 50%;
-  z-index: 2;
-  width: 32%;
-  height: 3.2%;
-  min-height: 8px;
-  translate: -50% 0;
+  width: 31%;
+  height: 9cqw;
+  translate: -50% -42%;
   border-radius: 999px;
   background: #000;
+}
+.v2-phone-icons {
+  position: relative;
+  z-index: 1;
+  width: 17cqw;
+  height: auto;
+}
+.v2-phone-home {
+  display: grid;
+  flex: none;
+  place-items: center;
+  aspect-ratio: 390 / 22;
+}
+.v2-phone-home span {
+  width: 35%;
+  height: 1.3cqw;
+  min-height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.85;
 }
 
 .v2-work-foot {

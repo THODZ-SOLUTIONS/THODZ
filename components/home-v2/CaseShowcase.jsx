@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Screenshot } from '@/components/marketing/Screenshot';
+import { Phone } from './Phone';
 
 /**
  * Case study visuals built from the project's showcase captures: the hero in
@@ -23,18 +24,14 @@ export function CaseDevices({ title, shots }) {
         </div>
       )}
       {phones.map((p, k) => (
-        <div key={p.src} className="v2-phone" data-n={k}>
-          <div className="v2-phone-screen">
-            <Image
-              src={p.src}
-              alt={alt(p)}
-              width={p.w}
-              height={p.h}
-              priority={!laptop}
-              sizes={laptop ? '(max-width: 960px) 26vw, 220px' : '(max-width: 960px) 40vw, 300px'}
-            />
-          </div>
-        </div>
+        <Phone
+          key={p.src}
+          data-n={k}
+          img={p}
+          alt={alt(p)}
+          priority={!laptop}
+          sizes={laptop ? '(max-width: 960px) 26vw, 220px' : '(max-width: 960px) 40vw, 300px'}
+        />
       ))}
     </div>
   );
@@ -66,11 +63,7 @@ export function CaseGallery({ title, shots, heading }) {
           {mobile.map((img) => (
             <li key={img.src}>
               <figure>
-                <div className="v2-phone">
-                  <div className="v2-phone-screen">
-                    <Image src={img.src} alt={`${title}: ${img.label}`} width={img.w} height={img.h} sizes="(max-width: 680px) 42vw, 200px" />
-                  </div>
-                </div>
+                <Phone img={img} alt={`${title}: ${img.label}`} sizes="(max-width: 680px) 42vw, 200px" />
                 <figcaption>{img.label}</figcaption>
               </figure>
             </li>
