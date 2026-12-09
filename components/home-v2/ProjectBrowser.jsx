@@ -13,11 +13,31 @@ import { Icon } from '@/components/core/Icon';
  * Cards with showcase captures cycle through them while hovered or focused;
  * with reduced motion they keep the first one. Projects without captures get
  * a typographic cover rather than a borrowed image.
+ *
+ * With `pageSize` (the home page), only that many cards show at first and
+ * "Show more" reveals the next batch, so the section stays a preview rather
+ * than a long scroll. Without it (/work) every card shows.
  */
-export function ProjectBrowser({ items, categories, t }) {
+export function ProjectBrowser({ items, categories, t, pageSize }) {
   const [cat, setCat] = useState('all');
   const [q, setQ] = useState('');
+  const [limit, setLimit] = useState(pageSize || Infinity);
   const searchId = useId();
+  const gridRef = useRef(null);
+  const rootRef = useRef(null);
+  const focusFrom = useRef(null);
+
+  // A new filter or search starts again from the first batch.
+  useEffect(() => {
+    setLimit(pageSize || Infinity);
+  }, [cat, q, pageSize]);
+
+  // After "Show more", move keyboard focus to the first newly revealed card.
+  useEffect(() => {
+    if (focusFrom.current === null) return;
+    gridRef.current?.querySelectorAll('.v2-browse-link')[focusFrom.current]?.focus({ preventScroll: true });
+    focusFrom.current = null;
+  }, [limit]);
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -28,8 +48,21 @@ export function ProjectBrowser({ items, categories, t }) {
     );
   }, [items, cat, q]);
 
+  const visible = shown.slice(0, limit);
+  const remaining = shown.length - visible.length;
+  const canCollapse = pageSize && remaining === 0 && shown.length > pageSize;
+
+  const showMore = () => {
+    focusFrom.current = visible.length;
+    setLimit((l) => l + pageSize);
+  };
+  const showLess = () => {
+    setLimit(pageSize);
+    rootRef.current?.closest('section')?.querySelector('#all-projects')?.scrollIntoView({ block: 'start' });
+  };
+
   return (
-    <div className="v2-browse">
+    <div className="v2-browse" ref={rootRef}>
       <div className="v2-browse-bar">
         <div className="v2-browse-chips" role="group" aria-label={t.browseFilterLabel}>
           {[{ value: 'all', label: t.browseAll }, ...categories].map((c) => {
@@ -67,8 +100,8 @@ export function ProjectBrowser({ items, categories, t }) {
       </p>
 
       {shown.length ? (
-        <ul className="v2-browse-grid">
-          {shown.map((p) => (
+        <ul className="v2-browse-grid" ref={gridRef}>
+          {visible.map((p) => (
             <li key={p.slug}>
               <BrowseCard p={p} t={t} />
             </li>
@@ -76,6 +109,23 @@ export function ProjectBrowser({ items, categories, t }) {
         </ul>
       ) : (
         <p className="v2-browse-empty">{t.browseEmpty}</p>
+      )}
+
+      {(remaining > 0 || canCollapse) && (
+        <div className="v2-browse-more">
+          {remaining > 0 ? (
+            <button type="button" className="v2-btn v2-btn--ghost" onClick={showMore}>
+              {t.browseMore}
+              <span className="v2-browse-chip-n">+{remaining}</span>
+              <Icon name="ChevronDown" size={16} aria-hidden="true" />
+            </button>
+          ) : (
+            <button type="button" className="v2-btn v2-btn--ghost" onClick={showLess}>
+              {t.browseLess}
+              <Icon name="ChevronUp" size={16} aria-hidden="true" />
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

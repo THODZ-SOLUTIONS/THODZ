@@ -1163,6 +1163,8 @@ html[lang='ar'] .v2-deck-title {
    HTML; the filter only narrows the list. */
 .v2-browse-head {
   margin-top: clamp(72px, 9vw, 120px);
+  /* "Show less" scrolls back here; clear the sticky navbar. */
+  scroll-margin-top: 96px;
   display: grid;
   gap: 14px;
   max-width: 720px;
@@ -1270,6 +1272,14 @@ html[lang='ar'] .v2-deck-title {
   display: flex;
 }
 
+.v2-browse-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.v2-browse-more .v2-btn {
+  gap: 10px;
+}
 .v2-browse-card {
   position: relative;
   display: flex;
