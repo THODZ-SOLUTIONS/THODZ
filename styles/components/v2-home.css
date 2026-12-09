@@ -1581,10 +1581,98 @@ html[lang='ar'] .v2-deck-title {
 }
 
 /* --- Open source ----------------------------------------------------------------------------- */
-.v2-oss {
+/* Carousel: a native scroll-snap row; the arrows and progress bar are extras.
+   Padding on the track leaves room for the card tilt and shadow. */
+.v2-carousel-track {
+  --per-view: 3;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * 22px) / var(--per-view));
   gap: 22px;
+  margin: -16px -16px 0;
+  padding: 16px 16px 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+.v2-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.v2-carousel-track > * {
+  scroll-snap-align: start;
+}
+.v2-carousel-track:focus-visible {
+  outline: 2px solid var(--v2-live);
+  outline-offset: 4px;
+  border-radius: var(--v2-card-radius);
+}
+.v2-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.v2-carousel-progress {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  margin-inline-end: 12px;
+  border-radius: 999px;
+  background: var(--v2-line);
+  overflow: hidden;
+}
+.v2-carousel-progress span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--v2-gradient-signal, var(--v2-live));
+  transition: inset-inline-start 0.2s linear;
+}
+.v2-carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 999px;
+  background: var(--v2-card-bg);
+  color: var(--v2-text);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, opacity 0.25s;
+}
+.v2-carousel-btn:hover:not(:disabled) {
+  border-color: var(--v2-live);
+}
+.v2-carousel-btn:focus-visible {
+  outline: 2px solid var(--v2-live);
+  outline-offset: 3px;
+}
+.v2-carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+[dir='rtl'] .v2-carousel-arrow {
+  transform: scaleX(-1);
+}
+@media (max-width: 1080px) {
+  .v2-carousel-track {
+    --per-view: 2;
+  }
+}
+@media (max-width: 680px) {
+  .v2-carousel-track {
+    /* One card with the next one peeking in, so it reads as swipeable. */
+    grid-auto-columns: 84%;
+    gap: 14px;
+  }
+}
+.v2-oss-meta {
+  font-family: var(--p-font-mono);
+  font-size: 12px;
+  color: var(--v2-text-faint);
 }
 .v2-oss-card {
   position: relative;
@@ -2116,7 +2204,6 @@ html[lang='ar'] .v2-start-title {
   .v2-faq-layout > .reveal {
     position: static;
   }
-  .v2-oss,
   .v2-plans,
   .v2-quotes {
     grid-template-columns: minmax(0, 1fr);
