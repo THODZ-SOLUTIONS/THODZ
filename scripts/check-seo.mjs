@@ -51,6 +51,23 @@ const grab = (html, re) => {
   return m ? m[1].trim() : null;
 };
 
+// Posts republished from a team member's own site declare the original as
+// their canonical in frontmatter. Only that exact URL, on that exact page, is
+// allowed to point off-site; such a page also carries no hreflang, by design.
+const REPUBLISHED = new Map();
+{
+  const blog = join(ROOT, 'content', 'blog');
+  for (const slug of readdirSync(blog)) {
+    if (!statSync(join(blog, slug)).isDirectory()) continue;
+    for (const f of readdirSync(join(blog, slug))) {
+      if (!f.endsWith('.md')) continue;
+      const head = readFileSync(join(blog, slug, f), 'utf8').split(/^---$/m)[1] || '';
+      const m = head.match(/^canonical:\s*['"]?([^'"\n]+)['"]?\s*$/m);
+      if (m) REPUBLISHED.set(`${SITE}/${f.replace(/\.md$/, '')}/blog/${slug}`, m[1].trim());
+    }
+  }
+}
+
 const problems = [];
 // (locale, path-without-locale, title, description) for the cross-locale check
 const meta = [];
@@ -78,9 +95,15 @@ for (const file of walk(BASE)) {
   if (canonical !== url && h1s === 0) continue;
 
   checked++;
+  const republished = REPUBLISHED.get(url);
 
   // 1. Canonical must be this page, in this locale. Never the default one.
-  if (canonical !== url) {
+  //    A republished post must point at exactly the original it declares.
+  if (republished) {
+    if (canonical !== republished) {
+      problems.push(`${name}: canonical is ${canonical}, expected the original ${republished}`);
+    }
+  } else if (canonical !== url) {
     problems.push(`${name}: canonical is ${canonical}, expected ${url}`);
   }
 
@@ -113,7 +136,9 @@ for (const file of walk(BASE)) {
 
   // 5. hreflang must be present and must include x-default.
   const alts = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)"/g)].map((m) => m[1]);
-  if (alts.length === 0) problems.push(`${name}: no hreflang alternates`);
+  if (republished) {
+    if (alts.length) problems.push(`${name}: republished post should carry no hreflang`);
+  } else if (alts.length === 0) problems.push(`${name}: no hreflang alternates`);
   else {
     if (!alts.includes('x-default')) problems.push(`${name}: hreflang has no x-default`);
     if (!alts.includes(locale)) problems.push(`${name}: hreflang does not list its own locale`);

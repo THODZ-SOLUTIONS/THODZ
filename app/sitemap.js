@@ -78,7 +78,9 @@ export default function sitemap() {
   // written in English and French belongs in two sitemap entries with two
   // alternates, not eight. Drafts are excluded entirely.
   const postEntries = getPostSlugs().flatMap((slug) => {
-    const locales = getPublishedPostLocales(slug);
+    // A republished post whose canonical lives on another site is not ours to
+    // submit: a sitemap lists canonical URLs only.
+    const locales = getPublishedPostLocales(slug).filter((l) => !getPost(slug, l).canonical);
     if (!locales.length) return [];
     const lastModified = Object.fromEntries(
       locales.map((l) => {
