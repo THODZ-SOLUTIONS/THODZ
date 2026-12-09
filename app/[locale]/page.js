@@ -111,7 +111,7 @@ export default async function HomePage({ params }) {
             <h3 className="v2-browse-heading">{t.home.browseTitle}</h3>
             <p className="v2-browse-sub">{t.home.browseSub}</p>
           </div>
-          <ProjectBrowser items={browse} categories={browseCats} t={t.home} />
+          <ProjectBrowser items={browse} categories={browseCats} t={t.home} pageSize={6} />
 
           <div className="v2-work-foot">
             <p className="v2-work-foot-tags">{content.SERVICES.slice(0, 6).map((s) => s.title).join(' · ')}</p>
