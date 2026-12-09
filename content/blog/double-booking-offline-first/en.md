@@ -3,7 +3,8 @@ title: 'How we stopped double-booking in an offline-first desktop app'
 description: 'A car returned at 10:00 can leave again at 10:00. Getting that right meant checking overlap twice, and understanding what a booking interval actually is.'
 metaTitle: 'Stopping double-booking in an offline-first app'
 date: 2026-11-17
-author: 'THODZ SOLUTIONS'
+author: 'Hatem Telli'
+authorUrl: 'https://portfolio-khaki-eta-eqr8dhxgsg.vercel.app/en'
 ---
 
 A car rental office runs on a counter. Someone walks in, asks for a Duster for four days, and the person behind the desk needs to know in about two seconds whether that car is free. Get it wrong and you have promised the same car to two people on the same afternoon — which you find out about when the second one arrives.
