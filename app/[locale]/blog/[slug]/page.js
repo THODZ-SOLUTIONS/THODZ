@@ -33,7 +33,12 @@ export async function generateMetadata({ params }) {
     // claiming a translation that does not exist is a link to a 404.
     locales: getPublishedPostLocales(slug),
     extra: {
-      alternates: { types: { 'application/rss+xml': `${SITE_URL}/${locale}/blog/rss.xml` } },
+      alternates: {
+        types: { 'application/rss+xml': `${SITE_URL}/${locale}/blog/rss.xml` },
+        // Republished from the author's own site: the original is canonical,
+        // and language alternates would only contradict that.
+        ...(post.canonical ? { canonical: post.canonical, languages: {} } : {}),
+      },
       // A draft is reachable at its URL so it can be reviewed in the real
       // layout, but it must not be indexed or it will be found before it is
       // finished.
@@ -67,9 +72,12 @@ export default async function BlogPostPage({ params }) {
           // Only when the post has actually been revised. dateModified equal
           // to datePublished on every article is noise.
           ...(post.updated ? { dateModified: post.updated } : {}),
-          author: { '@type': 'Organization', name: post.author, url: SITE_URL },
+          author: post.authorUrl
+            ? { '@type': 'Person', name: post.author, url: post.authorUrl, worksFor: { '@id': ORG_ID } }
+            : { '@type': 'Organization', name: post.author, url: SITE_URL },
           publisher: { '@id': ORG_ID },
-          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': post.canonical || url },
+          ...(post.canonical ? { isBasedOn: post.canonical } : {}),
         }}
       />
 
@@ -89,11 +97,26 @@ export default async function BlogPostPage({ params }) {
           <h1>{post.title}</h1>
 
           <div className="post-meta">
-            <span>{post.author}</span>
+            {post.authorUrl ? (
+              <a href={post.authorUrl} rel="author noopener">
+                {post.author}
+              </a>
+            ) : (
+              <span>{post.author}</span>
+            )}
             <time dateTime={post.date}>{published}</time>
             <span>{t.readingTime.replace('{n}', post.readingMinutes)}</span>
             {post.draft && <span>{t.draft}</span>}
           </div>
+
+          {post.canonical && (
+            <p className="post-origin">
+              {t.originallyPublished}{' '}
+              <a href={post.canonical} rel="noopener">
+                {new URL(post.canonical).hostname}
+              </a>
+            </p>
+          )}
 
           {/* The Markdown is authored in this repository and reviewed in pull
               requests, and it is rendered to HTML at build time by lib/blog.js
