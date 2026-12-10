@@ -318,7 +318,7 @@
   box-shadow: var(--elevation-2);
 }
 
-.engagement-card h3 {
+.engagement-card h2 {
   font-size: var(--text-heading-m);
   color: var(--fg-0);
   margin: 0 0 var(--space-2);

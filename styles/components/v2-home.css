@@ -1262,7 +1262,6 @@ html[lang='ar'] .v2-deck-title {
 .v2-browse-chip-n {
   font-family: var(--v2-font-mono);
   font-size: 11.5px;
-  opacity: 0.7;
 }
 .v2-browse-search {
   display: inline-flex;
@@ -1803,10 +1802,14 @@ html[lang='ar'] .v2-deck-title {
   box-shadow: 0 0 0 6px rgba(63, 230, 204, 0.12), 0 0 18px var(--v2-live);
   transition: border-color 0.5s, box-shadow 0.5s;
 }
-/* The dimmed "not reached yet" state exists only while GSAP runs the rail. */
+/* The dimmed "not reached yet" state exists only while GSAP runs the rail.
+   It dims the frame, the node and the title colour, never the whole card:
+   fading the text itself dropped it below readable contrast. */
 .v2-rail[data-animated] .v2-step:not(.is-on) {
-  opacity: 0.38;
   border-color: var(--v2-line);
+}
+.v2-rail[data-animated] .v2-step:not(.is-on) .v2-step-title {
+  color: var(--v2-text-muted);
 }
 .v2-rail[data-animated] .v2-step:not(.is-on) .v2-step-node {
   border-color: var(--v2-line-strong);
@@ -1826,6 +1829,7 @@ html[lang='ar'] .v2-deck-title {
   font-size: 1.25rem;
   font-weight: 650;
   line-height: 1.25;
+  transition: color 0.5s;
 }
 .v2-step-text {
   margin: 0;
