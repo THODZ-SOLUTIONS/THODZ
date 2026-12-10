@@ -12,7 +12,8 @@ export function EngagementCard({ name, startingAt, placeholderPrice, bestFor, bi
   return (
     <div className={`card engagement-card${highlight ? ' engagement-card--highlight' : ''}`}>
       <div>
-        <h3>{name}</h3>
+        {/* h2: on the pricing page the cards sit directly under the page's h1. */}
+        <h2>{name}</h2>
         <div className={`engagement-price${price ? ' engagement-price--set' : ''}`}>
           {price || t.scoped}
           {isPlaceholderPrice && <span className="engagement-price-flag">{t.placeholderFlag}</span>}

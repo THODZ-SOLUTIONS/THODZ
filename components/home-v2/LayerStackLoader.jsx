@@ -9,6 +9,19 @@ const LayerStack = dynamic(() => import('./LayerStack'), { ssr: false });
 
 const LAYERS = ['ai/ml', 'interface', 'app', 'api', 'data', 'infra'];
 
+/**
+ * The 3D scene costs a phone over a second of main-thread work, so it is
+ * skipped where that hurts most: visitors who asked to save data, slow
+ * connections, and low-memory or low-core devices. They keep the CSS stack.
+ */
+function deviceCanAfford3d() {
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$|^3g$/.test(conn.effectiveType || ''))) return false;
+  if (navigator.deviceMemory && navigator.deviceMemory < 4) return false;
+  if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) return false;
+  return true;
+}
+
 function webglAvailable() {
   try {
     const c = document.createElement('canvas');
@@ -44,10 +57,23 @@ export function LayerStackLoader() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !webglAvailable()) return undefined;
+    if (reduced || !deviceCanAfford3d() || !webglAvailable()) return undefined;
+    // Wait for the page to finish loading, then for an idle moment, so three.js
+    // never competes with the first paint or the first taps.
+    let idleId;
+    let timerId;
     const go = () => setUse3d(true);
-    const id = 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600);
-    return () => ('cancelIdleCallback' in window ? cancelIdleCallback(id) : clearTimeout(id));
+    const schedule = () => {
+      if ('requestIdleCallback' in window) idleId = requestIdleCallback(go, { timeout: 4000 });
+      else timerId = setTimeout(go, 1500);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.removeEventListener('load', schedule);
+      if (idleId && 'cancelIdleCallback' in window) cancelIdleCallback(idleId);
+      clearTimeout(timerId);
+    };
   }, []);
 
   useEffect(() => {

@@ -32,7 +32,9 @@ export function ScrollWords({ text, locale, className = '' }) {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           ref.current.querySelectorAll('.v2-word'),
-          { opacity: 0.16 },
+          // 0.5 keeps even the faint words at 3:1 or better in both themes
+          // (WCAG AA for large text); 0.16 measured 1.41:1.
+          { opacity: 0.5 },
           {
             opacity: 1,
             stagger: 0.05,
