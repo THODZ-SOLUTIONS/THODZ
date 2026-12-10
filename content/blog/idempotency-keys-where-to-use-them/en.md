@@ -4,7 +4,8 @@ description: 'The server can finish the work and the response can still get lost
 metaTitle: 'Idempotency keys, and where you need them'
 metaDescription: 'The server finishes the work, the response gets lost, the client retries. An idempotency key makes that retry safe. How to build one, and where it belongs.'
 date: 2026-12-09
-author: 'THODZ SOLUTIONS'
+author: 'Hatem Telli'
+authorUrl: 'https://portfolio-khaki-eta-eqr8dhxgsg.vercel.app/en'
 ---
 
 A customer taps "Pay". The spinner turns, the connection drops in a lift, and the app shows an error. They tap "Pay" again. Two charges.
@@ -113,7 +114,7 @@ The server side is half the contract. The other half is on the phone or in the b
 - **Turn off blind retries for writes.** Many HTTP clients and middleware retry failed requests automatically. For a write without a key, that is precisely how duplicates are made.
 - **After a lost response, ask before you resend.** If the backend supports keys, a retry with the same key is safe. If it offers a status endpoint, it can be even better to *look up* what happened and never resend at all.
 
-That last approach is what our open-source package [`operation_recovery`](https://pub.dev/packages/operation_recovery) is built around. It records an operation with its idempotency key and request fingerprint before submitting it, submits it **once**, and if the outcome is uncertain, it never resends the write automatically. It resolves the uncertainty by looking up the operation's status on the backend, with bounded retries, and it survives the app being closed in between. Its lost-response demo is the scenario from the top of this post: exactly one submission, one effect on the backend, and one lookup that finds out it succeeded.
+That last approach is what our open-source package [`operation_recovery`](https://pub.dev/packages/operation_recovery), built by [Hachem Djefafla](https://hachem-djefafla.netlify.app/), is designed around. It records an operation with its idempotency key and request fingerprint before submitting it, submits it **once**, and if the outcome is uncertain, it never resends the write automatically. It resolves the uncertainty by looking up the operation's status on the backend, with bounded retries, and it survives the app being closed in between. Its lost-response demo is the scenario from the top of this post: exactly one submission, one effect on the backend, and one lookup that finds out it succeeded.
 
 ## Where you need one
 

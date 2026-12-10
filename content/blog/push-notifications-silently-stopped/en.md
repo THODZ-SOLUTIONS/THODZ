@@ -4,7 +4,8 @@ description: 'Your provider says the message was sent. The customer never saw it
 metaTitle: 'Why push notifications silently stopped arriving'
 metaDescription: 'Your provider says the message was sent; the customer never saw it. How notification permission really works on Android 13+ and iOS, and how to ask well.'
 date: 2026-12-08
-author: 'THODZ SOLUTIONS'
+author: 'Hachem Djefafla'
+authorUrl: 'https://hachem-djefafla.netlify.app/'
 ---
 
 A shop runs a weekend promotion. The marketing team writes the message, the push provider reports it as sent to every device, and nothing happens. No spike in orders, no complaints either. The message simply never appeared on most of the phones it was sent to.
