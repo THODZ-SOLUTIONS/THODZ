@@ -60,7 +60,9 @@ export default async function HomePage({ params }) {
           '@id': WEBSITE_ID,
           name: 'THODZ',
           alternateName: 'THODZ SOLUTIONS',
-          url: `${SITE_URL}/${locale}`,
+          // The site name is read from the WebSite on the home page, and Google wants
+          // its url to be the root domain, not a locale.
+          url: `${SITE_URL}/`,
           inLanguage: locale,
           publisher: { '@id': ORG_ID },
         }}
