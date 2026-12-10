@@ -4,7 +4,8 @@ description: 'Translating the strings is the easy tenth of supporting Arabic. Th
 metaTitle: 'Building Arabic-first apps that do not break'
 metaDescription: 'Translating strings is the easy part of supporting Arabic. Layout direction, mixed-direction text, digits, Hijri dates and fonts are where apps break.'
 date: 2026-12-09
-author: 'THODZ SOLUTIONS'
+author: 'Hatem Telli'
+authorUrl: 'https://portfolio-khaki-eta-eqr8dhxgsg.vercel.app/en'
 ---
 
 Most apps "support Arabic" the same way: someone translates the strings file, the text appears in Arabic, and the feature is marked done. Then an Arabic speaker opens it. The back arrow points the wrong way, a phone number in the middle of a sentence comes out scrambled, the prices use digits nobody in that country uses, and the font changes halfway through a line.
@@ -63,7 +64,7 @@ There is a catch worth knowing before you build it. There is not one Hijri calen
 
 These can disagree by a day. For display, reminders and tests, a deterministic calendar is the right tool. For the actual first day of Eid, trust the announcement, not the arithmetic.
 
-That is the trade-off our open-source package [`hijri_toolkit`](https://pub.dev/packages/hijri_toolkit) makes explicit. It implements the tabular calendar in pure Dart, with Arabic or English month names and either set of digits:
+That is the trade-off our open-source package [`hijri_toolkit`](https://pub.dev/packages/hijri_toolkit), built by [SeifEddine Chebel](https://cseifeddine.tech/), makes explicit. It implements the tabular calendar in pure Dart, with Arabic or English month names and either set of digits:
 
 ```dart
 import 'package:hijri_toolkit/hijri_toolkit.dart';

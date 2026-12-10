@@ -4,7 +4,8 @@ description: 'Votre fournisseur indique que le message est parti. Le client ne l
 metaTitle: 'Pourquoi vos notifications push n’arrivent plus'
 metaDescription: 'Le message est « envoyé », le client ne l’a jamais vu. Comment fonctionne l’autorisation de notifier sur Android 13+ et iOS, et comment bien la demander.'
 date: 2026-12-08
-author: 'THODZ SOLUTIONS'
+author: 'Hachem Djefafla'
+authorUrl: 'https://hachem-djefafla.netlify.app/'
 ---
 
 Une boutique lance une promotion pour le week-end. L’équipe marketing rédige le message, le fournisseur de push le déclare envoyé à tous les appareils, et il ne se passe rien. Pas de pic de commandes, pas de plainte non plus. Le message ne s’est tout simplement jamais affiché sur la plupart des téléphones auxquels il était destiné.
