@@ -4,7 +4,8 @@ description: 'Traduire les textes n’est que le dixième facile de la prise en 
 metaTitle: 'Des applications en arabe qui ne cassent pas'
 metaDescription: 'Traduire les textes est la partie facile de l’arabe. Sens de lecture, textes mixtes, chiffres, dates hégiriennes et polices : là où les apps cassent.'
 date: 2026-12-09
-author: 'THODZ SOLUTIONS'
+author: 'Hatem Telli'
+authorUrl: 'https://portfolio-khaki-eta-eqr8dhxgsg.vercel.app/fr'
 ---
 
 La plupart des applications « prennent en charge l’arabe » de la même façon : quelqu’un traduit le fichier de textes, l’arabe apparaît à l’écran, et la fonctionnalité est déclarée terminée. Puis un arabophone ouvre l’application. La flèche de retour pointe du mauvais côté, un numéro de téléphone au milieu d’une phrase s’affiche dans le désordre, les prix utilisent des chiffres que personne n’utilise dans ce pays, et la police change au milieu de la ligne.
@@ -63,7 +64,7 @@ Il y a un piège à connaître avant de s’y lancer. Il n’existe pas un seul 
 
 Ils peuvent différer d’un jour. Pour l’affichage, les rappels et les tests, un calendrier déterministe est le bon outil. Pour le premier jour réel de l’Aïd, fiez-vous à l’annonce, pas à l’arithmétique.
 
-C’est le compromis que notre paquet open source [`hijri_toolkit`](https://pub.dev/packages/hijri_toolkit) rend explicite. Il implémente le calendrier tabulaire en Dart pur, avec les noms de mois en arabe ou en anglais et l’un ou l’autre jeu de chiffres :
+C’est le compromis que notre paquet open source [`hijri_toolkit`](https://pub.dev/packages/hijri_toolkit), créé par [SeifEddine Chebel](https://cseifeddine.tech/), rend explicite. Il implémente le calendrier tabulaire en Dart pur, avec les noms de mois en arabe ou en anglais et l’un ou l’autre jeu de chiffres :
 
 ```dart
 import 'package:hijri_toolkit/hijri_toolkit.dart';

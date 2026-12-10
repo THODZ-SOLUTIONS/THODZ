@@ -4,7 +4,8 @@ description: 'Le serveur peut terminer le travail et la réponse se perdre quand
 metaTitle: 'Clés d’idempotence : où en avez-vous besoin'
 metaDescription: 'Le serveur termine, la réponse se perd, le client réessaie. Une clé d’idempotence rend ce nouvel essai sûr. Comment la construire, et où l’utiliser.'
 date: 2026-12-09
-author: 'THODZ SOLUTIONS'
+author: 'Hatem Telli'
+authorUrl: 'https://portfolio-khaki-eta-eqr8dhxgsg.vercel.app/fr'
 ---
 
 Un client appuie sur « Payer ». La roue tourne, la connexion coupe dans l’ascenseur, et l’application affiche une erreur. Il appuie de nouveau sur « Payer ». Deux débits.
@@ -113,7 +114,7 @@ Le côté serveur n’est que la moitié du contrat. L’autre moitié se joue s
 - **Désactivez les nouvelles tentatives aveugles pour les écritures.** Beaucoup de clients HTTP et de middlewares relancent automatiquement les requêtes échouées. Pour une écriture sans clé, c’est exactement ainsi que naissent les doublons.
 - **Après une réponse perdue, demandez avant de renvoyer.** Si le backend gère les clés, une nouvelle tentative avec la même clé est sans risque. S’il propose un point d’accès de statut, il peut être encore mieux de *consulter* ce qui s’est passé et de ne jamais renvoyer du tout.
 
-C’est autour de cette dernière approche qu’est construit notre paquet open source [`operation_recovery`](https://pub.dev/packages/operation_recovery). Il enregistre une opération avec sa clé d’idempotence et l’empreinte de sa requête avant de l’envoyer, l’envoie **une seule fois**, et si le résultat est incertain, il ne renvoie jamais l’écriture automatiquement. Il lève l’incertitude en consultant le statut de l’opération sur le backend, avec un nombre limité d’essais, et il survit à la fermeture de l’application entre-temps. Sa démonstration de réponse perdue reprend le scénario du début de cet article : un seul envoi, un seul effet sur le backend, et une seule consultation qui découvre que l’opération a réussi.
+C’est autour de cette dernière approche qu’est construit notre paquet open source [`operation_recovery`](https://pub.dev/packages/operation_recovery), créé par [Hachem Djefafla](https://hachem-djefafla.netlify.app/). Il enregistre une opération avec sa clé d’idempotence et l’empreinte de sa requête avant de l’envoyer, l’envoie **une seule fois**, et si le résultat est incertain, il ne renvoie jamais l’écriture automatiquement. Il lève l’incertitude en consultant le statut de l’opération sur le backend, avec un nombre limité d’essais, et il survit à la fermeture de l’application entre-temps. Sa démonstration de réponse perdue reprend le scénario du début de cet article : un seul envoi, un seul effet sur le backend, et une seule consultation qui découvre que l’opération a réussi.
 
 ## Où vous en avez besoin
 
