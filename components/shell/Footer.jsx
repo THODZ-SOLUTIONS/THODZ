@@ -18,7 +18,7 @@ export default function Footer({ locale, dict, links, year }) {
           <ul>
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a href={l.href} hrefLang={l.hreflang}>{l.label}</a>
               </li>
             ))}
           </ul>

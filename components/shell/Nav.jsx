@@ -27,7 +27,7 @@ export default function Nav({ locale, links, labels }) {
         <ul className="nav__links">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href}>{l.label}</a>
+              <a href={l.href} hrefLang={l.hreflang}>{l.label}</a>
             </li>
           ))}
         </ul>

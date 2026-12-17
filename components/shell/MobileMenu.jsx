@@ -56,7 +56,7 @@ export default function MobileMenu({ links, cta, openLabel, closeLabel }) {
       <ul className="mnav__panel" id="mobile-menu" hidden={!open}>
         {links.map((l) => (
           <li key={l.href}>
-            <a href={l.href} onClick={() => setOpen(false)}>
+            <a href={l.href} hrefLang={l.hreflang} onClick={() => setOpen(false)}>
               {l.label}
             </a>
           </li>

@@ -5,7 +5,8 @@ import '../../styles/type.css';
 import '../../styles/shell.css';
 import '../../styles/home.css';
 import { notFound } from 'next/navigation';
-import { LOCALES } from '@/lib/i18n/config';
+import { LOCALES, DEFAULT_LOCALE } from '@/lib/i18n/config';
+import { getBlogLocales } from '@/lib/blog';
 import { SITE_URL } from '@/lib/config';
 import { getDictionary } from '@/lib/i18n';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
@@ -42,12 +43,18 @@ export default async function LocaleLayout({ children, params }) {
   const dict = getDictionary(locale);
   const n = dict.nav;
 
+  // The blog exists only in the languages it has posts in. Elsewhere (Arabic)
+  // the link goes to the English index and says so with hreflang, rather than
+  // pointing at a page that is not built.
+  const blogLink = getBlogLocales().includes(locale)
+    ? { href: `/${locale}/blog`, label: n.blog }
+    : { href: `/${DEFAULT_LOCALE}/blog`, label: n.blog, hreflang: DEFAULT_LOCALE };
   const pages = [
     { href: `/${locale}/services`, label: n.services },
     { href: `/${locale}/work`, label: n.work },
     { href: `/${locale}/about`, label: n.about },
     { href: `/${locale}/pricing`, label: n.pricing },
-    { href: `/${locale}/blog`, label: n.blog },
+    blogLink,
   ];
   const labels = {
     main: n.mainLabel,
