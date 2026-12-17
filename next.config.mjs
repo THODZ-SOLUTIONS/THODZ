@@ -74,6 +74,9 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  // Let middleware see the trailing slash, so /de/work/sahafood/ is one hop to
+  // /en/work/sahafood instead of Next dropping the slash first (two hops).
+  skipTrailingSlashRedirect: true,
 
   // Was advertising `x-powered-by: Next.js` on every response.
   poweredByHeader: false,

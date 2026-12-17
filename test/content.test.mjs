@@ -41,9 +41,10 @@ function walk(dir, out = []) {
   return out;
 }
 
-test('no boonka anywhere in lib/, content/ or public/ file names', () => {
+test('no boonka anywhere in lib/, content/ or public/ file names, except the redirect rule', () => {
   for (const dir of ['lib', 'content']) {
     for (const p of walk(dir)) {
+      if (p === join('lib', 'redirects.js')) continue;
       if (statSync(p).isFile() && /\.(js|mjs|md|mdx|json)$/.test(p)) {
         assert.ok(!/boonka/i.test(readFileSync(p, 'utf8')), `boonka in ${p}`);
       }

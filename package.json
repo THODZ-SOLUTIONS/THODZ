@@ -12,7 +12,8 @@
     "lint": "next lint",
     "test": "node --import ./test/register.mjs --test \"test/**/*.test.mjs\"",
     "check:seo": "node scripts/check-seo.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
