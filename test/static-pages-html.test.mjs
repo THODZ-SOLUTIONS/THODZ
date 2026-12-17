@@ -150,3 +150,12 @@ test('an unprefixed unknown path redirects to its locale, then answers 404', asy
   assert.equal(last.status, 404);
   assert.match(textOf(await last.text()), /Page not found/);
 });
+
+test('no dictionary module repeats a top-level key', () => {
+  for (const loc of ['en', 'fr', 'ar']) {
+    const src = readFileSync(`lib/i18n/dictionaries/${loc}.js`, 'utf8');
+    const keys = [...src.matchAll(/^ {2}(\w+):/gm)].map((m) => m[1]);
+    const dupes = keys.filter((k, i) => keys.indexOf(k) !== i);
+    assert.deepEqual(dupes, [], `${loc} repeats ${dupes.join(', ')}`);
+  }
+});
