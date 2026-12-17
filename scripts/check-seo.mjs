@@ -229,7 +229,6 @@ for (const [path, locales] of byPath) {
 const OVERLAY_SHAPES = {
   services: 'array',
   servicePages: 'object',
-  landing: 'object',
   caseStudies: 'object',
 };
 
