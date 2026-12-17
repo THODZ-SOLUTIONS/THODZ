@@ -38,7 +38,7 @@ check-launch: 11 item(s) outstanding:
 | Command | Result |
 | --- | --- |
 | `npm run build:next` | pass, no warnings |
-| `npm test` | 151 tests, 151 pass |
+| `npm test` | 159 tests, 159 pass (re-run after the final-review fixes) |
 | `npm run check:i18n` | pass: 3 locales, dictionaries and overlays complete |
 | `npm run check:seo` | pass: 128 pages checked, 0 problems, 0 skipped (an unbuilt sitemap page is now a failure) |
 
@@ -53,6 +53,7 @@ Templates: home, services index, one service (`ai-ml`), work index, a case study
 - WARN (all 74 runs, one finding): F15, 4 different column gaps across multi-column sections (64px, 32px, 24px, 40px). Not stamped; it is a source-level note about the shared system, not a gate failure.
 - WAIVED (stamped, accepted): 23 (white theme, accent token is the black ink; fires at 14 to 36% of the fold in light only), 44c (compact title block on contact, blog and legal heads), 68 and 81 (team photo slots awaiting photos), 79, 59, 77 (prose pages).
 - DISMISSED and ANSWERED: 25, 41, 49, 58, 59, 77, F4, F7, each with its reason in the CSS stamp.
+- Final-review re-run (after the fixes): `/en`, `/ar`, `/en/services/web-development`, `/en/contact`, dark, against `next start -p 3100`: 0 FAIL, 0 REFLEX; the same F15 WARN.
 - Gate 23 posture: `posture: restrained` is now declared in the stamp header of every site stylesheet (`home`, `services`, `work`, `pages`, `prose`), and gate 23 and gate 44c are each waived once for the whole site. The posture alone did not cover the white theme (the render tier still counts the ink-coloured accent against restrained), so one site-wide `waive 23` stays, in `styles/home.css`. Previously the per-page waivers were rejected as duplicates when all CSS files were passed together.
 
 ## Local Worker preview (2026-12-17)
