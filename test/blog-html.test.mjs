@@ -142,4 +142,9 @@ test('a republished post points at its original and carries no hreflang', () => 
   assert.ok(html.length > 0);
   assert.match(html, /rel="canonical" href="https:\/\/hachem-djefafla\.netlify\.app\//);
   assert.deepEqual(hreflangs(html), []);
+  // The BlogPosting agrees with the canonical tag.
+  const post = blocks(html).find((b) => b['@type'] === 'BlogPosting');
+  const canonical = getPost('before-you-write-a-line-of-flutter', 'en').canonical;
+  assert.equal(post.url, canonical);
+  assert.equal(post.mainEntityOfPage, canonical);
 });

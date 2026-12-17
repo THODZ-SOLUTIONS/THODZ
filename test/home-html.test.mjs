@@ -38,6 +38,8 @@ test('structured data: one FAQPage, plus the organisation and the website', () =
   assert.equal(types.filter((t) => t === 'FAQPage').length, 1);
   assert.ok(types.includes('ProfessionalService'));
   assert.ok(types.includes('WebSite'));
+  // The organisation is one entity across locales: no per-page language.
+  assert.equal(blocks.find((b) => b['@type'] === 'ProfessionalService').inLanguage, undefined);
 });
 
 test('no boonka, no form, one main', () => {

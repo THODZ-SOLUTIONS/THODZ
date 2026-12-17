@@ -62,6 +62,7 @@ test('the process states only the knowledge bank facts, in order', () => {
 
 test('about: breadcrumb Home to About, one main, no BOONKA', () => {
   const crumbs = blocks(about).find((b) => b['@type'] === 'BreadcrumbList');
+  assert.equal(crumbs.inLanguage, undefined);
   assert.deepEqual(crumbs.itemListElement.map((e) => e.name), ['Home', 'About']);
   assert.equal(mains(about), 1);
   assert.ok(!/boonka/i.test(about));
