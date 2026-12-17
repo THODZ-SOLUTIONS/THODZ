@@ -21,7 +21,7 @@ async function check(oldUrl) {
   const url = origin + u.pathname + u.search;
   const res = await get(url);
   if (res.status === 200) return null;
-  if (res.status === 301 || res.status === 308) {
+  if ([301, 307, 308].includes(res.status)) {
     const location = res.headers.get('location');
     if (!location) return `${res.status} without a location`;
     const next = new URL(location, url);

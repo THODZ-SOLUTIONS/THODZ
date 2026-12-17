@@ -5,6 +5,7 @@ import { resolveRequest, RETIRED_LOCALES } from '../lib/redirects.js';
 const req = (pathname, extra = {}) =>
   resolveRequest({ pathname, search: '', host: 'thodz.com', cookieLocale: undefined, acceptLanguage: '', ...extra });
 const to = (location) => ({ status: 308, location });
+const temp = (location) => ({ status: 307, location });
 
 test('retired locales go to English in one hop', () => {
   assert.deepEqual(RETIRED_LOCALES, ['es', 'de', 'nl', 'ja', 'pt']);
@@ -29,10 +30,11 @@ test('www goes to the apex, absolute', () => {
 });
 
 test('unprefixed paths negotiate: header, cookie, default', () => {
-  assert.deepEqual(req('/work/sahafood', { acceptLanguage: 'de-DE,de;q=0.9' }), to('/en/work/sahafood'));
-  assert.deepEqual(req('/work/sahafood', { cookieLocale: 'ar' }), to('/ar/work/sahafood'));
-  assert.deepEqual(req('/work/sahafood', { acceptLanguage: 'fr-FR' }), to('/fr/work/sahafood'));
-  assert.deepEqual(req('/'), to('/en'));
+  assert.deepEqual(req('/work/sahafood', { acceptLanguage: 'de-DE,de;q=0.9' }), temp('/en/work/sahafood'));
+  assert.deepEqual(req('/work/sahafood', { cookieLocale: 'ar' }), temp('/ar/work/sahafood'));
+  assert.deepEqual(req('/work/sahafood', { acceptLanguage: 'fr-FR' }), temp('/fr/work/sahafood'));
+  assert.deepEqual(req('/'), temp('/en'));
+  assert.deepEqual(req('/work/sahafood/', { host: 'www.thodz.com' }), temp('https://thodz.com/en/work/sahafood'));
 });
 
 test('admin and the contact API are gone', () => {

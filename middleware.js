@@ -21,7 +21,7 @@ export function middleware(request) {
     // Rewrite to a path no route matches, so the app's not-found page answers 404.
     return NextResponse.rewrite(new URL('/404', request.url), { status: 404 });
   }
-  return NextResponse.redirect(new URL(result.location, request.url), 308);
+  return NextResponse.redirect(new URL(result.location, request.url), result.status);
 }
 
 // Skip Next internals, extensionless metadata images, and any request for a
