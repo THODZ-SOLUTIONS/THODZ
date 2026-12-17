@@ -99,12 +99,10 @@ const bySlug = (e) => e.slug;
 
 // Arrays in lib/content.js, merged by index. Keys are the overlay names.
 const ARRAYS = {
-  services: content.SERVICES,
   values: content.VALUES,
   team: content.TEAM,
   engagements: content.ENGAGEMENTS,
   faq: content.FAQ,
-  problems: content.PROBLEMS,
   timeline: content.TIMELINE,
   openSource: content.OPEN_SOURCE,
 };

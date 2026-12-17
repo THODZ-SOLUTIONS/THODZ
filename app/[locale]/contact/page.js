@@ -6,7 +6,6 @@ import JsonLd from '@/components/seo/JsonLd';
 import PageHead from '@/components/pages/PageHead';
 import { Icon } from '@/components/shell/SocialIcons';
 
-
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = getDictionary(locale).contact;

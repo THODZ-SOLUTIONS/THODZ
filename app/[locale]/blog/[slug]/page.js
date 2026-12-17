@@ -18,7 +18,6 @@ export function generateStaticParams() {
   return getPostParams();
 }
 
-
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
   const post = getPost(slug, locale);

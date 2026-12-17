@@ -35,9 +35,10 @@ const csp = [
 
 // Set on every response the Worker writes. Assets under public/ are served by
 // the Cloudflare assets layer before the Worker runs, so fonts, images and the
-// logos do not get these — same limitation as the /fonts noindex header in
-// docs/seo.md. It does not weaken the CSP, which governs the document that
-// loads them, but HSTS genuinely belongs zone-wide in the dashboard too.
+// logos do not get these (public/_headers sets their caching and the fonts'
+// noindex; see docs/seo.md). It does not weaken the CSP, which governs the
+// document that loads them, but HSTS genuinely belongs zone-wide in the
+// dashboard too.
 //
 // No `preload` on HSTS. Submitting to the preload list is close to
 // irreversible and commits every present and future subdomain to HTTPS, which
@@ -65,19 +66,6 @@ const nextConfig = {
   // Was advertising `x-powered-by: Next.js` on every response.
   poweredByHeader: false,
 
-  images: {
-    // Resizing happens at the edge via /cdn-cgi/image/, which Cloudflare
-    // handles before the request reaches the Worker — so an image costs no
-    // Worker invocation. lib/image-loader.js has the quality reasoning and
-    // the NEXT_PUBLIC_IMAGE_TRANSFORM=off escape hatch; docs/seo.md has the
-    // measurements and the dashboard dependency.
-    //
-    // Do NOT replace this with the IMAGES binding and the default loader.
-    // That routes every image through /_next/image, i.e. through the Worker,
-    // for no gain over the edge path.
-    loader: 'custom',
-    loaderFile: './lib/image-loader.js',
-  },
 
   // The generated share card is a real URL, so Google crawls and considers it
   // for indexing. It is an image of a page, not a page, and it was showing up
@@ -85,8 +73,8 @@ const nextConfig = {
   // — social scrapers must fetch it — but tell search engines not to index it.
   //
   // Static assets under /fonts are served by the Cloudflare assets layer
-  // before the Worker runs, so they cannot be covered here. They need a
-  // Cloudflare Transform Rule instead (see docs/seo.md).
+  // before the Worker runs, so they cannot be covered here; public/_headers
+  // sets their noindex instead.
   async headers() {
     return [
       {

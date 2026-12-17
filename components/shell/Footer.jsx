@@ -1,4 +1,4 @@
-import { CONTACT } from '@/lib/config';
+import { CONTACT, PRODUCTS } from '@/lib/config';
 import FooterLanguages from './FooterLanguages';
 import SocialIcons, { Icon } from './SocialIcons';
 
@@ -39,7 +39,7 @@ export default function Footer({ locale, dict, links, year, availability }) {
               </a>
             </li>
             <li>
-              <a href="https://drop.thodz.com" rel="noreferrer" target="_blank">THODZ Drop</a>
+              <a href={PRODUCTS[0].url} rel="noreferrer" target="_blank">{PRODUCTS[0].name}</a>
             </li>
           </ul>
         </nav>

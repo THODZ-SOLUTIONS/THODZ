@@ -11,7 +11,6 @@ import Faq from '@/components/home/Faq';
 import ContactClose from '@/components/home/ContactClose';
 import MotionProvider from '@/components/motion/MotionProvider';
 
-
 // The FAQ entries about cost, ownership and what happens after launch (see FAQ
 // in lib/content.js, selected by `id`: "What does it cost?", "Who owns what you build?", "What
 // happens after launch?").

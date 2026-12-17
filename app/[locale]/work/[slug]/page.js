@@ -20,7 +20,6 @@ export function generateStaticParams() {
   return LOCALES.flatMap((locale) => CASE_STUDIES.map((c) => ({ locale, slug: c.slug })));
 }
 
-
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
   const study = getContent(locale).CASE_STUDIES.find((c) => c.slug === slug);

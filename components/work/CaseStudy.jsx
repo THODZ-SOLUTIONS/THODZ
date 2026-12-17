@@ -1,7 +1,6 @@
 import Gallery from './Gallery';
 import { chunk } from '@/lib/prose';
 
-
 const Prose = ({ text }) => (
   <div className="wk-prose">
     {chunk(text).map((p) => (

@@ -10,7 +10,6 @@ import WorkIndex from '@/components/work/WorkIndex';
 import ContactClose from '@/components/home/ContactClose';
 import MotionProvider from '@/components/motion/MotionProvider';
 
-
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = getDictionary(locale).work;

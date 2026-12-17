@@ -7,7 +7,6 @@ import ServiceIndex from '@/components/services/ServiceIndex';
 import ContactClose from '@/components/home/ContactClose';
 import MotionProvider from '@/components/motion/MotionProvider';
 
-
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const t = getDictionary(locale).services;

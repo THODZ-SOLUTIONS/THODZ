@@ -10,7 +10,6 @@ import TeamCarousel from '@/components/home/TeamCarousel';
 import ContactClose from '@/components/home/ContactClose';
 import MotionProvider from '@/components/motion/MotionProvider';
 
-
 const copy = (locale) => {
   const d = getDictionary(locale);
   return { t: d.aboutPage, home: d.homePage, d };
