@@ -7,7 +7,7 @@ import { localeSwitchHref, localeCookie } from '@/lib/locale-links';
 
 // Disclosure: a button that shows a plain list of links. Without JavaScript
 // the footer's language row is the way to switch (see FooterLanguages).
-export default function LanguageMenu({ locale, label }) {
+export default function LanguageMenu({ locale, label, availability }) {
   const pathname = usePathname() || `/${locale}`;
   const [open, setOpen] = useState(false);
   const root = useRef(null);
@@ -69,7 +69,7 @@ export default function LanguageMenu({ locale, label }) {
           <li key={code}>
             <a
               className="lang__item"
-              href={localeSwitchHref(pathname, code)}
+              href={localeSwitchHref(pathname, code, availability)}
               hrefLang={code}
               lang={code}
               dir={code === 'ar' ? 'rtl' : 'ltr'}

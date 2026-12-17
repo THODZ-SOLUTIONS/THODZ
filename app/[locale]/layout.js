@@ -7,6 +7,7 @@ import '../../styles/home.css';
 import { notFound } from 'next/navigation';
 import { LOCALES, DEFAULT_LOCALE } from '@/lib/i18n/config';
 import { getBlogLocales } from '@/lib/blog';
+import { localeAvailability } from '@/lib/locale-availability';
 import { SITE_URL } from '@/lib/config';
 import { getDictionary } from '@/lib/i18n';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
@@ -56,6 +57,7 @@ export default async function LocaleLayout({ children, params }) {
     { href: `/${locale}/pricing`, label: n.pricing },
     blogLink,
   ];
+  const availability = localeAvailability();
   const labels = {
     main: n.mainLabel,
     home: n.home,
@@ -79,9 +81,9 @@ export default async function LocaleLayout({ children, params }) {
         <JsonLd data={organizationSchema(locale)} />
         <JsonLd data={websiteSchema()} />
         <SkipLink label={n.skip} />
-        <Nav locale={locale} links={pages} labels={labels} />
+        <Nav locale={locale} links={pages} labels={labels} availability={availability} />
         <main id="main">{children}</main>
-        <Footer locale={locale} dict={dict} links={pages} year={new Date().getFullYear()} />
+        <Footer locale={locale} dict={dict} links={pages} year={new Date().getFullYear()} availability={availability} />
       </body>
     </html>
   );
