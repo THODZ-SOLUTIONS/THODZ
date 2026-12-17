@@ -5,7 +5,7 @@ import { LOCALES } from '@/lib/i18n/config';
 import { CASE_STUDIES } from '@/lib/content';
 import { buildMetadata, breadcrumbSchema } from '@/lib/seo';
 import { caseStudySchema } from '@/lib/schema';
-import { CONTACT } from '@/lib/config';
+import { CONTACT, discoveryHref } from '@/lib/config';
 import { splitTag as split } from '@/lib/prose';
 import JsonLd from '@/components/seo/JsonLd';
 import CaseStudy from '@/components/work/CaseStudy';
@@ -20,7 +20,6 @@ export function generateStaticParams() {
   return LOCALES.flatMap((locale) => CASE_STUDIES.map((c) => ({ locale, slug: c.slug })));
 }
 
-const DISCOVERY = `mailto:${CONTACT.email}?subject=Discovery%20call`;
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
@@ -61,7 +60,7 @@ export default async function CaseStudyPage({ params }) {
         t={t}
         backHref={`/${locale}/work`}
       />
-      <ContactClose title={dict.services.talkTitle} book={t.startProject} discoveryHref={DISCOVERY} email={CONTACT.email} />
+      <ContactClose title={dict.services.talkTitle} book={t.startProject} discoveryHref={discoveryHref(dict.contactPage.subject)} email={CONTACT.email} />
       <MotionProvider />
     </>
   );

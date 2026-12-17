@@ -1,7 +1,5 @@
 import { getContent, getDictionary } from '@/lib/i18n';
-import en from '@/lib/i18n/dictionaries/en';
-import { CONTACT } from '@/lib/config';
-import { CASE_STUDIES } from '@/lib/content';
+import { CONTACT, discoveryHref } from '@/lib/config';
 import { DECK_ORDER, DECK_SHOTS, EXTRA_PROJECTS, shotByName } from '@/lib/showcase';
 import { buildMetadata } from '@/lib/seo';
 import { faqSchema } from '@/lib/schema';
@@ -20,7 +18,6 @@ import MotionProvider from '@/components/motion/MotionProvider';
 import { fill } from '@/lib/fill';
 
 const PUB_PUBLISHER = 'https://pub.dev/publishers/thodz.com/packages';
-const DISCOVERY = `mailto:${CONTACT.email}?subject=Discovery%20call`;
 
 // Each tab, the service page it opens, and the screenshot its panel shows.
 const EXPERTISE = [
@@ -33,9 +30,7 @@ const EXPERTISE = [
   { id: 'media', slug: 'ui-ux-design' },
 ];
 
-// French and Arabic home copy is written in Task 13 (see PENDING_TASK13 in
-// scripts/check-i18n.mjs); until then those pages read the English block.
-const homeCopy = (locale) => getDictionary(locale).homePage || en.homePage;
+const homeCopy = (locale) => getDictionary(locale).homePage;
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -47,6 +42,10 @@ export default async function HomePage({ params }) {
   const { locale } = await params;
   const t = homeCopy(locale);
   const content = getContent(locale);
+  const discovery = discoveryHref(getDictionary(locale).contactPage.subject);
+  // Case study names come from the localized case studies (`name`); the
+  // dictionary carries each card's line, sector, platform and alt text.
+  const studyBySlug = (slug) => content.CASE_STUDIES.find((c) => c.slug === slug);
 
   const expertise = EXPERTISE.map((e) => {
     const shot = e.shot ? shotByName(...e.shot) : null;
@@ -55,23 +54,24 @@ export default async function HomePage({ params }) {
 
   const deck = DECK_ORDER.map((slug) => {
     const copy = t.work.items[slug];
+    const study = studyBySlug(slug);
     const shots = DECK_SHOTS[slug].map((name, i) => ({ ...shotByName(slug, name), alt: copy.alts[i] }));
     return {
       slug,
-      name: copy.name,
+      name: study.name,
       line: copy.line,
       sector: copy.sector,
       platform: copy.platform,
       href: `/${locale}/work/${slug}`,
-      readLabel: fill(t.work.read, { name: copy.name }),
+      readLabel: fill(t.work.read, { name: study.name }),
       shots,
-      phones: copy.platform === 'Mobile',
+      phones: study.category === 'Mobile',
     };
   });
 
   // The other case studies in design order, then the projects with no case study page.
   const known = Object.keys(t.work.moreItems);
-  const others = CASE_STUDIES.filter((c) => !DECK_ORDER.includes(c.slug));
+  const others = content.CASE_STUDIES.filter((c) => !DECK_ORDER.includes(c.slug));
   const more = [
     ...known.filter((slug) => others.some((c) => c.slug === slug) || EXTRA_PROJECTS.some((x) => x.slug === slug)),
     ...others.map((c) => c.slug).filter((slug) => !known.includes(slug)),
@@ -80,7 +80,7 @@ export default async function HomePage({ params }) {
     const study = others.find((c) => c.slug === slug);
     const extra = EXTRA_PROJECTS.find((x) => x.slug === slug);
     return {
-      name: copy?.name ?? study.title,
+      name: study?.name ?? copy.name,
       sector: copy?.sector ?? study.tag,
       platform: copy?.platform ?? study.category,
       href: extra ? extra.href : `/${locale}/work/${slug}`,
@@ -90,7 +90,7 @@ export default async function HomePage({ params }) {
   return (
     <>
       <JsonLd data={faqSchema(content.FAQ)} />
-      <Hero t={t.hero} discoveryHref={DISCOVERY} />
+      <Hero t={t.hero} discoveryHref={discovery} />
       <Expertise title={t.expertise.title} items={expertise} learnMore={t.expertise.learnMore} />
       <section className="work" id="work" aria-labelledby="work-title">
         <WorkDeck studies={deck} id="work-title" title={t.work.title} allHref={`/${locale}/work`} allLabel={t.work.all} />
@@ -101,7 +101,7 @@ export default async function HomePage({ params }) {
       <Engage t={t.engage} engagements={content.ENGAGEMENTS} />
       <TeamCarousel team={content.TEAM} t={t.team} />
       <Faq items={content.FAQ} title={t.faq.title} />
-      <ContactClose title={t.contact.title} book={t.contact.book} discoveryHref={DISCOVERY} email={CONTACT.email} />
+      <ContactClose title={t.contact.title} book={t.contact.book} discoveryHref={discovery} email={CONTACT.email} />
       <MotionProvider />
     </>
   );

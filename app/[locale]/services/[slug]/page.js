@@ -1,11 +1,10 @@
 import '../../../../styles/services.css';
 import { notFound } from 'next/navigation';
 import { getContent, getDictionary } from '@/lib/i18n';
-import en from '@/lib/i18n/dictionaries/en';
 import { SERVICE_PAGES, SERVICE_LOCALES } from '@/lib/services';
 import { buildMetadata, breadcrumbSchema } from '@/lib/seo';
 import { serviceSchema } from '@/lib/schema';
-import { CONTACT } from '@/lib/config';
+import { CONTACT, discoveryHref } from '@/lib/config';
 import { coverShots } from '@/lib/showcase';
 import JsonLd from '@/components/seo/JsonLd';
 import ServicePage from '@/components/services/ServicePage';
@@ -39,7 +38,7 @@ export default async function ServiceDetail({ params }) {
   if (!service) notFound();
 
   const dict = getDictionary(locale);
-  const t = { ...dict.services, book: (dict.servicesPage || en.servicesPage).book };
+  const t = { ...dict.services, book: dict.servicesPage.book };
   const studies = getContent(locale).CASE_STUDIES;
   // Only proof that is a visible case study; CASE_STUDIES already drops hidden ones.
   const proof = service.proof
@@ -58,7 +57,7 @@ export default async function ServiceDetail({ params }) {
       };
     });
 
-  const discovery = `mailto:${CONTACT.email}?subject=Discovery%20call`;
+  const discovery = discoveryHref(dict.contactPage.subject);
 
   return (
     <>

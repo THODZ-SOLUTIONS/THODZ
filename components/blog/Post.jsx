@@ -1,4 +1,3 @@
-import en from '@/lib/i18n/dictionaries/en';
 import { formatDate, proseHtml } from '@/lib/blog-format';
 
 // One article: back link, heading, byline, then the body at a reading measure.
@@ -19,7 +18,7 @@ export default function Post({ post, locale, t, backHref }) {
           <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
           {post.updated ? (
             <span>
-              {t.updated || en.blog.updated} <time dateTime={post.updated}>{formatDate(post.updated, locale)}</time>
+              {t.updated} <time dateTime={post.updated}>{formatDate(post.updated, locale)}</time>
             </span>
           ) : null}
           <span>{t.readingTime.replace('{n}', post.readingMinutes)}</span>

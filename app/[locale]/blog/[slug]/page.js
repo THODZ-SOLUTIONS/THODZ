@@ -1,7 +1,7 @@
 import '../../../../styles/prose.css';
 import { notFound } from 'next/navigation';
 import { getDictionary } from '@/lib/i18n';
-import { CONTACT, SITE_URL } from '@/lib/config';
+import { CONTACT, SITE_URL, discoveryHref } from '@/lib/config';
 import { buildMetadata, breadcrumbSchema } from '@/lib/seo';
 import { blogPostingSchema } from '@/lib/schema';
 import { getPost, getPublishedPostLocales, getPostParams } from '@/lib/blog';
@@ -18,7 +18,6 @@ export function generateStaticParams() {
   return getPostParams();
 }
 
-const DISCOVERY = `mailto:${CONTACT.email}?subject=Discovery%20call`;
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
@@ -64,7 +63,7 @@ export default async function BlogPostPage({ params }) {
         ])}
       />
       <Post post={post} locale={locale} t={t} backHref={`/${locale}/blog`} />
-      <ContactClose title={d.services.talkTitle} book={d.caseStudy.startProject} discoveryHref={DISCOVERY} email={CONTACT.email} />
+      <ContactClose title={d.services.talkTitle} book={d.caseStudy.startProject} discoveryHref={discoveryHref(d.contactPage.subject)} email={CONTACT.email} />
       <MotionProvider />
     </>
   );

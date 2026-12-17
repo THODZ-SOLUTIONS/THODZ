@@ -24,51 +24,6 @@ import { LOCALES, DEFAULT_LOCALE } from '../lib/i18n/config.js';
 import * as content from '../lib/content.js';
 import { SERVICE_PAGES, SERVICE_LOCALES } from '../lib/services.js';
 
-// TEMPORARY (Task 13 deletes this list). Design 5 added the seven-person team
-// and twelve packages with English-only copy; French and Arabic for them are
-// written in Task 13. Until then these overlay collections are not checked.
-// Entries with a dot are dictionary keys (dictionaries/en.js) added for the
-// design 5 shell, also written in Task 13.
-const PENDING_TASK13 = [
-  'team',
-  'openSource',
-  // The home page's five questions and four engagement cards replaced the
-  // old copy (and its French and Arabic overlays, which contradicted the
-  // publishable facts); the new overlays are written in Task 13.
-  'faq',
-  'engagements',
-  // The About process: rewritten in English from the knowledge bank's
-  // process (the old six steps said things that are not true); French and
-  // Arabic overlays were removed with it and are written in Task 13.
-  'timeline',
-  // The About values were rewritten in English to the studio's own words;
-  // the fr/ar overlays were removed with them.
-  'values',
-  // The About and Pricing pages' own copy (dictionaries/en.js `aboutPage`,
-  // `pricingPage`).
-  'aboutPage',
-  'pricingPage',
-  // The design 5 home page copy block (dictionaries/en.js `homePage`).
-  'homePage',
-  // The service pages' extra strings (dictionaries/en.js `servicesPage`).
-  'servicesPage',
-  // The design 5 contact page's own copy (dictionaries/en.js `contactPage`).
-  'contactPage',
-  // The blog's "Updated" label (dictionaries/en.js `blog.updated`); no post has
-  // an updated date yet, so no French or Arabic page renders it.
-  'blog.updated',
-  'nav.skip',
-  'nav.mainLabel',
-  'nav.home',
-  'nav.letsTalk',
-  'nav.switchToLight',
-  'nav.switchToDark',
-  'footer.brandLine',
-  'footer.place',
-  'footer.site',
-  'footer.follow',
-];
-
 const OTHERS = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 const problems = [];
 
@@ -80,7 +35,6 @@ const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 function compare(en, other, locale, path = '') {
   for (const [k, v] of Object.entries(en)) {
     const p = path ? `${path}.${k}` : k;
-    if (PENDING_TASK13.includes(p)) continue;
     const o = other?.[k];
     if (v === null || v === undefined) continue; // English deliberately empty
     if (o === undefined || o === null) {
@@ -155,7 +109,6 @@ const ARRAYS = {
   openSource: content.OPEN_SOURCE,
 };
 for (const [key, base] of Object.entries(ARRAYS)) {
-  if (PENDING_TASK13.includes(key)) continue;
   if (base) checkCollection(key, base, byIndex, OTHERS);
 }
 checkCollection('caseStudies', content.CASE_STUDIES, bySlug, OTHERS);

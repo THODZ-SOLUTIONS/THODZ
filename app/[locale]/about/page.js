@@ -1,7 +1,6 @@
 import '../../../styles/pages.css';
 import { getContent, getDictionary } from '@/lib/i18n';
-import en from '@/lib/i18n/dictionaries/en';
-import { CONTACT } from '@/lib/config';
+import { CONTACT, discoveryHref } from '@/lib/config';
 import { buildMetadata, breadcrumbSchema } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
 import PageHead from '@/components/pages/PageHead';
@@ -11,13 +10,10 @@ import TeamCarousel from '@/components/home/TeamCarousel';
 import ContactClose from '@/components/home/ContactClose';
 import MotionProvider from '@/components/motion/MotionProvider';
 
-const DISCOVERY = `mailto:${CONTACT.email}?subject=Discovery%20call`;
 
-// French and Arabic copy for these pages is written in Task 13 (see
-// PENDING_TASK13 in scripts/check-i18n.mjs); until then they read the English block.
 const copy = (locale) => {
   const d = getDictionary(locale);
-  return { t: d.aboutPage || en.aboutPage, home: d.homePage || en.homePage, d };
+  return { t: d.aboutPage, home: d.homePage, d };
 };
 
 export async function generateMetadata({ params }) {
@@ -38,7 +34,7 @@ export default async function AboutPage({ params }) {
       <TeamCarousel team={content.TEAM} t={home.team} />
       <Values title={t.valuesTitle} items={content.VALUES} />
       <Steps title={t.processTitle} steps={content.TIMELINE} />
-      <ContactClose title={t.contactTitle} book={home.contact.book} discoveryHref={DISCOVERY} email={CONTACT.email} />
+      <ContactClose title={t.contactTitle} book={home.contact.book} discoveryHref={discoveryHref(d.contactPage.subject)} email={CONTACT.email} />
       <MotionProvider />
     </>
   );

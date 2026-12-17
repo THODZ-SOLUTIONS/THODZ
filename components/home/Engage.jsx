@@ -1,3 +1,5 @@
+import { fill } from '@/lib/fill';
+
 // Four ways to work with us, each card with a line drawing that traces itself
 // (MotionProvider adds `is-drawn`). `engagements` comes from lib/content.js.
 const ART = [
@@ -30,7 +32,7 @@ export default function Engage({ t, engagements }) {
           <h2 id="engage-title">{t.title}</h2>
           {from ? (
             <p className="engage__price">
-              <span className="engage__from">{t.from}</span> <span className="num">{'$' + from.startingAt}</span>
+              <span className="engage__from">{t.from}</span> <span className="num">{fill(t.price, { n: from.startingAt })}</span>
             </p>
           ) : null}
         </div>
