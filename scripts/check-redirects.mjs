@@ -25,8 +25,8 @@ async function check(oldUrl) {
     const location = res.headers.get('location');
     if (!location) return `${res.status} without a location`;
     const next = new URL(location, url);
-    // A redirect to the real apex means "same site"; keep testing the base under test.
-    const target = next.hostname === 'thodz.com' ? origin + next.pathname + next.search : next.href;
+    // A redirect to the real apex or www means "same site"; keep testing the base under test.
+    const target = ['thodz.com', 'www.thodz.com'].includes(next.hostname) ? origin + next.pathname + next.search : next.href;
     const final = await get(target);
     return final.status === 200 ? null : `${res.status} -> ${location} -> ${final.status}`;
   }

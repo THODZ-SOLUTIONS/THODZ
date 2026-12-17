@@ -62,3 +62,55 @@ test('pages that exist are served', () => {
   assert.equal(req('/ar'), null);
   assert.equal(req('/fr/blog/rss.xml'), null);
 });
+
+test('language prefixes match exactly, not by prefix', () => {
+  assert.deepEqual(req('/denim'), temp('/en/denim'));
+  assert.deepEqual(req('/en-gb/x'), temp('/en/en-gb/x'));
+  assert.deepEqual(req('/deutsch'), temp('/en/deutsch'));
+});
+
+test('mis-cased locale prefixes are fixed in one hop', () => {
+  assert.deepEqual(req('/DE/work/x'), to('/en/work/x'));
+  assert.deepEqual(req('/EN/work/x'), to('/en/work/x'));
+  assert.deepEqual(req('/Fr/about'), to('/fr/about'));
+});
+
+test('Accept-Language honours weights and exact language codes', () => {
+  assert.deepEqual(req('/work', { acceptLanguage: 'en;q=0.1, fr;q=0.9' }), temp('/fr/work'));
+  assert.deepEqual(req('/work', { acceptLanguage: 'fr;q=0, ar' }), temp('/ar/work'));
+  assert.deepEqual(req('/work', { acceptLanguage: 'fr-CA,en;q=0.5' }), temp('/fr/work'));
+  assert.deepEqual(req('/work', { acceptLanguage: 'arn, fil, frr' }), temp('/en/work'));
+  assert.deepEqual(req('/work', { acceptLanguage: 'AR-DZ' }), temp('/ar/work'));
+  assert.deepEqual(req('/work', { acceptLanguage: 'fr;q=0' }), temp('/en/work'));
+});
+
+test('cookie beats the header; an unsupported cookie falls back to it', () => {
+  assert.deepEqual(req('/work', { cookieLocale: 'ar', acceptLanguage: 'fr' }), temp('/ar/work'));
+  assert.deepEqual(req('/work', { cookieLocale: 'de', acceptLanguage: 'fr' }), temp('/fr/work'));
+});
+
+test('retired path and case study keep the query and drop the slash', () => {
+  assert.deepEqual(
+    req('/fr/hire-full-stack-developers/', { search: '?utm_source=x' }),
+    to('/fr?utm_source=x')
+  );
+  assert.deepEqual(req('/ar/work/boonka/', { search: '?a=1' }), to('/ar/work?a=1'));
+  assert.deepEqual(req('/de/nearshore-development-algeria'), to('/en'));
+});
+
+test('the apex on a non-standard port goes to the canonical host', () => {
+  assert.deepEqual(req('/fr/about', { host: 'thodz.com:2083' }), to('https://thodz.com/fr/about'));
+  assert.equal(req('/en', { host: 'localhost:3000' }), null);
+});
+
+test('generated files: served on the apex, redirected on www', () => {
+  assert.equal(req('/robots.txt'), null);
+  assert.equal(req('/sitemap.xml'), null);
+  assert.deepEqual(req('/robots.txt', { host: 'www.thodz.com' }), to('https://thodz.com/robots.txt'));
+  assert.deepEqual(req('/sitemap.xml', { host: 'www.thodz.com' }), to('https://thodz.com/sitemap.xml'));
+});
+
+test('trailing-slash admin and contact API are 404, not redirected', () => {
+  assert.deepEqual(req('/admin/'), { status: 404 });
+  assert.deepEqual(req('/api/contact/'), { status: 404 });
+});
