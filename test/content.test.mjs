@@ -67,6 +67,7 @@ test('16 socials, 12 packages', () => {
 
 test('the $200 starting price is set', () => {
   assert.equal(ENGAGEMENTS.filter((e) => e.startingAt === 200).length, 1);
+  assert.ok(ENGAGEMENTS.every((e) => !('placeholderPrice' in e)));
 });
 
 test('placeholder testimonials and clients are not exported', () => {
