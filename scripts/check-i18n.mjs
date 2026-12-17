@@ -37,6 +37,14 @@ const PENDING_TASK13 = [
   // publishable facts); the new overlays are written in Task 13.
   'faq',
   'engagements',
+  // The About process: rewritten in English from the knowledge bank's
+  // process (the old six steps said things that are not true); French and
+  // Arabic overlays were removed with it and are written in Task 13.
+  'timeline',
+  // The About and Pricing pages' own copy (dictionaries/en.js `aboutPage`,
+  // `pricingPage`).
+  'aboutPage',
+  'pricingPage',
   // The design 5 home page copy block (dictionaries/en.js `homePage`).
   'homePage',
   // The service pages' extra strings (dictionaries/en.js `servicesPage`).
@@ -130,7 +138,6 @@ const bySlug = (e) => e.slug;
 // Arrays in lib/content.js, merged by index. Keys are the overlay names.
 const ARRAYS = {
   services: content.SERVICES,
-  process: content.PROCESS,
   values: content.VALUES,
   team: content.TEAM,
   engagements: content.ENGAGEMENTS,
