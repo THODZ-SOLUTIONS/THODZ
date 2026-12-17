@@ -1,7 +1,9 @@
 import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
+import '../../styles/type.css';
 import '../../styles/shell.css';
+import '../../styles/home.css';
 import { notFound } from 'next/navigation';
 import { LOCALES } from '@/lib/i18n/config';
 import { SITE_URL } from '@/lib/config';
@@ -11,6 +13,8 @@ import { htmlAttrs } from '@/lib/locale-links';
 import SkipLink from '@/components/shell/SkipLink';
 import Nav from '@/components/shell/Nav';
 import Footer from '@/components/shell/Footer';
+import JsonLd from '@/components/seo/JsonLd';
+import { organizationSchema, websiteSchema } from '@/lib/schema';
 
 export const dynamicParams = false;
 
@@ -65,6 +69,8 @@ export default async function LocaleLayout({ children, params }) {
         ))}
       </head>
       <body>
+        <JsonLd data={organizationSchema(locale)} />
+        <JsonLd data={websiteSchema()} />
         <SkipLink label={n.skip} />
         <Nav locale={locale} links={pages} labels={labels} />
         <main id="main">{children}</main>

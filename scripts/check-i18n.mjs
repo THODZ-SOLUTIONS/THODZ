@@ -32,6 +32,13 @@ import { SERVICE_PAGES, SERVICE_LOCALES } from '../lib/services.js';
 const PENDING_TASK13 = [
   'team',
   'openSource',
+  // The home page's five questions and four engagement cards replaced the
+  // old copy (and its French and Arabic overlays, which contradicted the
+  // publishable facts); the new overlays are written in Task 13.
+  'faq',
+  'engagements',
+  // The design 5 home page copy block (dictionaries/en.js `homePage`).
+  'homePage',
   'nav.skip',
   'nav.mainLabel',
   'nav.home',
