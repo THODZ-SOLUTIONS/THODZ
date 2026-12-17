@@ -217,3 +217,4 @@ html:not(.js) .expertise__media { position: static; gap: var(--space-xl); }
 .js .panel { grid-area: 1 / 1; }
 .js .panel:not(.is-active) { display: none; }
 [dir="rtl"] .services__item.is-active { transform: translateX(calc(-1 * var(--space-xs))); }
+@media (max-width: 40rem) { .services__item { font-size: var(--text-lg); } [dir="rtl"] .services__item { font-size: var(--text-md); } }
