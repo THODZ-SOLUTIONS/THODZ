@@ -1,5 +1,7 @@
 # French and Arabic copy review
 
+Reviewed by:
+
 Every French and Arabic string written in Task 13, next to its English source and the search term it targets (from the keyword research of 2026-12-17: France drives French, Saudi Arabia drives Arabic). Nothing here is published until you (or a native speaker) have reviewed it. Mark corrections inline and they will be applied.
 
 Conventions used: French typography (non-breaking space before : ; ? ! and in `200 $`, `50 %`); Modern Standard Arabic with Western digits (`$200`, `24`, `2022`); product, stack and people's names stay in Latin script inside Arabic. Every French and Arabic `metaTitle` fits 60 characters with " | THODZ", and every description is 150–155 characters and ends with an action (the site's SEO check caps descriptions at 155).
