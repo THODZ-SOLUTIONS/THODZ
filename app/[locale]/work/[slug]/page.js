@@ -6,6 +6,7 @@ import { CASE_STUDIES } from '@/lib/content';
 import { buildMetadata, breadcrumbSchema } from '@/lib/seo';
 import { caseStudySchema } from '@/lib/schema';
 import { CONTACT } from '@/lib/config';
+import { splitTag as split } from '@/lib/prose';
 import JsonLd from '@/components/seo/JsonLd';
 import CaseStudy from '@/components/work/CaseStudy';
 import ContactClose from '@/components/home/ContactClose';
@@ -20,11 +21,6 @@ export function generateStaticParams() {
 }
 
 const DISCOVERY = `mailto:${CONTACT.email}?subject=Discovery%20call`;
-
-const split = (tag) => {
-  const [sector, ...rest] = tag.split(' · ');
-  return { sector, platform: rest.join(' · ') };
-};
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;

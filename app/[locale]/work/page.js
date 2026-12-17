@@ -5,26 +5,13 @@ import { CONTACT } from '@/lib/config';
 import { DECK_ORDER, DECK_SHOTS, EXTRA_PROJECTS, shotByName } from '@/lib/showcase';
 import { buildMetadata, breadcrumbSchema } from '@/lib/seo';
 import { fill } from '@/lib/fill';
+import { splitTag as split, shortName, firstSentence } from '@/lib/prose';
 import JsonLd from '@/components/seo/JsonLd';
 import WorkIndex from '@/components/work/WorkIndex';
 import ContactClose from '@/components/home/ContactClose';
 import MotionProvider from '@/components/motion/MotionProvider';
 
 const DISCOVERY = `mailto:${CONTACT.email}?subject=Discovery%20call`;
-
-// A case study's tag is "Sector · Platform" in every locale; the page shows
-// the two as separate labels.
-const split = (tag) => {
-  const [sector, ...rest] = tag.split(' · ');
-  return { sector, platform: rest.join(' · ') };
-};
-
-// The deck shows one line per project; without the English home copy that is
-// the first sentence of the study's summary.
-// Titles read "Name: what it is"; the index shows the name.
-const shortName = (title) => title.split(/\s*:\s*/)[0];
-
-const firstSentence = (text) => text.match(/^[^.!?؟]+[.!?؟]/)?.[0] ?? text;
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;

@@ -1,21 +1,6 @@
 import Gallery from './Gallery';
+import { chunk } from '@/lib/prose';
 
-// A long paragraph set as a few short blocks, split at sentence ends and never
-// inside a sentence, so one screen holds one idea. The words are unchanged.
-function chunk(text, target = 12) {
-  const sentences = text.match(/[^.!?؟]+(?:[.!?؟]+|$)\s*/g) || [text];
-  const out = [];
-  let cur = '';
-  for (const sentence of sentences) {
-    cur += sentence;
-    if (cur.split(/\s+/).length >= target) {
-      out.push(cur.trim());
-      cur = '';
-    }
-  }
-  if (cur.trim()) out.push(cur.trim());
-  return out;
-}
 
 const Prose = ({ text }) => (
   <div className="wk-prose">

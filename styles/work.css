@@ -4,6 +4,7 @@
 .wk-head { display: grid; align-content: center; justify-items: start; gap: var(--space-xl); min-height: min(86dvh, 780px); padding-block: 116px 56px; }
 .wk-head--bare { min-height: min(100dvh, 880px); }
 .wk-head--index { min-height: min(92dvh, 820px); }
+[dir="rtl"] .wk-head--index h1 { font-size: clamp(3.5rem, 17vw, 15rem); max-width: 6ch; }
 .wk-head h1 { font-size: clamp(2.5rem, 5.4vw + 0.5rem, 6rem); max-width: 16ch; }
 .wk-head--index h1 { font-size: clamp(3rem, 13vw, 12rem); max-width: 8ch; }
 .wk-lead { font-size: var(--text-xl); max-width: 40ch; }

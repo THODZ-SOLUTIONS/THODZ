@@ -103,6 +103,14 @@ test('every English case study: h1, sector and platform apart, prose, stack ltr,
   }
 });
 
+test('no block of prose ends at a dotted name', () => {
+  for (const loc of ['en', 'fr', 'ar']) {
+    const html = read(`.next/server/app/${loc}/work/dentidz-dental-booking.html`);
+    assert.ok(!/Next\.<\/p>/.test(html), loc);
+    assert.ok(!/<p>js /.test(html), loc);
+  }
+});
+
 test('retired and unknown slugs are not built', () => {
   for (const slug of ['BOONKA', 'boonka', 'giftili', 'does-not-exist']) {
     for (const loc of ['en', 'fr', 'ar']) assert.ok(!existsSync(`.next/server/app/${loc}/work/${slug}.html`), `${loc}/${slug}`);
