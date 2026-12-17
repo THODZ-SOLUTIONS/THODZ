@@ -38,3 +38,8 @@
   --font-display: var(--font-arabic); --font-body: var(--font-arabic);
   --tracking-display: 0;
 }
+/* Writing direction for the few things logical properties cannot express:
+   which physical edge is the inline start and end (transform-origin), and
+   which way "forward" is along the line (translateX). */
+:root { --edge-start: left; --edge-end: right; --inline-sign: 1; }
+[dir="rtl"] { --edge-start: right; --edge-end: left; --inline-sign: -1; }

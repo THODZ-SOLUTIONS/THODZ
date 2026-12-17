@@ -32,7 +32,7 @@ export default function Expertise({ title, items, learnMore }) {
             ))}
           </ul>
         </div>
-        <div className="expertise__media" aria-live="polite">
+        <div className="expertise__media">
           {items.map((it) => (
             <figure
               key={it.id}

@@ -34,9 +34,9 @@
 .services li { border-bottom: var(--rule-hair) solid var(--color-rule); }
 .services__item { display: block; width: 100%; min-height: 48px; padding: var(--space-xs) 0; border: 0; background: none; color: var(--color-muted); font: 500 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.02em; text-align: start; cursor: pointer; transition: color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
 .services__item:hover, .services__item.is-active { color: var(--color-ink); }
-.services__item.is-active { transform: translateX(var(--space-xs)); }
+.services__item.is-active { transform: translateX(calc(var(--inline-sign) * var(--space-xs))); }
 .services__item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.services__item:active { transform: translateX(var(--space-xs)) translateY(1px); }
+.services__item:active { transform: translateX(calc(var(--inline-sign) * var(--space-xs))) translateY(1px); }
 .expertise__media { position: sticky; top: 112px; display: grid; }
 .panel { margin: 0; display: grid; gap: var(--space-md); }
 .panel__frame { aspect-ratio: 16 / 10; }
@@ -153,7 +153,7 @@ html.js .os__group { position: absolute; width: 1px; height: 1px; overflow: hidd
 .work__head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-xl); flex-wrap: wrap; margin-bottom: var(--space-2xl); }
 .work .work__head h2 { margin-bottom: 0; }
 .deck__meta { display: flex; gap: var(--space-md); }
-.deck__meta span + span { padding-left: var(--space-md); border-inline-start: var(--rule-hair) solid var(--color-rule-2); }
+.deck__meta span + span { padding-inline-start: var(--space-md); border-inline-start: var(--rule-hair) solid var(--color-rule-2); }
 .deck__link { justify-self: start; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); text-underline-offset: 0.2em; }
 .deck__link:hover { color: var(--color-accent); }
 .deck__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
@@ -218,5 +218,4 @@ html:not(.js) .expertise__media { position: static; gap: var(--space-xl); }
 .js .person.is-behind > * { visibility: hidden; }
 .js .panel { grid-area: 1 / 1; }
 .js .panel:not(.is-active) { display: none; }
-[dir="rtl"] .services__item.is-active { transform: translateX(calc(-1 * var(--space-xs))); }
 @media (max-width: 40rem) { .services__item { font-size: var(--text-lg); } [dir="rtl"] .services__item { font-size: var(--text-md); } }
