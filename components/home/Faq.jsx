@@ -5,7 +5,8 @@ import { useReady } from './use-ready';
 
 // An accordion, one answer open at a time. Every answer is in the server HTML;
 // the `js` class collapses all but the open one, so without script they all
-// read. `items`: [{ q, a }].
+// read. Once scripts run, closed answers are `inert`, so they leave the
+// accessibility tree and the tab order. `items`: [{ q, a }].
 export default function Faq({ items, title, id = 'faq' }) {
   const [open, setOpen] = useState(0);
   const ready = useReady();
@@ -28,7 +29,7 @@ export default function Faq({ items, title, id = 'faq' }) {
                   <span className="qa__icon" aria-hidden="true" />
                 </button>
               </h3>
-              <div className="qa__a" id={`${id}-a-${i}`}>
+              <div className="qa__a" id={`${id}-a-${i}`} inert={ready && open !== i ? true : undefined}>
                 <p>{it.a}</p>
               </div>
             </div>

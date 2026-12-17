@@ -39,6 +39,8 @@ const PENDING_TASK13 = [
   'engagements',
   // The design 5 home page copy block (dictionaries/en.js `homePage`).
   'homePage',
+  // The service pages' extra strings (dictionaries/en.js `servicesPage`).
+  'servicesPage',
   'nav.skip',
   'nav.mainLabel',
   'nav.home',

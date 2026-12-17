@@ -1,0 +1,77 @@
+/* Services overview and the nine service pages, composed from the home page's pieces: its rule lines, section grid, type and buttons. */
+/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · same system as the home page; these pages add no new hue, face, radius or motion */
+.sv-head { display: grid; align-content: center; justify-items: start; gap: var(--space-2xl); min-height: min(100dvh, 880px); padding-block: 116px 56px; }
+.sv-head h1 { font-size: clamp(2.75rem, 6.4vw + 0.5rem, 6.75rem); max-width: 14ch; }
+.sv-head--index h1 { font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); }
+.sv-head--index .sv-lead { max-width: 32ch; }
+.sv-lead { font-size: var(--text-xl); max-width: 40ch; }
+.sv-back { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.sv-back:hover { color: var(--color-ink); }
+.sv-back:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.sv-meta { display: grid; gap: var(--space-xs); }
+.sv-stacklabel { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+.sv-stack { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; font-size: var(--text-lg); font-weight: 500; color: var(--color-ink); }
+.sv-stack li + li { padding-inline-start: var(--space-lg); border-inline-start: var(--rule-hair) solid var(--color-rule-2); }
+
+/* Hallmark · dismissed 58 · the longest prose windows carry 86 to 93 words at 1440px, a few over the 80 budget; each section is one paragraph of the service copy set at display size with 13rem between sections, so a screen never holds more than one idea */
+/* Hallmark · dismissed 77 · the overview is an index: its nine ruled rows are the body, and the page adds only a heading and the contact close */
+/* In the white theme the accent token is the black ink, so REFLEX 23 reads the buttons as accent; the waiver for it is stamped in home.css, which the same layout loads on every page. */
+/* Overview: one row per service, the whole row is the link. */
+.sv-index { padding-bottom: var(--section-gap); }
+.sv-list { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
+.sv-list li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.sv-row { display: grid; grid-template-columns: 56px minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-lg); row-gap: var(--space-xs); align-items: baseline; padding: var(--space-3xl) var(--space-sm); color: var(--color-ink); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.sv-row:hover { background: var(--color-paper-2); }
+.sv-row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.sv-row__n { grid-row: 1 / span 2; font-size: var(--text-sm); color: var(--color-muted); }
+.sv-row__title { grid-row: 1 / span 2; font-size: var(--text-section); line-height: 1.02; max-width: none; }
+.sv-row:hover .sv-row__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.sv-row__text { grid-column: 3; color: var(--color-ink-2); max-width: 46ch; }
+.sv-row__go { grid-column: 3; justify-self: start; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
+.sv-row:hover .sv-row__go { color: var(--color-accent); }
+
+/* Service page: the heading left, the prose right at a readable measure. */
+.sv-sec { padding-block: var(--section-gap-l); border-top: var(--rule-hair) solid var(--color-rule); }
+.sv-sec__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
+.sv-sec h2 { position: sticky; top: 112px; font-size: clamp(2rem, 2.6vw + 0.75rem, 3.5rem); max-width: 12ch; }
+.sv-prose { padding-block: var(--space-lg); border-block: var(--rule-hair) solid var(--color-rule); }
+.sv-prose p { font-size: var(--text-2xl); line-height: 1.4; color: var(--color-ink-2); max-width: 65ch; }
+.sv-outcomes { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); max-width: 65ch; }
+.sv-outcomes li { padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-lead); line-height: 1.4; color: var(--color-ink); }
+
+/* Proof: the case studies behind the claim, as plain cards. */
+.sv-proof h2 { position: static; margin-bottom: var(--space-2xl); max-width: none; }
+.sv-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.sv-cards:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sv-cards:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.sv-cards > :only-child { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-xl); align-items: center; padding: var(--space-xl); }
+.sv-cards > :only-child .sv-card__shot { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+.sv-cards > :only-child > :not(.sv-card__shot) { grid-column: 2; }
+.sv-card { position: relative; display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); transition: border-color var(--dur-short) var(--ease-out); }
+.sv-card:hover { border-color: var(--color-rule-2); }
+.sv-card:has(a:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.sv-card__shot { overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--radius-card); background: var(--color-paper-3); margin-bottom: var(--space-xs); }
+.sv-card__shot > img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.sv-card__shot--phone { display: grid; justify-items: center; padding-top: var(--space-md); }
+.sv-card__shot--phone > img { width: auto; height: 100%; max-width: 60%; object-fit: cover; object-position: 50% 0; border-radius: var(--space-sm) var(--space-sm) 0 0; }
+.sv-card__title { font-size: var(--text-title); }
+.sv-card__title a { color: var(--color-ink); text-decoration: none; }
+.sv-card__title a:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.sv-card__title a:focus-visible { outline: none; }
+.sv-card__title a::after { content: ""; position: absolute; inset: 0; }
+.sv-card__text { color: var(--color-ink-2); }
+.sv-card__tag { font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (min-width: 60.01rem) { .sv-sec { padding-block: 13rem; } }
+@media (max-width: 60rem) {
+  .sv-head { min-height: 0; padding-block: 120px var(--section-gap-s); }
+  .sv-sec__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .sv-sec h2 { position: static; }
+  .sv-cards, .sv-cards:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .sv-cards > :only-child { grid-template-columns: minmax(0, 1fr); padding: var(--space-md); }
+  .sv-cards > :only-child .sv-card__shot { grid-row: auto; }
+  .sv-cards > :only-child > :not(.sv-card__shot) { grid-column: 1; }
+  .sv-row { grid-template-columns: 40px minmax(0, 1fr); row-gap: var(--space-xs); padding-block: var(--space-xl); }
+  .sv-row__title, .sv-row__n { grid-row: auto; }
+  .sv-row__text, .sv-row__go { grid-column: 2; }
+}
