@@ -27,7 +27,22 @@ import { SERVICE_PAGES, SERVICE_LOCALES } from '../lib/services.js';
 // TEMPORARY (Task 13 deletes this list). Design 5 added the seven-person team
 // and twelve packages with English-only copy; French and Arabic for them are
 // written in Task 13. Until then these overlay collections are not checked.
-const PENDING_TASK13 = ['team', 'openSource'];
+// Entries with a dot are dictionary keys (dictionaries/en.js) added for the
+// design 5 shell, also written in Task 13.
+const PENDING_TASK13 = [
+  'team',
+  'openSource',
+  'nav.skip',
+  'nav.mainLabel',
+  'nav.home',
+  'nav.letsTalk',
+  'nav.switchToLight',
+  'nav.switchToDark',
+  'footer.brandLine',
+  'footer.place',
+  'footer.site',
+  'footer.follow',
+];
 
 const OTHERS = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 const problems = [];
@@ -40,6 +55,7 @@ const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 function compare(en, other, locale, path = '') {
   for (const [k, v] of Object.entries(en)) {
     const p = path ? `${path}.${k}` : k;
+    if (PENDING_TASK13.includes(p)) continue;
     const o = other?.[k];
     if (v === null || v === undefined) continue; // English deliberately empty
     if (o === undefined || o === null) {

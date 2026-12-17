@@ -1,0 +1,70 @@
+import '../../styles/fonts.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/shell.css';
+import { notFound } from 'next/navigation';
+import { LOCALES } from '@/lib/i18n/config';
+import { getDictionary } from '@/lib/i18n';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
+import { htmlAttrs } from '@/lib/locale-links';
+import SkipLink from '@/components/shell/SkipLink';
+import Nav from '@/components/shell/Nav';
+import Footer from '@/components/shell/Footer';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+export const metadata = {
+  title: 'THODZ',
+};
+
+// Fonts above the fold: Satoshi regular and medium for Latin scripts,
+// Alexandria for Arabic.
+const PRELOAD = {
+  en: ['satoshi-400', 'satoshi-500'],
+  fr: ['satoshi-400', 'satoshi-500'],
+  ar: ['alexandria-100-900-arabic'],
+};
+
+export default async function LocaleLayout({ children, params }) {
+  const { locale } = await params;
+  if (!LOCALES.includes(locale)) notFound();
+  const dict = getDictionary(locale);
+  const n = dict.nav;
+
+  const pages = [
+    { href: `/${locale}/services`, label: n.services },
+    { href: `/${locale}/work`, label: n.work },
+    { href: `/${locale}/about`, label: n.about },
+    { href: `/${locale}/pricing`, label: n.pricing },
+    { href: `/${locale}/blog`, label: n.blog },
+  ];
+  const labels = {
+    main: n.mainLabel,
+    home: n.home,
+    language: n.languageLabel,
+    letsTalk: n.letsTalk,
+    toLight: n.switchToLight,
+    toDark: n.switchToDark,
+  };
+
+  return (
+    <html {...htmlAttrs(locale)} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {PRELOAD[locale].map((f) => (
+          <link key={f} rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
+      </head>
+      <body>
+        <SkipLink label={n.skip} />
+        <Nav locale={locale} links={pages} labels={labels} />
+        <main id="main">{children}</main>
+        <Footer locale={locale} dict={dict} links={pages} year={new Date().getFullYear()} />
+      </body>
+    </html>
+  );
+}
