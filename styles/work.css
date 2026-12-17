@@ -1,0 +1,64 @@
+/* Work index and the eighteen case study pages, composed from the home page's pieces: its deck, its more-projects list, rule lines, section grid, type and buttons. */
+/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · same system as the home page; these pages add no new hue, face, radius or motion */
+/* Hallmark · waive 23 · in the white theme the accent token resolves to the black ink, so the contact close button and the deck links count as accent on /work pages · white has no second hue, and these pages add no colour of their own to it */
+.wk-head { display: grid; align-content: center; justify-items: start; gap: var(--space-xl); min-height: min(86dvh, 780px); padding-block: 116px 56px; }
+.wk-head--bare { min-height: min(100dvh, 880px); }
+.wk-head--index { min-height: min(92dvh, 820px); }
+.wk-head h1 { font-size: clamp(2.5rem, 5.4vw + 0.5rem, 6rem); max-width: 16ch; }
+.wk-head--index h1 { font-size: clamp(3rem, 13vw, 12rem); max-width: 8ch; }
+.wk-lead { font-size: var(--text-xl); max-width: 40ch; }
+.wk-head--index .wk-lead { max-width: 32ch; }
+.wk-back { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.wk-back:hover { color: var(--color-ink); }
+.wk-back:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.wk-meta { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: 0; font-size: var(--text-lg); font-weight: 500; color: var(--color-ink); }
+.wk-meta span + span { padding-inline-start: var(--space-md); border-inline-start: var(--rule-hair) solid var(--color-rule-2); }
+
+/* Hallmark · dismissed 58 · case study prose is set at display size in sentence-length blocks with 9rem between them, so one screen holds one or two sentences; the longest windows carry 83 to 94 words at 1440px, a few over the 80 budget */
+/* Hallmark · dismissed 77 · the work index is a deck and a list: the six stacked cards and the ruled project list are the body, and the page adds only a heading and the contact close */
+/* Index: the home deck and list, the list under its own heading. */
+.wk-work { padding-top: 0; border-top: 0; padding-bottom: var(--section-gap); }
+
+/* Case study gallery: figures in a ruled grid, wide captures full width, a caption under each. */
+.cs-gallery { padding-block: 0 var(--section-gap-s); }
+.cs-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.cs-shots > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cs-shot { display: grid; gap: var(--space-sm); margin: 0; }
+.cs-shot img { width: 100%; height: auto; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: -1px; background: var(--color-paper-2); }
+.cs-shot figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
+
+/* Prose sections: the heading left, the text right at a readable measure. */
+.wk-sec { padding-block: var(--section-gap-l); border-top: var(--rule-hair) solid var(--color-rule); }
+.wk-sec__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
+.wk-sec h2 { position: sticky; top: 112px; font-size: clamp(2rem, 2.6vw + 0.75rem, 3.5rem); max-width: 12ch; }
+.wk-prose { display: grid; gap: var(--space-4xl); padding-block: var(--space-lg); border-block: var(--rule-hair) solid var(--color-rule); }
+.wk-prose p { font-size: var(--text-2xl); line-height: 1.45; color: var(--color-ink-2); max-width: 48ch; }
+.wk-sec--wide .wk-sec__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+.wk-sec--wide h2 { position: static; max-width: none; }
+.wk-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
+.wk-stack > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+.wk-stack > li:last-child:nth-child(3n + 2) { grid-column: span 2; }
+.wk-stack li { min-height: 8rem; padding: var(--space-xl) var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-2xl); font-weight: 500; line-height: 1.2; color: var(--color-ink); }
+.wk-outcomes { margin: var(--space-xl) 0 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); max-width: 65ch; }
+.wk-outcomes li { padding: var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-xl); line-height: 1.4; color: var(--color-ink); }
+
+/* Next case study: one big row-link at the foot of the page. */
+.wk-next { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
+.wk-next__link { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-sm); align-items: baseline; padding: var(--space-xl) var(--space-sm); color: var(--color-ink); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.wk-next__link:hover { background: var(--color-paper-2); }
+.wk-next__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.wk-next__label { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--color-muted); }
+.wk-next__title { font-size: var(--text-section); line-height: 1.05; font-weight: 500; }
+.wk-next__link:hover .wk-next__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.wk-next__arrow { font-size: var(--text-section); }
+
+@media (min-width: 60.01rem) { .wk-sec { padding-block: 13rem; } }
+@media (max-width: 60rem) {
+  .wk-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-head { min-height: 0; padding-block: 120px var(--space-2xl); }
+  .wk-sec__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .wk-sec h2 { position: static; }
+  .cs-shots { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) { .wk-stack { grid-template-columns: minmax(0, 1fr); } }
+.wk-work .more__row { padding-block: var(--space-xl); }
