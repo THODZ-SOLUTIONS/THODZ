@@ -49,6 +49,8 @@ export default async function LocaleLayout({ children, params }) {
     letsTalk: n.letsTalk,
     toLight: n.switchToLight,
     toDark: n.switchToDark,
+    openMenu: n.openMenu,
+    closeMenu: n.closeMenu,
   };
 
   return (

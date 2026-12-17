@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import LanguageMenu from './LanguageMenu';
 import ThemeToggle from './ThemeToggle';
+import MobileMenu from './MobileMenu';
 
 // Nav bar. A solid ground appears once the page has moved (class toggled on
 // the header, no re-render per scroll event).
@@ -37,6 +38,7 @@ export default function Nav({ locale, links, labels }) {
         <a className="btn btn--small" href={`/${locale}/contact`}>
           {labels.letsTalk}
         </a>
+        <MobileMenu links={links} cta={{ href: `/${locale}/contact`, label: labels.letsTalk }} openLabel={labels.openMenu} closeLabel={labels.closeMenu} />
       </nav>
     </header>
   );

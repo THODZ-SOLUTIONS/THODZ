@@ -1,4 +1,5 @@
 import { CONTACT } from '@/lib/config';
+import FooterLanguages from './FooterLanguages';
 import SocialIcons, { Icon } from './SocialIcons';
 
 export default function Footer({ locale, dict, links, year }) {
@@ -50,6 +51,7 @@ export default function Footer({ locale, dict, links, year }) {
           <p>
             © {year} THODZ SOLUTIONS. {f.rights}
           </p>
+          <FooterLanguages locale={locale} label={dict.nav.languageLabel} />
           <ul className="footer__policies">
             <li><a href={`/${locale}/privacy`}>{f.privacy}</a></li>
             <li><a href={`/${locale}/terms`}>{f.terms}</a></li>

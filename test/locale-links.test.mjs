@@ -17,3 +17,11 @@ test('htmlAttrs: Arabic is rtl, the rest ltr', () => {
   assert.deepEqual(htmlAttrs('en'), { lang: 'en', dir: 'ltr' });
   assert.deepEqual(htmlAttrs('fr'), { lang: 'fr', dir: 'ltr' });
 });
+
+test('localeCookie: NEXT_LOCALE, path /, one year', async () => {
+  const { localeCookie } = await import('../lib/locale-links.js');
+  const c = localeCookie('fr');
+  assert.match(c, /^NEXT_LOCALE=fr;/);
+  assert.match(c, /path=\//);
+  assert.match(c, /max-age=31536000/);
+});
