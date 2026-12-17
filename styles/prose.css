@@ -89,3 +89,10 @@
 @media (max-width: 40rem) {
   .prose { font-size: 1.0625rem; }
 }
+
+/* Privacy and terms: the legal text in the same measure as a post, under a compact title block. */
+/* Hallmark · waive 44c · hero: compact title block · the head is a title block of 360 to 420px so the first section of the legal text begins on the first screen at 1440x900 */
+.lg { padding-block: 0 var(--section-gap-s); }
+.lg__head { display: grid; align-content: end; gap: var(--space-md); justify-items: start; min-height: min(44dvh, 400px); padding-block: 116px var(--space-xl); }
+.lg__head h1 { font-size: clamp(2.5rem, 4.6vw + 0.75rem, 6rem); max-width: 14ch; line-height: 1.04; }
+.lg__updated { margin: 0; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }

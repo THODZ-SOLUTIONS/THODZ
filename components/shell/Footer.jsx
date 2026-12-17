@@ -5,8 +5,8 @@ import SocialIcons, { Icon } from './SocialIcons';
 export default function Footer({ locale, dict, links, year, availability }) {
   const f = dict.footer;
   return (
-    <footer className="footer">
-      <div className="container footer__inner">
+    <footer className="footer" data-footer>
+      <div className="container footer__inner" data-footer-inner>
         <div className="footer__brand">
           <img className="footer__logo logo-on-dark" src="/assets/logo-full-dark.svg" width="193" height="64" alt="THODZ SOLUTIONS" />
           <img className="footer__logo logo-on-light" src="/assets/logo-full.svg" width="193" height="64" alt="THODZ SOLUTIONS" />

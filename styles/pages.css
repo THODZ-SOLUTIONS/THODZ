@@ -32,3 +32,24 @@ ul.pg-list h3, ul.pg-list p { grid-column: 1; }
   .pg-sec__grid, .pg-terms > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
   .pg-sec h2 { position: static; }
 }
+
+/* Contact: a short head, then the email as the one big action and the other ways to reach us as ruled rows. */
+.pg-head--short { min-height: min(64dvh, 576px); }
+.ct { display: grid; gap: var(--space-2xl); justify-items: start; padding-block: 0 var(--section-gap); }
+.ct__list { width: 100%; margin: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.ct__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--space-xl); padding: var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.ct__row dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); padding-top: var(--space-2xs); }
+.ct__row dd { margin: 0; font-size: var(--text-lg); color: var(--color-ink); }
+.ct__row a { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.ct__row a:hover { text-decoration-thickness: 2px; }
+.ct__row a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.ct__wa { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.ct__wa svg { fill: currentColor; }
+.ct__free { font-size: var(--text-lg); color: var(--color-ink-2); }
+@media (max-width: 40rem) { .ct__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); } }
+
+/* 404: a short head and two ways back. */
+.nf { display: grid; align-content: center; justify-items: start; gap: var(--space-xl); min-height: min(80dvh, 720px); padding-block: calc(var(--space-3xl) + var(--space-lg)) var(--section-gap-s); }
+.nf h1 { font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); max-width: 11ch; }
+[dir="rtl"] .nf h1 { font-size: clamp(3rem, 9vw, 8rem); }
+.nf__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }

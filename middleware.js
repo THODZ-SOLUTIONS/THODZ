@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { resolveRequest } from './lib/redirects';
+import { LOCALES, DEFAULT_LOCALE } from './lib/i18n/config';
 
 // All rules live in lib/redirects.js; this only adapts the request to them.
 //
@@ -16,7 +17,13 @@ export function middleware(request) {
     acceptLanguage: request.headers.get('accept-language') || '',
   });
 
-  if (!result) return NextResponse.next();
+  if (!result) {
+    // Tell the global 404 which language to answer in (app/global-not-found.js).
+    const first = pathname.split('/')[1];
+    const headers = new Headers(request.headers);
+    headers.set('x-locale', LOCALES.includes(first) ? first : DEFAULT_LOCALE);
+    return NextResponse.next({ request: { headers } });
+  }
   if (result.status === 404) {
     // Rewrite to a path no route matches, so the app's not-found page answers 404.
     return NextResponse.rewrite(new URL('/404', request.url), { status: 404 });

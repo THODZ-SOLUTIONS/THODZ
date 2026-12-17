@@ -52,6 +52,8 @@ const PENDING_TASK13 = [
   'homePage',
   // The service pages' extra strings (dictionaries/en.js `servicesPage`).
   'servicesPage',
+  // The design 5 contact page's own copy (dictionaries/en.js `contactPage`).
+  'contactPage',
   // The blog's "Updated" label (dictionaries/en.js `blog.updated`); no post has
   // an updated date yet, so no French or Arabic page renders it.
   'blog.updated',

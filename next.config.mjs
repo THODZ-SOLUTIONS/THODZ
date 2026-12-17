@@ -54,6 +54,9 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // The 404 for any unmatched URL: the root layout is a dynamic segment, so a
+  // layout plus not-found.js cannot compose it (see app/global-not-found.js).
+  experimental: { globalNotFound: true },
   reactStrictMode: true,
   // Let middleware see the trailing slash, so /de/work/sahafood/ is one hop to
   // /en/work/sahafood instead of Next dropping the slash first (two hops).
