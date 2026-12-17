@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { anchorTarget, focusTarget } from '@/lib/anchor';
 
 // Motion for a page, added after the HTML has rendered: smooth scroll
 // (Lenis), the deck shrinking as the next card covers it, the statement
@@ -45,11 +46,12 @@ export default function MotionProvider() {
       const a = e.target.closest?.('a[href^="#"]');
       if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
       const id = a.getAttribute('href');
-      if (id.length < 2) return;
-      const el = document.querySelector(id);
+      const el = anchorTarget(id, document);
       if (!el) return;
       e.preventDefault();
       lenis.scrollTo(el, { offset: -88 });
+      // Focus follows the scroll (the skip link most of all), without a jump.
+      focusTarget(el);
       history.replaceState(null, '', id);
     };
     document.addEventListener('click', onAnchor);

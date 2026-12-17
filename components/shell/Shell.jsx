@@ -70,7 +70,7 @@ export default function Shell({ locale, children }) {
         <JsonLd data={websiteSchema()} />
         <SkipLink label={n.skip} />
         <Nav locale={locale} links={pages} labels={labels} availability={availability} />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer locale={locale} dict={dict} links={pages} year={new Date().getFullYear()} availability={availability} />
         <FooterReveal />
       </body>
