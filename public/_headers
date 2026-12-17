@@ -41,6 +41,9 @@
 /work/*
   Cache-Control: public, max-age=2592000
 
+/showcase/*
+  Cache-Control: public, max-age=2592000
+
 /assets/*
   Cache-Control: public, max-age=2592000
 
