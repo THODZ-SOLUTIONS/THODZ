@@ -134,6 +134,9 @@ test('an unknown path under a locale answers 404 with the 404 page', async () =>
     assert.match(html, /<nav[\s>]/);
     assert.match(html, /<footer[\s>]/);
     assert.match(html, new RegExp(`<html[^>]*lang="${loc}"`));
+    // Language links go to each language's home, not to the same missing path.
+    assert.ok(!html.includes('/no-such-page"'), `${loc} links to the missing path`);
+    for (const code of ['en', 'fr', 'ar']) assert.match(html, new RegExp(`href="/${code}" hrefLang="${code}"`), `${loc} -> ${code}`);
   }
   for (const p of ['/en/work/no-such-case', '/fr/blog/no-such-post', '/en/services/no-such-service']) {
     assert.equal((await fetch(`${base}${p}`)).status, 404, p);

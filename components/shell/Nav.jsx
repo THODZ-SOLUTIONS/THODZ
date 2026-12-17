@@ -7,7 +7,7 @@ import MobileMenu from './MobileMenu';
 
 // Nav bar. A solid ground appears once the page has moved (class toggled on
 // the header, no re-render per scroll event).
-export default function Nav({ locale, links, labels, availability }) {
+export default function Nav({ locale, links, labels, availability, notFound = false }) {
   const header = useRef(null);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function Nav({ locale, links, labels, availability }) {
           ))}
         </ul>
         <div className="nav__tools">
-          <LanguageMenu locale={locale} label={labels.language} availability={availability} />
+          <LanguageMenu locale={locale} label={labels.language} availability={availability} notFound={notFound} />
           <ThemeToggle toLight={labels.toLight} toDark={labels.toDark} />
         </div>
         <a className="btn btn--small" href={`/${locale}/contact`}>

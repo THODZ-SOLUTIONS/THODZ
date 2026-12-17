@@ -24,7 +24,7 @@ export default async function GlobalNotFound() {
   const locale = await localeOf();
   const t = getDictionary(locale).notFound;
   return (
-    <Shell locale={locale}>
+    <Shell locale={locale} notFound>
       <section className="container nf">
         <h1>{t.title}</h1>
         <p className="lead pg-lead">{t.body}</p>

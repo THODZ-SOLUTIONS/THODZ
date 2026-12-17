@@ -27,8 +27,9 @@ const PRELOAD = {
 
 // The whole document for a language: <html>, nav, <main>, footer. The locale
 // layout wraps every page in it, and app/global-not-found.js wraps the 404 in
-// it, so the two cannot drift apart.
-export default function Shell({ locale, children }) {
+// it, so the two cannot drift apart. `notFound` sends the language links to
+// each language's home, since the missing path is missing in every language.
+export default function Shell({ locale, notFound = false, children }) {
   const dict = getDictionary(locale);
   const n = dict.nav;
 
@@ -69,9 +70,9 @@ export default function Shell({ locale, children }) {
         <JsonLd data={organizationSchema(locale)} />
         <JsonLd data={websiteSchema()} />
         <SkipLink label={n.skip} />
-        <Nav locale={locale} links={pages} labels={labels} availability={availability} />
+        <Nav locale={locale} links={pages} labels={labels} availability={availability} notFound={notFound} />
         <main id="main" tabIndex={-1}>{children}</main>
-        <Footer locale={locale} dict={dict} links={pages} year={new Date().getFullYear()} availability={availability} />
+        <Footer locale={locale} dict={dict} links={pages} year={new Date().getFullYear()} availability={availability} notFound={notFound} />
         <FooterReveal />
       </body>
     </html>

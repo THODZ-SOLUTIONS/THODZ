@@ -51,3 +51,8 @@ test('built /en/blog offers no /ar/blog link', () => {
   assert.ok(existsSync(p));
   assert.ok(!readFileSync(p, 'utf8').includes('href="/ar/blog'));
 });
+
+test('localeSwitchHref on the 404 goes to each language home', () => {
+  assert.equal(localeSwitchHref('/fr/no-such-page', 'ar', null, true), '/ar');
+  assert.equal(localeSwitchHref('/en/work/missing', 'en', { '/blog': ['en'] }, true), '/en');
+});

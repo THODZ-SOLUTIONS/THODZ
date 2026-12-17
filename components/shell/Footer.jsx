@@ -2,7 +2,7 @@ import { CONTACT, PRODUCTS } from '@/lib/config';
 import FooterLanguages from './FooterLanguages';
 import SocialIcons, { Icon } from './SocialIcons';
 
-export default function Footer({ locale, dict, links, year, availability }) {
+export default function Footer({ locale, dict, links, year, availability, notFound = false }) {
   const f = dict.footer;
   return (
     <footer className="footer" data-footer>
@@ -51,7 +51,7 @@ export default function Footer({ locale, dict, links, year, availability }) {
           <p>
             © {year} THODZ SOLUTIONS. {f.rights}
           </p>
-          <FooterLanguages locale={locale} label={dict.nav.languageLabel} availability={availability} />
+          <FooterLanguages locale={locale} label={dict.nav.languageLabel} availability={availability} notFound={notFound} />
           <ul className="footer__policies">
             <li><a href={`/${locale}/privacy`}>{f.privacy}</a></li>
             <li><a href={`/${locale}/terms`}>{f.terms}</a></li>
