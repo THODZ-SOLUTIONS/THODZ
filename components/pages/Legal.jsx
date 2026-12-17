@@ -18,9 +18,9 @@ export default function Legal({ t }) {
       <header className="lg__head">
         <h1>{t.title}</h1>
         <p className="lg__updated">{t.updated}</p>
+        <p className="lg__intro">{t.intro}</p>
       </header>
       <div className="prose">
-        <p>{t.intro}</p>
         {t.sections.map((s) => (
           <section key={s.h}>
             <h2>{s.h}</h2>

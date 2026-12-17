@@ -1,6 +1,7 @@
+/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · posture: restrained · same system as the home page; these pages add no new hue, face, radius or motion */
 /* About and Pricing, composed from the home page's pieces: its team carousel, engagement cards, accordion and contact close, plus rule lines, section grid, type and buttons. */
-/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · same system as the home page; these pages add no new hue, face, radius or motion */
-/* Hallmark · waive 23 · the white theme maps the accent token to the black ink, so on /about the team carousel's active card and its two arrow buttons, and on /pricing the four engagement cards' hover outline, read as accent · white keeps one ink and no second hue, and neither page adds a colour of its own */
+/* Hallmark · waive 23 · the white theme maps the accent token to the black ink, so on /about the team carousel's active card and its two arrow buttons, on /pricing the four engagement cards' hover outline, and on /contact and the 404 the headline and the big button, read as accent · white keeps one ink and no second hue, and none of these pages adds a colour of its own */
+/* Hallmark · waive 44c · hero: compact title block · the contact head is 576px so the email action and the first ways to reach us sit on the first screen at 1440x900; a visitor who came to get in touch should not scroll past a poster to find the address */
 /* Hallmark · dismissed 58 · the terms are five short ruled rows, one label and one sentence each, and the page puts them on their own screen */
 .pg-head { display: grid; align-content: center; justify-items: start; gap: var(--space-2xl); min-height: min(100dvh, calc(var(--container) * 0.6)); padding-block: calc(var(--space-3xl) + var(--space-lg)) var(--space-2xl); }
 .pg-head h1 { font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); max-width: 11ch; }
@@ -49,7 +50,7 @@ ul.pg-list h3, ul.pg-list p { grid-column: 1; }
 @media (max-width: 40rem) { .ct__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); } }
 
 /* 404: a short head and two ways back. */
-.nf { display: grid; align-content: center; justify-items: start; gap: var(--space-xl); min-height: min(80dvh, 720px); padding-block: calc(var(--space-3xl) + var(--space-lg)) var(--section-gap-s); }
+.nf { display: grid; justify-items: start; gap: var(--space-xl); padding-block: calc(var(--space-3xl) + var(--space-lg)) var(--space-xl); }
 .nf h1 { font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); max-width: 11ch; }
 [dir="rtl"] .nf h1 { font-size: clamp(3rem, 9vw, 8rem); }
 .nf__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
