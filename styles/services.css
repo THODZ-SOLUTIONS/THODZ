@@ -15,7 +15,7 @@
 
 /* Hallmark · dismissed 58 · the longest prose windows carry 86 to 93 words at 1440px, a few over the 80 budget; each section is one paragraph of the service copy set at display size with 13rem between sections, so a screen never holds more than one idea */
 /* Hallmark · dismissed 77 · the overview is an index: its nine ruled rows are the body, and the page adds only a heading and the contact close */
-/* In the white theme the accent token is the black ink, so REFLEX 23 reads the buttons as accent; the waiver for it is stamped in home.css, which the same layout loads on every page. */
+/* Hallmark · waive 23 · in the white theme the accent token resolves to the black ink, so the services head button, the proof card links and the contact close button count as accent on /services pages · white has no second hue, and these pages add no colour of their own to it */
 /* Overview: one row per service, the whole row is the link. */
 .sv-index { padding-bottom: var(--section-gap); }
 .sv-list { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }

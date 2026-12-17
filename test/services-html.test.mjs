@@ -60,6 +60,20 @@ test('Arabic service page: rtl, Arabic title, Arabic prose', () => {
   assert.equal((html.match(/<main[\s>]/g) || []).length, 1);
 });
 
+for (const [loc, overlay] of [['fr', frContent], ['ar', arContent]]) {
+  test(`${loc} service pages carry the overlay prose`, () => {
+    for (const s of SERVICE_PAGES) {
+      const t = overlay.servicePages[s.slug];
+      const html = read(`.next/server/app/${loc}/services/${s.slug}.html`);
+      assert.ok(html.length > 0, `${loc}/${s.slug} not built`);
+      const text = decode(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+      for (const part of [t.problem, t.approach, t.delivery, t.outcomes[0]]) {
+        assert.ok(text.includes(part.slice(0, 60)), `${loc}/${s.slug}: ${part.slice(0, 30)}`);
+      }
+    }
+  });
+}
+
 test('French service page uses French copy', () => {
   const html = read('.next/server/app/fr/services/web-development.html');
   const t = frContent.servicePages['web-development'];
