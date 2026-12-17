@@ -13,7 +13,7 @@ const mains = (html) => (html.match(/<main[\s>]/g) || []).length;
 const page = (loc, name) => read(`.next/server/app/${loc}/${name}.html`);
 const about = page('en', 'about');
 const pricing = page('en', 'pricing');
-const PRICING_FAQ = [1, 2, 4].map((i) => FAQ[i]);
+const PRICING_FAQ = ['cost', 'ownership', 'after-launch'].map((id) => FAQ.find((f) => f.id === id));
 
 test('the built pages exist (run npm run build:next first)', () => {
   assert.ok(about.length > 0, 'about');
@@ -30,6 +30,9 @@ test('about: all seven people with role and LinkedIn; alt only where a photo is 
     if (p.photo) assert.ok(about.includes(`alt="${p.name}"`), `${p.name} alt`);
   }
   assert.ok(text.includes('Photo to come'));
+  const imgs = [...about.matchAll(/<img[^>]*>/g)].map((m) => m[0]).filter((t) => /team\//.test(t));
+  assert.equal(imgs.length, TEAM.filter((p) => p.photo).length, 'img only for people with a photo');
+  for (const p of TEAM.filter((p) => !p.photo)) assert.ok(!imgs.some((t) => t.includes(`alt="${p.name}"`)), `${p.name} has no img`);
 });
 
 test('about: one h1, the studio statement, three values, the process as a numbered list', () => {

@@ -15,9 +15,9 @@ import MotionProvider from '@/components/motion/MotionProvider';
 const DISCOVERY = `mailto:${CONTACT.email}?subject=Discovery%20call`;
 
 // The FAQ entries about cost, ownership and what happens after launch (see FAQ
-// in lib/content.js: "What does it cost?", "Who owns what you build?", "What
+// in lib/content.js, selected by `id`: "What does it cost?", "Who owns what you build?", "What
 // happens after launch?").
-const PRICING_FAQ = [1, 2, 4];
+const PRICING_FAQ = ['cost', 'ownership', 'after-launch'];
 
 const copy = (locale) => {
   const d = getDictionary(locale);
@@ -34,7 +34,7 @@ export default async function PricingPage({ params }) {
   const { locale } = await params;
   const { t, home, d } = copy(locale);
   const content = getContent(locale);
-  const faq = PRICING_FAQ.map((i) => content.FAQ[i]);
+  const faq = PRICING_FAQ.map((id) => content.FAQ.find((f) => f.id === id));
 
   return (
     <>

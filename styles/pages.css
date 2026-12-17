@@ -2,7 +2,7 @@
 /* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · same system as the home page; these pages add no new hue, face, radius or motion */
 /* Hallmark · waive 23 · the white theme maps the accent token to the black ink, so on /about the team carousel's active card and its two arrow buttons, and on /pricing the four engagement cards' hover outline, read as accent · white keeps one ink and no second hue, and neither page adds a colour of its own */
 /* Hallmark · dismissed 58 · the terms are five short ruled rows, one label and one sentence each, and the page puts them on their own screen */
-.pg-head { display: grid; align-content: center; justify-items: start; gap: var(--space-2xl); min-height: min(100dvh, 880px); padding-block: 116px 56px; }
+.pg-head { display: grid; align-content: center; justify-items: start; gap: var(--space-2xl); min-height: min(100dvh, calc(var(--container) * 0.6)); padding-block: calc(var(--space-3xl) + var(--space-lg)) var(--space-2xl); }
 .pg-head h1 { font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); max-width: 11ch; }
 .pg-head--price h1 { font-variant-numeric: tabular-nums; font-size: clamp(3rem, 15vw, 14rem); max-width: 8ch; }
 [dir="rtl"] .pg-head h1 { font-size: clamp(3rem, 9vw, 8rem); }
@@ -11,11 +11,11 @@
 
 .pg-sec { padding-block: var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
 .pg-sec__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
-.pg-sec h2 { position: sticky; top: 112px; font-size: clamp(2rem, 2.6vw + 0.75rem, 3.5rem); max-width: 12ch; }
+.pg-sec h2 { position: sticky; top: calc(var(--space-3xl) + var(--space-md)); font-size: clamp(2rem, 2.6vw + 0.75rem, 3.5rem); max-width: 12ch; }
 
 /* Values and steps: ruled rows, the number (steps only) beside the text. */
 .pg-list { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
-.pg-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: var(--space-md); row-gap: var(--space-xs); padding: var(--space-xl) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.pg-list li { display: grid; grid-template-columns: calc(var(--space-xl) + var(--space-md)) minmax(0, 1fr); column-gap: var(--space-md); row-gap: var(--space-xs); padding: var(--space-xl) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .pg-list h3 { grid-column: 2; font-size: var(--text-2xl); line-height: 1.1; max-width: 22ch; }
 .pg-list p { grid-column: 2; max-width: 46ch; color: var(--color-ink-2); }
 .pg-list__n { grid-column: 1; grid-row: 1; font-size: var(--text-sm); color: var(--color-muted); }

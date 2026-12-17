@@ -41,6 +41,9 @@ const PENDING_TASK13 = [
   // process (the old six steps said things that are not true); French and
   // Arabic overlays were removed with it and are written in Task 13.
   'timeline',
+  // The About values were rewritten in English to the studio's own words;
+  // the fr/ar overlays were removed with them.
+  'values',
   // The About and Pricing pages' own copy (dictionaries/en.js `aboutPage`,
   // `pricingPage`).
   'aboutPage',
