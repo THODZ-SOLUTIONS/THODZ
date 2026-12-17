@@ -7,7 +7,8 @@
 //   - every TEAM entry has a `photo`, and the file exists in public/
 //   - docs/copy-review-fr-ar.md has a `Reviewed by:` line with a name on it
 //   - docs/launch-checklist.md confirms the Satoshi licence, the contact
-//     submissions export and the user's sign-off, each as `<label>: yes`
+//     submissions export, the Cloudflare Web Analytics decision and the
+//     user's sign-off, each as `<label>: yes` (exactly "yes", nothing after it)
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -30,8 +31,9 @@ const read = (rel) => {
     return null;
   }
 };
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const line = (text, label) => {
-  const m = text?.match(new RegExp(`^\\s*(?:[-*]\\s*)?(?:\\[[ xX]\\]\\s*)?${label}:[ \\t]*(.*)$`, 'mi'));
+  const m = text?.match(new RegExp(`^\\s*(?:[-*]\\s*)?(?:\\[[ xX]\\]\\s*)?${escape(label)}:[ \\t]*(.*)$`, 'mi'));
   return m ? m[1].trim() : null;
 };
 
@@ -44,8 +46,15 @@ else if (!line(review, 'Reviewed by')) {
 const checklist = read('docs/launch-checklist.md');
 if (checklist === null) missing.push('docs/launch-checklist.md does not exist');
 else {
-  for (const label of ['Satoshi licence confirmed', 'Contact submissions exported', 'User sign-off']) {
-    if (!/^yes\b/i.test(line(checklist, label) ?? '')) {
+  const labels = [
+    'Satoshi licence confirmed',
+    'Contact submissions exported',
+    'Cloudflare Web Analytics enabled (privacy text or CSP updated accordingly)',
+    'User sign-off',
+  ];
+  for (const label of labels) {
+    // Exactly "yes": "yes, pending legal" or "yesterday" is not a yes.
+    if (!/^yes\s*$/.test(line(checklist, label) ?? '')) {
       missing.push(`docs/launch-checklist.md: "${label}: yes" is not set`);
     }
   }

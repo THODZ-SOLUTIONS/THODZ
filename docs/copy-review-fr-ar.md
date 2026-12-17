@@ -25,6 +25,40 @@ These privacy sentences changed in Task 12 (the contact form was removed). They 
 8. "نموذج التواصل." item deleted.
 9. Service providers. Before: "يُستضاف الموقع على Cloudflare، وتُحفظ رسائل نموذج التواصل في قاعدة بيانات مُستضافة لدى Supabase، كما تصل هذه الرسائل إلى بريدنا عبر خدمة توصيل بريد إلكتروني. تعالج هذه الجهات الثلاث البيانات نيابة عنا لتقديم هذه الوظائف ولا شيء غيرها." After: "يُستضاف الموقع على Cloudflare، وهي تعالج البيانات نيابة عنا لتقديم هذه الوظيفة ولا شيء غيرها."
 
+### Terms: code ownership conflicts with Pricing and the FAQ (final review)
+
+The Terms page, "Engagement baseline", says the code always transfers on full payment. The Pricing terms and the home FAQ say who owns the source code depends on the engagement model. The two cannot both be true for every engagement. The Terms text was not changed: please pick one and approve the wording.
+
+| Locale | Current Terms sentence | Proposed aligned wording |
+| --- | --- | --- |
+| en | **You own the work.** On full payment, the code, designs, and documentation produced for your project transfer to you. | **Ownership is written into the contract.** Hosting, domains and accounts are always yours. Who owns the code, designs and documentation depends on the engagement model and is set out in the contract; where they transfer to you, they do so on full payment. |
+| fr | **Le travail vous appartient.** Au paiement intégral, le code, les designs et la documentation produits pour votre projet vous sont transférés. | **La propriété est fixée au contrat.** L’hébergement, les domaines et les comptes vous appartiennent toujours. La propriété du code, des designs et de la documentation dépend du mode de collaboration et est fixée au contrat ; lorsqu’ils vous sont transférés, ils le sont au paiement intégral. |
+| ar | **العمل ملكك.** عند سداد كامل المبلغ، ينتقل إليك الكود والتصاميم والتوثيق المُنتَج لمشروعك. | **الملكية يحددها العقد.** الاستضافة والنطاقات والحسابات ملكك دائمًا. أما ملكية الكود والتصاميم والتوثيق فتتبع نموذج التعاقد ويحددها العقد، وحين تنتقل إليك فإنها تنتقل عند سداد كامل المبلغ. |
+
+Also confirm, same section, "After launch.": en "Delivery includes documentation and a runbook, and fixed bug cover as defined in the contract." (fr "…une garantie de correction de bugs telle que définie au contrat.", ar "…وتغطية إصلاح الأخطاء كما يحددها العقد."). Is a fixed bug-fix period part of every contract? Pricing promises the first month of support free; if the bug cover is that month, say so, otherwise confirm the sentence as is.
+
+### Privacy: date, reply time and analytics (final review)
+
+(a) **Date.** The policy changed in substance in Task 12 (contact form removed, Supabase and the email service dropped), but it still reads "Last updated: August 2026" (fr "Dernière mise à jour : août 2026", ar "آخر تحديث: أوت 2026"). The policy's own "Changes" section promises the date changes with it. Once approved, set the date to the approval month in all three locales (`privacy.updated` in `lib/i18n/dictionaries/{en,fr,ar}.js`).
+
+(b) **Reply time.** "Your choices" promises "within one business day, the same promise we make for project inquiries", but the project-inquiry promise on Contact, Pricing and the FAQ is "within an hour in working hours, and always within 24 hours". Proposed wording, if the shorter promise is the one you want to stand behind:
+
+| Locale | Current | Proposed |
+| --- | --- | --- |
+| en | We reply within one business day, the same promise we make for project inquiries. | We reply within an hour in working hours, and always within 24 hours, the same promise we make for project inquiries. |
+| fr | Nous répondons sous un jour ouvré, la même promesse que pour les demandes de projet. | Nous répondons dans l’heure en heures ouvrées, et toujours sous 24 heures, la même promesse que pour les demandes de projet. |
+| ar | نرد خلال يوم عمل واحد، وهو الوعد نفسه الذي نقطعه لطلبات المشاريع. | نرد خلال ساعة في أوقات العمل، ودائمًا خلال 24 ساعة، وهو الوعد نفسه الذي نقطعه لطلبات المشاريع. |
+
+If one business day is the promise you can keep for data requests, keep it and drop "the same promise we make for project inquiries" instead.
+
+(c) **Analytics.** The site's CSP (`next.config.mjs`) allows Cloudflare Web Analytics (`static.cloudflareinsights.com`, `cloudflareinsights.com`), but the privacy policy does not mention analytics. If Web Analytics is enabled on the zone, add this item to "What we collect" (or a sentence to "Service providers"); if it is not, remove the two origins from the CSP instead.
+
+| Locale | Proposed item |
+| --- | --- |
+| en | **Visit statistics.** Cloudflare Web Analytics counts page views and load times for us. It sets no cookies, does not track you across sites, and does not identify you. |
+| fr | **Statistiques de visite.** Cloudflare Web Analytics compte pour nous les pages vues et les temps de chargement. Il ne dépose aucun cookie, ne vous suit pas d’un site à l’autre et ne vous identifie pas. |
+| ar | **إحصاءات الزيارات.** تحصي لنا خدمة Cloudflare Web Analytics مرات عرض الصفحات وأزمنة تحميلها. لا تضع أي ملفات تعريف ارتباط، ولا تتبّعك عبر المواقع، ولا تحدد هويتك. |
+
 ### Open questions for legal
 - Privacy "Your choices" still promises a reply "within one business day" (fr "sous un jour ouvré", ar equivalent), while the contact page, FAQ and pricing say "within an hour in working hours, always within 24 hours". Pick one promise; the privacy text was not changed.
 - The retention section ("How long we keep it") says inquiries are kept while the conversation or engagement is live; it says nothing about the contact-form submissions already stored in Supabase (export pending).

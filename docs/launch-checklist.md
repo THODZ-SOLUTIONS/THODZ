@@ -4,11 +4,12 @@ Automated gates run locally on 2026-12-17, branch `v5`, nothing pushed or deploy
 
 ## Needs the user
 
-Edit the values below to `yes` when done. `npm run check:launch` fails until every line here, the six team photos and `Reviewed by:` in `docs/copy-review-fr-ar.md` are in place.
+Edit the values below to `yes` when done (exactly `yes`, nothing after it). The analytics line is `yes` once settled either way: Web Analytics on and the privacy item from the review sheet added, or off and its two origins removed from the CSP in `next.config.mjs`. `npm run check:launch` fails until every line here, the six team photos and `Reviewed by:` in `docs/copy-review-fr-ar.md` are in place.
 
 - Satoshi licence confirmed: no
 - Contact submissions exported: no
 - User sign-off: no
+- Cloudflare Web Analytics enabled (privacy text or CSP updated accordingly): no
 
 Also outstanding (checked by `check:launch`):
 
@@ -18,7 +19,7 @@ Also outstanding (checked by `check:launch`):
 Output of `npm run check:launch` on 2026-12-17 (expected to fail):
 
 ```
-check-launch: 10 item(s) outstanding:
+check-launch: 11 item(s) outstanding:
   - team photo not set: Hachem Djefafla
   - team photo not set: Mehdi Der
   - team photo not set: Sadek Nadji Guettaf
@@ -28,6 +29,7 @@ check-launch: 10 item(s) outstanding:
   - French and Arabic copy not reviewed: docs/copy-review-fr-ar.md needs a "Reviewed by: <name>" line
   - docs/launch-checklist.md: "Satoshi licence confirmed: yes" is not set
   - docs/launch-checklist.md: "Contact submissions exported: yes" is not set
+  - docs/launch-checklist.md: "Cloudflare Web Analytics enabled (privacy text or CSP updated accordingly): yes" is not set
   - docs/launch-checklist.md: "User sign-off: yes" is not set
 ```
 
@@ -44,11 +46,11 @@ check-launch: 10 item(s) outstanding:
 
 Command: `node <hallmark>/scripts/sloplint.mjs styles/*.css --url <url> --render`, source CSS passed with the URL so the stamps count. Served by `next start`; light theme is `?theme=light`.
 
-Templates: home, services index, one service (`ai-ml`), work index, a case study with images (`dentidz-dental-booking`), one without (`sahafood`), about, pricing, contact, privacy, 404, plus blog index and one post (`arabic-first-apps-rtl-hijri`) in en and fr. Locales en, fr, ar; dark and light. 80 runs.
+Templates: home, services index, one service (`ai-ml`), work index, a case study with images (`dentidz-dental-booking`), one without (`sahafood`), about, pricing, contact, privacy, 404, plus blog index and one post (`arabic-first-apps-rtl-hijri`) in en and fr. Locales en, fr, ar; dark and light. 74 runs: 11 templates x 3 locales x 2 themes = 66, plus 2 blog templates x 2 locales x 2 themes = 8. (An earlier version of this file said 80; the template list above is the record.)
 
-- FAIL: 0 on all 80 runs. REFLEX: 0 on all 80 runs.
+- FAIL: 0 on all 74 runs. REFLEX: 0 on all 74 runs.
 - The 404 is linted through a throwaway pass-through proxy that turns the 404 status into 200, because sloplint refuses a non-200 page ("did not render"). The page body is the real localized 404.
-- WARN (all 80 runs, one finding): F15, 4 different column gaps across multi-column sections (64px, 32px, 24px, 40px). Not stamped; it is a source-level note about the shared system, not a gate failure.
+- WARN (all 74 runs, one finding): F15, 4 different column gaps across multi-column sections (64px, 32px, 24px, 40px). Not stamped; it is a source-level note about the shared system, not a gate failure.
 - WAIVED (stamped, accepted): 23 (white theme, accent token is the black ink; fires at 14 to 36% of the fold in light only), 44c (compact title block on contact, blog and legal heads), 68 and 81 (team photo slots awaiting photos), 79, 59, 77 (prose pages).
 - DISMISSED and ANSWERED: 25, 41, 49, 58, 59, 77, F4, F7, each with its reason in the CSS stamp.
 - Gate 23 posture: `posture: restrained` is now declared in the stamp header of every site stylesheet (`home`, `services`, `work`, `pages`, `prose`), and gate 23 and gate 44c are each waived once for the whole site. The posture alone did not cover the white theme (the render tier still counts the ink-coloured accent against restrained), so one site-wide `waive 23` stays, in `styles/home.css`. Previously the per-page waivers were rejected as duplicates when all CSS files were passed together.
