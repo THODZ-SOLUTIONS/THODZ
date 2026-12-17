@@ -21,17 +21,23 @@ function run(localStorage) {
   return document.documentElement.dataset.theme;
 }
 
-test('init script applies a saved light choice', () => {
+test('init script agrees with resolveTheme for every input', () => {
+  for (const v of ['light', 'dark', 'system', 'garbage', null]) {
+    assert.equal(run({ getItem: () => v }), resolveTheme(v), String(v));
+  }
+  assert.equal(run({ getItem: () => 'light' }), 'light');
+});
+
+test('init script reads the storage key', () => {
   const seen = [];
-  const ls = { getItem: (k) => (seen.push(k), 'light') };
-  assert.equal(run(ls), 'light');
-  assert.deepEqual(seen, ['thodz-theme']);
+  run({ getItem: (k) => (seen.push(k), null) });
+  assert.deepEqual(seen, [THEME_STORAGE_KEY]);
 });
 
-test('init script defaults to dark with nothing saved', () => {
-  assert.equal(run({ getItem: () => null }), 'dark');
+test('init script is dark when localStorage throws', () => {
+  assert.equal(run({ getItem() { throw new Error('blocked'); } }), resolveTheme(null));
 });
 
-test('init script defaults to dark when localStorage throws', () => {
-  assert.equal(run({ getItem() { throw new Error('blocked'); } }), 'dark');
+test('init script is self-contained', () => {
+  assert.ok(!THEME_INIT_SCRIPT.includes('resolveTheme'));
 });
