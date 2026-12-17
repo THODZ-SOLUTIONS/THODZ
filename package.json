@@ -9,7 +9,6 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "start": "next start",
-    "lint": "next lint",
     "test": "node --import ./test/register.mjs --test \"test/**/*.test.mjs\"",
     "check:seo": "node scripts/check-seo.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",

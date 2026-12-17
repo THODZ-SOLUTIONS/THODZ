@@ -1,24 +1,5 @@
 /** @type {import('next').NextConfig} */
 
-// The browser client in app/admin talks to Supabase directly (LoginForm.jsx
-// and SubmissionsTable.jsx are both 'use client'), so connect-src has to name
-// that origin or signing in to /admin fails with a CSP error and no clue why.
-//
-// It is derived from the same NEXT_PUBLIC_ variable the client bundle is built
-// with, so the two cannot drift. If the variable is missing at build time the
-// policy falls back to the project wildcard rather than locking the dashboard
-// out: a slightly wider connect-src is the better failure than a broken login.
-const supabase = (() => {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!url) return ['https://*.supabase.co', 'wss://*.supabase.co'];
-  try {
-    const { origin, host } = new URL(url);
-    return [origin, `wss://${host}`];
-  } catch {
-    return ['https://*.supabase.co', 'wss://*.supabase.co'];
-  }
-})();
-
 // 'unsafe-inline' in script-src is deliberate, not an oversight.
 //
 // Next inlines the flight payload and the bootstrap in <script> tags on every
@@ -47,7 +28,7 @@ const csp = [
   // already written this header, so it has to be named here or the beacon is
   // blocked on every page.
   "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
-  `connect-src 'self' https://cloudflareinsights.com ${supabase.join(' ')}`,
+  "connect-src 'self' https://cloudflareinsights.com",
   "manifest-src 'self'",
   'upgrade-insecure-requests',
 ].join('; ');

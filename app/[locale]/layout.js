@@ -4,6 +4,7 @@ import '../../styles/base.css';
 import '../../styles/shell.css';
 import { notFound } from 'next/navigation';
 import { LOCALES } from '@/lib/i18n/config';
+import { SITE_URL } from '@/lib/config';
 import { getDictionary } from '@/lib/i18n';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import { htmlAttrs } from '@/lib/locale-links';
@@ -18,6 +19,8 @@ export function generateStaticParams() {
 }
 
 export const metadata = {
+  // Resolves the relative share-card path in every page's metadata.
+  metadataBase: new URL(SITE_URL),
   title: 'THODZ',
 };
 
