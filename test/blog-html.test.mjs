@@ -139,3 +139,10 @@ test('RSS: well-formed, one item per published post in that locale; none for ar'
     for (const p of getPosts(l)) assert.ok(xml.includes(`<guid isPermaLink="true">https://thodz.com/${l}/blog/${p.slug}</guid>`), p.slug);
   }
 });
+
+test('a republished post points at its original and carries no hreflang', () => {
+  const html = postHtml('en', 'before-you-write-a-line-of-flutter');
+  assert.ok(html.length > 0);
+  assert.match(html, /rel="canonical" href="https:\/\/hachem-djefafla\.netlify\.app\//);
+  assert.deepEqual(hreflangs(html), []);
+});

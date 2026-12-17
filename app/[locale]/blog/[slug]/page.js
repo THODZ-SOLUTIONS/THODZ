@@ -39,7 +39,9 @@ export async function generateMetadata({ params }) {
     extra: {
       alternates: {
         types: { 'application/rss+xml': `${SITE_URL}/${locale}/blog/rss.xml` },
-        ...(post.canonical ? { canonical: post.canonical } : {}),
+        // A republished post defers to its original: its canonical is the
+        // original URL and it offers no hreflang alternates of its own.
+        ...(post.canonical ? { canonical: post.canonical, languages: undefined } : {}),
       },
       ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     },

@@ -7,8 +7,7 @@
 // from the index. Nothing failed, nothing warned, and it was only visible by
 // fetching a French page and reading the head.
 //
-// Locales: en, fr, ar. Pages the sitemap lists but the build does not yet
-// contain are skipped and listed in the output, not failed.
+// Locales: en, fr, ar. Every page the sitemap lists must exist in the build.
 //
 // Reads the built HTML rather than the source, because what matters is the
 // tag Google receives after templates, overlays and fallbacks have run.
@@ -255,13 +254,10 @@ for (const locale of LOCALES.filter((l) => l !== 'en')) {
   }
 }
 
-// --- pages that do not exist yet ------------------------------------------
+// --- the sitemap against the build ----------------------------------------
 //
 // The sitemap is driven by data, so it lists every page the site is meant to
-// have. Until the page templates land (Tasks 7-12) some of those have no built
-// HTML. They are skipped, not failed, and listed here so the gap is visible.
-// Task 14 turns this list into a failure.
-const SKIPPED = [];
+// have. A listed page with no built HTML is a 404 the sitemap advertises.
 {
   const sitemapFile = join(BASE, 'sitemap.xml.body');
   let xml = '';
@@ -272,22 +268,16 @@ const SKIPPED = [];
   }
   const built = new Set(meta.map(([l, p]) => `${SITE}/${l}${p === '/' ? '' : p}`));
   for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    if (!built.has(url)) SKIPPED.push(url);
+    if (!built.has(url)) problems.push(`${url}: listed in the sitemap but not built`);
   }
 }
 
-// Before the page templates exist, no built page carries a canonical yet and
-// everything the sitemap lists is skipped. That is not a failure until Task 14.
-if (checked === 0 && SKIPPED.length === 0) {
+if (checked === 0) {
   console.error('check-seo: no built pages found. Run `next build` first.');
   process.exit(1);
 }
 
 console.log(`check-seo: ${checked} pages checked`);
-if (SKIPPED.length) {
-  console.log(`check-seo: ${SKIPPED.length} sitemap page(s) not built yet, SKIPPED (a failure from Task 14):`);
-  for (const u of SKIPPED) console.log('  - skipped', u);
-}
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):`);
   for (const p of problems) console.error('  -', p);
