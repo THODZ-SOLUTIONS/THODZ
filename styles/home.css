@@ -1,9 +1,9 @@
 /* Home page, ported from site-v5/site.css. Without script everything is visible; the `js` class (set before paint) collapses tabs, answers and the stack. */
-/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · idea: "an engineering studio presented as a premium agency: huge type, the THODZ mark as a solid, work that stacks as you scroll" · vibe: "dark, lime-lit, editorial, kinetic, quiet confidence" */
+/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · posture: restrained · idea: "an engineering studio presented as a premium agency: huge type, the THODZ mark as a solid, work that stacks as you scroll" · vibe: "dark, lime-lit, editorial, kinetic, quiet confidence" */
+/* Hallmark · waive 23 · in the white theme the accent token resolves to the black ink, so every button, headline and card outline that takes the accent reads as accent across the home, services, work, about, pricing, contact, blog and legal pages · white has one ink and no second hue, and no page adds a colour of its own to it */
 /* Hallmark · waive 68 · six team photo slots, team-2 to team-7, each marked photo to come · the team will send their own photographs; a library face would claim to be one of them */
 /* Hallmark · waive 81 · the team-2 to team-7 portraits in the stacked carousel wait for photo to come · the people supply their own photographs; a library face would claim to be one of them */
 /* Hallmark · dismissed 59 · ten sections: the open source section on pub.dev was added at the user's request on top of design 3's nine */
-/* Hallmark · waive 23 · in the white theme the accent token is the black ink, so the hero head counts as accent · the white theme has no second hue; ink is its only signal, as in design 3 */
 /* Hallmark · dismissed 41 · the panels, deck cards and type panels inherit the light ink from the dark page, so their text already reads light on paper-2 */
 /* Hallmark · dismissed 49 · the FAQ questions are accordion headings that wrap to two lines on a phone by design */
 /* Hallmark · dismissed 25 · .manifesto__text is one display statement at 22ch, and the person line is a single sentence */

@@ -1,5 +1,5 @@
 /* Services overview and the nine service pages, composed from the home page's pieces: its rule lines, section grid, type and buttons. */
-/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · same system as the home page; these pages add no new hue, face, radius or motion */
+/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · posture: restrained · same system as the home page; these pages add no new hue, face, radius or motion */
 .sv-head { display: grid; align-content: center; justify-items: start; gap: var(--space-2xl); min-height: min(100dvh, 880px); padding-block: 116px 56px; }
 .sv-head h1 { font-size: clamp(2.75rem, 6.4vw + 0.5rem, 6.75rem); max-width: 14ch; }
 .sv-head--index h1 { font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); }
@@ -15,7 +15,6 @@
 
 /* Hallmark · dismissed 58 · the longest prose windows carry 86 to 93 words at 1440px, a few over the 80 budget; each section is one paragraph of the service copy set at display size with 13rem between sections, so a screen never holds more than one idea */
 /* Hallmark · dismissed 77 · the overview is an index: its nine ruled rows are the body, and the page adds only a heading and the contact close */
-/* Hallmark · waive 23 · in the white theme the accent token resolves to the black ink, so the services head button, the proof card links and the contact close button count as accent on /services pages · white has no second hue, and these pages add no colour of their own to it */
 /* Overview: one row per service, the whole row is the link. */
 .sv-index { padding-bottom: var(--section-gap); }
 .sv-list { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }

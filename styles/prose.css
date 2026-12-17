@@ -1,10 +1,8 @@
 /* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · posture: restrained · hero: compact title block, the post list or the article body begins on the first screen · copy: verbatim · same system as the home page; these pages add no new hue, face, radius or motion */
 /* Blog index and posts, composed from the existing pieces: rule lines, the section grid's measure, type and buttons. */
-/* Hallmark · waive 44c · hero: compact title block · the head is a title block of 400 to 580px so the post list, the article body and the legal text begin on the first screen at 1440x900; a reader who came for the writing should not scroll past a poster to reach it */
 /* Hallmark · waive 79 · hero: compact title block · the gap under the post head is the head's own bottom padding before the first paragraph, which is the next thing on the screen */
 /* Hallmark · waive 59 · hero: compact title block · the privacy and terms sections are the headed parts of one document, set 88px apart by the heading's own space above it; 120px between them would break a short document into slides */
 /* Hallmark · waive 77 · hero: compact title block · each section of the legal text is a heading and a few sentences at a reading measure; a visual, a set of three or rows would add nothing the user wrote */
-/* Hallmark · waive 23 · in the white theme the accent token resolves to the black ink, so the contact close button at the foot of each post, and the privacy and terms headings and links, count as accent · white has no second hue, and these pages add no colour of their own to it */
 .bl-head { display: grid; align-content: center; justify-items: start; gap: var(--space-xl); min-height: min(64dvh, 576px); padding-block: 116px 56px; }
 .bl-head h1 { font-size: clamp(3rem, 13vw, 12rem); max-width: 8ch; }
 [dir="rtl"] .bl-head h1 { font-size: clamp(3.5rem, 12vw, 10rem); max-width: 6ch; }
