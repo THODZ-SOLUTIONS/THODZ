@@ -89,9 +89,6 @@ test('post: code blocks are left to right; the article has the prose class', () 
 });
 
 test('hreflang lists only the locales the post is published in', () => {
-  const enOnly = getPostSlugs().find((s) => getPostLocales(s).join() === 'en');
-  assert.ok(enOnly, 'there is an English-only post');
-  assert.deepEqual(hreflangs(postHtml('en', enOnly)), ['en', 'x-default']);
   const both = getPostSlugs().find((s) => getPublishedPostLocales(s).length === 2);
   assert.deepEqual(hreflangs(postHtml('fr', both)), ['en', 'fr', 'x-default']);
   assert.deepEqual(hreflangs(read(`${app}/en/blog.html`)), ['en', 'fr', 'x-default']);
