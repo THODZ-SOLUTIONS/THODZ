@@ -81,3 +81,12 @@ test('no JavaScript needed: nothing is hidden in the server HTML', () => {
   assert.ok(!/data-panel-id="[a-z]+"[^>]*\bhidden\b/.test(html));
   assert.ok(!/class="[^"]*\bqa__a\b[^"]*"[^>]*\bhidden\b/.test(html));
 });
+
+test('pub points carry their snapshot date, in each language', () => {
+  const want = { en: 'pub points, December 2026', fr: 'pub points, décembre 2026', ar: 'نقاط pub، ديسمبر 2026' };
+  for (const [l, s] of Object.entries(want)) {
+    const f = `.next/server/app/${l}.html`;
+    const h = existsSync(f) ? readFileSync(f, 'utf8') : '';
+    assert.ok(h.includes(s), `${l}: ${s}`);
+  }
+});

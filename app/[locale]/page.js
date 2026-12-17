@@ -16,6 +16,8 @@ import Faq from '@/components/home/Faq';
 import ContactClose from '@/components/home/ContactClose';
 import MotionProvider from '@/components/motion/MotionProvider';
 import { fill } from '@/lib/fill';
+import { formatMonth } from '@/lib/blog-format';
+import { PUB_POINTS_SNAPSHOT } from '@/lib/content';
 
 const PUB_PUBLISHER = 'https://pub.dev/publishers/thodz.com/packages';
 
@@ -96,7 +98,11 @@ export default async function HomePage({ params }) {
         <WorkDeck studies={deck} id="work-title" title={t.work.title} allHref={`/${locale}/work`} allLabel={t.work.all} />
         <MoreWork title={t.work.more} rows={more} />
       </section>
-      <OpenSource packages={content.OPEN_SOURCE} t={t.openSource} publisherHref={PUB_PUBLISHER} />
+      <OpenSource
+        packages={content.OPEN_SOURCE}
+        t={{ ...t.openSource, points: fill(t.openSource.points, { date: formatMonth(PUB_POINTS_SNAPSHOT, locale) }) }}
+        publisherHref={PUB_PUBLISHER}
+      />
       <Statement label={t.statement.label} text={t.statement.text} />
       <Engage t={t.engage} engagements={content.ENGAGEMENTS} />
       <TeamCarousel team={content.TEAM} t={t.team} />
