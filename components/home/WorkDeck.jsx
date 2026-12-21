@@ -1,3 +1,5 @@
+import { srcSetFor } from '@/lib/img';
+
 // The stacking deck of case studies. Server-rendered; components/motion/
 // MotionProvider.jsx shrinks each card a little as the next one covers it.
 // `studies`: [{ slug, name, line, sector, platform, href, readLabel,
@@ -26,7 +28,16 @@ export default function WorkDeck({ studies, id, title, allHref, allLabel }) {
             </div>
             <figure className={`deck__shot${s.phones ? ' deck__shot--phones' : ''}`}>
               {s.shots.map((sh) => (
-                <img key={sh.src} src={sh.src} width={sh.w} height={sh.h} alt={sh.alt} loading="lazy" />
+                <img
+                  key={sh.src}
+                  src={sh.src}
+                  {...srcSetFor(sh.src, s.phones ? '(max-width: 60rem) 45vw, 20vw' : '(max-width: 60rem) 100vw, 60vw')}
+                  width={sh.w}
+                  height={sh.h}
+                  alt={sh.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
               ))}
             </figure>
           </li>

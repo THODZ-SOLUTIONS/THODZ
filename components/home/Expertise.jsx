@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { fill } from '@/lib/fill';
+import { srcSetFor } from '@/lib/img';
 
 // Seven services, one panel each. The server HTML holds every panel; styles
 // (under the `js` class) show only the active one, and without script they
@@ -42,7 +43,15 @@ export default function Expertise({ title, items, learnMore }) {
               {it.shot ? (
                 <>
                   <div className="panel__frame" data-slot={`exp-${it.id}`} data-kind="product">
-                    <img src={it.shot.src} width={it.shot.w} height={it.shot.h} alt={it.alt} loading="lazy" />
+                    <img
+                      src={it.shot.src}
+                      {...srcSetFor(it.shot.src, '(max-width: 60rem) 100vw, 50vw')}
+                      width={it.shot.w}
+                      height={it.shot.h}
+                      alt={it.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <figcaption>{it.line}</figcaption>
                 </>

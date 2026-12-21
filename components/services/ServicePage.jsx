@@ -1,3 +1,5 @@
+import { srcSetFor } from '@/lib/img';
+
 // One service: what it is, the problem, how we build it, what you get, the
 // work that proves it. Server-rendered, no script needed. `t` holds the
 // translated labels; `proof` is [{ slug, title, summary, tag, href, shot }].
@@ -56,7 +58,15 @@ export default function ServicePage({ service, t, proof, backHref, discoveryHref
                 <li className="sv-card" key={p.slug}>
                   {p.shot ? (
                     <div className={`sv-card__shot${p.shot.phone ? ' sv-card__shot--phone' : ''}`}>
-                      <img src={p.shot.src} width={p.shot.w} height={p.shot.h} alt="" loading="lazy" />
+                      <img
+                        src={p.shot.src}
+                        {...srcSetFor(p.shot.src, p.shot.phone ? '(max-width: 60rem) 60vw, 20vw' : '(max-width: 40rem) 100vw, (max-width: 60rem) 50vw, 33vw')}
+                        width={p.shot.w}
+                        height={p.shot.h}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                   ) : null}
                   <h3 className="sv-card__title">

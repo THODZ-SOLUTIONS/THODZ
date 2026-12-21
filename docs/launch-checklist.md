@@ -87,6 +87,19 @@ The one finding: on the home page, colour contrast of the manifesto words (`.man
 
 Numbers are from a local preview with no CDN; re-run on the Cloudflare preview URL.
 
+## Lighthouse after the speed fixes (2026-12-21)
+
+Lighthouse 13.9.0, headless Chrome, `next start` on localhost (no CDN), performance category. Before = the previous commit built in a separate worktree; after = this branch. Changes: responsive `srcset` variants (`npm run images`), a capped-height frame for full-page captures in the case study gallery, and GSAP, ScrollTrigger, Lenis and the Hairline mark loaded by dynamic `import()` when the page is idle.
+
+| Page | Profile | Performance before to after | LCP before to after | TBT before to after | CLS before to after |
+| --- | --- | --- | --- | --- | --- |
+| `/en` | mobile | 99 to 99 | 0.9 s to 0.9 s | 20 ms to 20 ms | 0.074 to 0.074 |
+| `/en` | desktop | 100 to 100 | 0.2 s to 0.2 s | 0 to 0 | 0 to 0 |
+| `/en/work/sadjia-ceram` | mobile | 88 to 96 | 4.0 s to 2.9 s | 20 ms to 20 ms | 0 to 0 |
+| `/en/work/sadjia-ceram` | desktop | 100 to 100 | 0.3 s to 0.3 s | 0 to 0 | 0 to 0 |
+
+On this machine the home page already measured TBT 20 ms before the change, so the 420 ms seen in the earlier run did not reproduce; the deferral removes GSAP, ScrollTrigger and Lenis from the first bundle regardless. The 0.074 CLS on the home page is unchanged and not from this work. Gates after the fixes: `npm test` 175 of 175, `check:i18n` and `check:seo` pass, sloplint on `/en` and `/en/work/sadjia-ceram` 0 FAIL and 0 REFLEX.
+
 ## Not done in this task
 
 - The seo-audit plugin code audit and the SearchFit check on home, a service, a case study and a post (plan step 4) were not part of this task's rulings and have not run.

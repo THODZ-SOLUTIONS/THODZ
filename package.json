@@ -11,6 +11,7 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "start": "next start",
     "test": "node --import ./test/register.mjs --test \"test/**/*.test.mjs\"",
+    "images": "node scripts/image-variants.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:redirects": "node scripts/check-redirects.mjs",

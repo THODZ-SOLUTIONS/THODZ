@@ -25,6 +25,8 @@
 .cs-shots > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .cs-shot { display: grid; gap: var(--space-sm); margin: 0; }
 .cs-shot img { width: 100%; height: auto; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: -1px; background: var(--color-paper-2); }
+.cs-shot__frame { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: -1px; background: var(--color-paper-2); }
+.cs-shot__frame > img { height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; outline: 0; }
 .cs-shot figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
 
 /* Prose sections: the heading left, the text right at a readable measure. */
