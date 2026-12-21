@@ -185,7 +185,7 @@ html.js .os__group { position: absolute; width: 1px; height: 1px; overflow: hidd
 @media (max-width: 60rem) {
   .hero { min-height: 0; }
   .hero__stage { position: relative; order: 2; width: 100%; justify-content: center; padding-bottom: var(--space-xl); }
-  .hero__mark { width: min(100%, 460px); }
+  .hero__mark { width: min(100%, 460px); aspect-ratio: 5 / 4; } /* in the flow here: the figure mounts after idle, so its box is reserved */
   .hero { flex-direction: column; }
   .hero__grid { padding-block: 120px var(--space-lg); }
   .hero__facts { flex-wrap: wrap; row-gap: var(--space-md); }

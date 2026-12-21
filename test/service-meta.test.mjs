@@ -2,15 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SERVICE_PAGES } from '../lib/services.js';
 
-// Each English service page targets one search term (more than one for
-// cybersecurity); the term must be in the description, and the title with
+// Each English service page targets one search term; the term must be in
+// the description, and the title with
 // " | THODZ" appended must fit the 60-character limit.
 const TERMS = {
   'web-development': ['web development company'],
   'mobile-app-development': ['mobile app development company'],
   'desktop-software': ['desktop application development company'],
   devops: ['devops consulting services'],
-  cybersecurity: ['penetration testing services', 'cybersecurity audit services'],
+  // "Penetration testing services" (2,900/mo) is not claimed: the knowledge
+  // bank lists security reviews, audits and hardening, not pentesting.
+  cybersecurity: ['cybersecurity audit services'],
   'ai-ml': ['ai development company'],
   automation: ['business process automation services'],
   'ui-ux-design': ['ui/ux design agency'],
