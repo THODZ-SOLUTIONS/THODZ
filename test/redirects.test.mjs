@@ -114,3 +114,8 @@ test('trailing-slash admin and contact API are 404, not redirected', () => {
   assert.deepEqual(req('/admin/'), { status: 404 });
   assert.deepEqual(req('/api/contact/'), { status: 404 });
 });
+
+test('/llms.txt is served as a file: no locale prefix, www goes to the apex', () => {
+  assert.equal(req('/llms.txt'), null);
+  assert.deepEqual(req('/llms.txt', { host: 'www.thodz.com' }), to('https://thodz.com/llms.txt'));
+});

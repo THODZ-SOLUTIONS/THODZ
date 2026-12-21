@@ -33,12 +33,13 @@ export function middleware(request) {
 
 // Skip Next internals, extensionless metadata images, and any request for a
 // file (public/ assets all carry an extension), except the generated files
-// below, which need the www redirect. /api/contact is matched so it 404s.
+// below (robots, sitemap, llms.txt, favicon), which need the www redirect. /api/contact is matched so it 404s.
 export const config = {
   matcher: [
     '/((?!_next|opengraph-image|twitter-image|.*\\..*).*)',
     '/robots.txt',
     '/sitemap.xml',
+    '/llms.txt',
     '/favicon.ico',
   ],
 };
