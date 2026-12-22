@@ -21,7 +21,7 @@ const ENGLISH = {
     en.homePage.hero.lead,
     en.homePage.statement.text,
     en.homePage.openSource.lead,
-    en.homePage.work.items['sadjia-ceram'].line,
+    en.homePage.work.items['djalil-location'].line,
     en.homePage.expertise.items.security.line,
     en.homePage.team.title,
     en.homePage.contact.title,

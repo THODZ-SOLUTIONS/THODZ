@@ -23,13 +23,13 @@ const PUB_PUBLISHER = 'https://pub.dev/publishers/thodz.com/packages';
 
 // Each tab, the service page it opens, and the screenshot its panel shows.
 const EXPERTISE = [
-  { id: 'web', slug: 'web-development', shot: ['sadjia-ceram', 'desktop-home'] },
+  { id: 'web', slug: 'web-development', shot: ['thodz-builder', 'desktop-dashboard'] },
   { id: 'desktop', slug: 'desktop-software', shot: ['djalil-location', 'desktop-availability'] },
-  { id: 'mobile', slug: 'mobile-app-development' },
-  { id: 'cloud', slug: 'devops' },
-  { id: 'security', slug: 'cybersecurity' },
-  { id: 'ai', slug: 'ai-ml' },
-  { id: 'media', slug: 'ui-ux-design' },
+  { id: 'mobile', slug: 'mobile-app-development', shot: ['expertise', 'mobile-sahafood'] },
+  { id: 'cloud', slug: 'devops', shot: ['expertise', 'cloud-devops'] },
+  { id: 'security', slug: 'cybersecurity', shot: ['expertise', 'security'] },
+  { id: 'ai', slug: 'ai-ml', shot: ['social-publishing', 'desktop-calendar'] },
+  { id: 'media', slug: 'ui-ux-design', shot: ['destrukauto', 'desktop-home'] },
 ];
 
 const homeCopy = (locale) => getDictionary(locale).homePage;

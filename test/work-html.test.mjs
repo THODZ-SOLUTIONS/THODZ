@@ -21,10 +21,10 @@ test('the built work index exists (run npm run build:next first)', () => {
   assert.ok(index.length > 0);
 });
 
-test('18 visible case studies', () => assert.equal(CASE_STUDIES.length, 18));
+test('21 visible case studies', () => assert.equal(CASE_STUDIES.length, 21));
 
 for (const loc of ['en', 'fr', 'ar']) {
-  test(`${loc}: 18 case study pages are built`, () => {
+  test(`${loc}: 21 case study pages are built`, () => {
     for (const c of CASE_STUDIES) {
       assert.ok(existsSync(`.next/server/app/${loc}/work/${c.slug}.html`), `${loc}/${c.slug}`);
     }
@@ -39,7 +39,7 @@ test('the index: deck in DECK_ORDER, then the rest, THODZ Social to GitHub', () 
     last = at(slug);
   }
   const rest = CASE_STUDIES.filter((c) => !DECK_ORDER.includes(c.slug));
-  assert.equal(rest.length, 12);
+  assert.equal(rest.length, 15);
   for (const c of rest) assert.ok(at(c.slug) > last, `listed ${c.slug}`);
   assert.ok(index.includes(`href="${GITHUB}"`), 'THODZ Social');
   assert.match(index, /<h1[^>]*>/);
