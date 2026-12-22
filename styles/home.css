@@ -165,7 +165,7 @@ html.js .os__group { position: absolute; width: 1px; height: 1px; overflow: hidd
 .more__title { font-size: var(--text-title); }
 .more__list { margin: var(--space-lg) 0 0; padding: 0; list-style: none; columns: 2; column-gap: var(--gap-columns); }
 .more__list li { break-inside: avoid; }
-.more__list li:first-child, .more__list li:nth-child(8) { border-top: var(--rule-hair) solid var(--color-rule); }
+.more__list li:first-child, .more__list li:nth-child(9) { border-top: var(--rule-hair) solid var(--color-rule); }
 .more__row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 2fr); gap: var(--space-md); align-items: baseline; padding: var(--space-md) var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
 .more__row:hover { background: var(--color-paper-2); }
 .more__row:hover .more__name { text-decoration: underline; text-underline-offset: 0.18em; }

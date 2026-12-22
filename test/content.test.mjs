@@ -27,8 +27,8 @@ test('team of seven from design 5', () => {
 test('boonka and giftili are gone from the case studies', () => {
   assert.ok(!CASE_STUDIES_ALL.some((c) => c.slug === 'boonka'));
   assert.ok(!CASE_STUDIES_ALL.some((c) => c.slug === 'giftili'));
-  assert.equal(CASE_STUDIES_ALL.length, 18);
-  assert.equal(CASE_STUDIES.length, 18);
+  assert.equal(CASE_STUDIES_ALL.length, 21);
+  assert.equal(CASE_STUDIES.length, 21);
 });
 
 function walk(dir, out = []) {
