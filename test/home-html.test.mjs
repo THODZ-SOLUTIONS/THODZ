@@ -54,8 +54,8 @@ test('the seven expertise tabs link to their service pages', () => {
   }
 });
 
-test('the work deck follows thodz.com order and links to each case study', () => {
-  assert.deepEqual(DECK_ORDER, ['sadjia-ceram', 'logistics-dashboard', 'ability-beyond-disability', 'little-hafiz', 'sahafood', 'tradevirtual']);
+test('the work deck follows the chosen order and links to each case study', () => {
+  assert.deepEqual(DECK_ORDER, ['thodz-drop', 'djalil-location', 'ability-beyond-disability', 'little-hafiz', 'sahafood', 'tradevirtual']);
   let at = -1;
   for (const slug of DECK_ORDER) {
     const i = html.indexOf(`href="/en/work/${slug}"`);
@@ -63,7 +63,7 @@ test('the work deck follows thodz.com order and links to each case study', () =>
     at = i;
   }
   assert.match(plain, /All case studies/);
-  assert.match(plain, /Read the SADJIA CERAM case study/);
+  assert.match(plain, /Read the THODZ Drop case study/);
   assert.ok(html.includes('href="https://github.com/tellihatem/THODZ_Social_Media"'));
 });
 
