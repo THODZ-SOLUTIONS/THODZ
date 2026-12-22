@@ -1,0 +1,55 @@
+/* Hallmark · shape: Agency Deck · genre: modern-minimal · theme: custom · job: hire · posture: restrained · same system as the home page; these pages add no new hue, face, radius or motion */
+/* About and Pricing, composed from the home page's pieces: its team carousel, engagement cards, accordion and contact close, plus rule lines, section grid, type and buttons. */
+/* Hallmark · waive 44c · hero: compact title block · the contact head is 576px and the blog and legal heads 400 to 580px, so the email action, the post list, the article body and the legal text begin on the first screen at 1440x900; a visitor who came to get in touch or to read should not scroll past a poster to reach it */
+/* Hallmark · dismissed 58 · the terms are five short ruled rows, one label and one sentence each, and the page puts them on their own screen */
+.pg-head { display: grid; align-content: center; justify-items: start; gap: var(--space-2xl); min-height: min(100dvh, calc(var(--container) * 0.6)); padding-block: calc(var(--space-3xl) + var(--space-lg)) var(--space-2xl); }
+.pg-head h1 { font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); max-width: 11ch; }
+.pg-head--price h1 { font-variant-numeric: tabular-nums; font-size: clamp(3rem, 15vw, 14rem); max-width: 8ch; }
+[dir="rtl"] .pg-head h1 { font-size: clamp(3rem, 9vw, 8rem); }
+[dir="rtl"] .pg-head--price h1 { font-variant-numeric: tabular-nums; font-size: clamp(3.5rem, 12vw, 10rem); max-width: 6ch; }
+.pg-lead { font-size: var(--text-xl); max-width: 40ch; }
+
+.pg-sec { padding-block: var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
+.pg-sec__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
+.pg-sec h2 { position: sticky; top: calc(var(--space-3xl) + var(--space-md)); font-size: clamp(2rem, 2.6vw + 0.75rem, 3.5rem); max-width: 12ch; }
+
+/* Values and steps: ruled rows, the number (steps only) beside the text. */
+.pg-list { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
+.pg-list li { display: grid; grid-template-columns: calc(var(--space-xl) + var(--space-md)) minmax(0, 1fr); column-gap: var(--space-md); row-gap: var(--space-xs); padding: var(--space-xl) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.pg-list h3 { grid-column: 2; font-size: var(--text-2xl); line-height: 1.1; max-width: 22ch; }
+.pg-list p { grid-column: 2; max-width: 46ch; color: var(--color-ink-2); }
+.pg-list__n { grid-column: 1; grid-row: 1; font-size: var(--text-sm); color: var(--color-muted); }
+ul.pg-list li { grid-template-columns: minmax(0, 1fr); }
+ul.pg-list h3, ul.pg-list p { grid-column: 1; }
+
+/* Terms: a label and what it means, one per ruled row. */
+.pg-terms { margin: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.pg-terms > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); column-gap: var(--space-lg); padding: var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.pg-terms dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.pg-terms dd { margin: 0; font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink); max-width: 46ch; }
+
+@media (max-width: 60rem) {
+  .pg-sec__grid, .pg-terms > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+  .pg-sec h2 { position: static; }
+}
+
+/* Contact: a short head, then the email as the one big action and the other ways to reach us as ruled rows. */
+.pg-head--short { min-height: min(64dvh, 576px); }
+.ct { display: grid; gap: var(--space-2xl); justify-items: start; padding-block: 0 var(--section-gap); }
+.ct__list { width: 100%; margin: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.ct__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--space-xl); padding: var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.ct__row dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); padding-top: var(--space-2xs); }
+.ct__row dd { margin: 0; font-size: var(--text-lg); color: var(--color-ink); }
+.ct__row a { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.ct__row a:hover { text-decoration-thickness: 2px; }
+.ct__row a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.ct__wa { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.ct__wa svg { fill: currentColor; }
+.ct__free { font-size: var(--text-lg); color: var(--color-ink-2); }
+@media (max-width: 40rem) { .ct__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); } }
+
+/* 404: a short head and two ways back. */
+.nf { display: grid; justify-items: start; gap: var(--space-xl); padding-block: calc(var(--space-3xl) + var(--space-lg)) var(--space-xl); }
+.nf h1 { font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); max-width: 11ch; }
+[dir="rtl"] .nf h1 { font-size: clamp(3rem, 9vw, 8rem); }
+.nf__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }

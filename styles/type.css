@@ -1,0 +1,18 @@
+/* Type and small shared pieces, ported from site-v5/site.css. */
+body { font-weight: 400; font-size: 1.0625rem; color: var(--color-ink-2); }
+h1, h2, h3 { color: var(--color-ink); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.02; }
+h1 { font-size: clamp(3rem, 6.2vw + 0.5rem, 6.75rem); max-width: 11ch; }
+h2 { font-size: clamp(2.25rem, 3.6vw + 0.75rem, 4.5rem); max-width: 16ch; }
+h3 { font-size: var(--text-title); letter-spacing: -0.015em; line-height: 1.15; }
+.lead { font-size: var(--text-lead); color: var(--color-muted); max-width: 34ch; }
+.num { font-variant-numeric: tabular-nums; }
+.pending, .slot-note { color: var(--color-muted); }
+.slot-note { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: var(--text-sm); }
+[data-slot] { border-radius: var(--radius-card); background: var(--color-paper-2); }
+[data-slot][data-kind="product"] > img { object-position: 50% 0; }
+.round { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: var(--rule-hair) solid var(--color-rule-2); border-radius: 50%; background: transparent; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.round:hover { background: var(--color-paper-2); }
+.round:active { transform: translateY(1px); }
+.round:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.round:disabled { opacity: 0.55; cursor: not-allowed; }
+[dir="rtl"] .round svg { transform: scaleX(-1); }

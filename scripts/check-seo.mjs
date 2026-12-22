@@ -7,6 +7,8 @@
 // from the index. Nothing failed, nothing warned, and it was only visible by
 // fetching a French page and reading the head.
 //
+// Locales: en, fr, ar. Every page the sitemap lists must exist in the build.
+//
 // Reads the built HTML rather than the source, because what matters is the
 // tag Google receives after templates, overlays and fallbacks have run.
 
@@ -16,7 +18,7 @@ import { join, relative, sep } from 'node:path';
 const ROOT = process.cwd();
 const BASE = join(ROOT, '.next', 'server', 'app');
 const SITE = 'https://thodz.com';
-const LOCALES = ['en', 'fr', 'ar', 'es', 'de', 'nl', 'ja', 'pt'];
+const LOCALES = ['en', 'fr', 'ar'];
 
 const TITLE_MAX = 60;
 const DESC_MAX = 155;
@@ -229,7 +231,6 @@ for (const [path, locales] of byPath) {
 const OVERLAY_SHAPES = {
   services: 'array',
   servicePages: 'object',
-  landing: 'object',
   caseStudies: 'object',
 };
 
@@ -250,6 +251,24 @@ for (const locale of LOCALES.filter((l) => l !== 'en')) {
           '(a duplicate key in the object literal silently replaced it)'
       );
     }
+  }
+}
+
+// --- the sitemap against the build ----------------------------------------
+//
+// The sitemap is driven by data, so it lists every page the site is meant to
+// have. A listed page with no built HTML is a 404 the sitemap advertises.
+{
+  const sitemapFile = join(BASE, 'sitemap.xml.body');
+  let xml = '';
+  try {
+    xml = readFileSync(sitemapFile, 'utf8');
+  } catch {
+    problems.push('no built sitemap at .next/server/app/sitemap.xml.body');
+  }
+  const built = new Set(meta.map(([l, p]) => `${SITE}/${l}${p === '/' ? '' : p}`));
+  for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    if (!built.has(url)) problems.push(`${url}: listed in the sitemap but not built`);
   }
 }
 

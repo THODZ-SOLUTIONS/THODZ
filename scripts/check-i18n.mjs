@@ -23,7 +23,6 @@
 import { LOCALES, DEFAULT_LOCALE } from '../lib/i18n/config.js';
 import * as content from '../lib/content.js';
 import { SERVICE_PAGES, SERVICE_LOCALES } from '../lib/services.js';
-import { LANDING_PAGES, LANDING_LOCALES } from '../lib/landing.js';
 
 const OTHERS = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 const problems = [];
@@ -100,13 +99,10 @@ const bySlug = (e) => e.slug;
 
 // Arrays in lib/content.js, merged by index. Keys are the overlay names.
 const ARRAYS = {
-  services: content.SERVICES,
-  process: content.PROCESS,
   values: content.VALUES,
   team: content.TEAM,
   engagements: content.ENGAGEMENTS,
   faq: content.FAQ,
-  problems: content.PROBLEMS,
   timeline: content.TIMELINE,
   openSource: content.OPEN_SOURCE,
 };
@@ -115,7 +111,6 @@ for (const [key, base] of Object.entries(ARRAYS)) {
 }
 checkCollection('caseStudies', content.CASE_STUDIES, bySlug, OTHERS);
 checkCollection('servicePages', SERVICE_PAGES, bySlug, SERVICE_LOCALES.filter((l) => l !== DEFAULT_LOCALE));
-checkCollection('landing', LANDING_PAGES, bySlug, LANDING_LOCALES.filter((l) => l !== DEFAULT_LOCALE));
 
 if (problems.length) {
   console.error(`check-i18n: ${problems.length} missing translation(s)\n`);

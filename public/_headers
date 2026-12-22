@@ -41,13 +41,13 @@
 /work/*
   Cache-Control: public, max-age=2592000
 
+/showcase/*
+  Cache-Control: public, max-age=2592000
+
 /assets/*
   Cache-Control: public, max-age=2592000
 
 /team/*
-  Cache-Control: public, max-age=2592000
-
-/spline/*
   Cache-Control: public, max-age=2592000
 
 # The IndexNow key (scripts/indexnow.mjs). It has to be publicly fetchable so
